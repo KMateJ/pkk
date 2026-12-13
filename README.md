@@ -2,7 +2,7 @@
 
 2026 ősz. Saját jegyzetek a félév anyagához.
 
-- **Weboldal:** `docs/index.html` — az írásbeli 9 témaköre vizsgastílusú kérdésekkel és válaszokkal, a szóbeli
+- **Weboldal:** https://kmatej.github.io/pkk/ (forrás: `docs/index.html`) — az írásbeli 9 témaköre vizsgastílusú kérdésekkel és válaszokkal, a szóbeli
   14 tétele bemutatási vázlattal, levezetésekkel és kidolgozott feladatokkal. Kereshető, a válaszok elrejthetők.
 - **Heti összefoglalók:** `summaries/` — 12 PDF, alkalmanként legfeljebb 4 oldal.
 
