@@ -1,0 +1,116 @@
+<article id="w08" data-num="8" data-date="2026.11.10." data-title="Hitelkockázat II.: ASRF-modell, IRB tőkefüggvény, Merton/KMV" data-lecture="Illés Ferenc – hitelkockázati ASRF-modell, IRB tőkefüggvény" data-seminar="TTC vs. PIT kalibráció, Merton- és KMV-modell">
+<p class="lead">Az ASRF-modell (Vasicek-féle egyfaktoros Gauss-kopula) és az erre épülő IRB tőkefüggvény, a TTC és PIT kalibráció különbsége, valamint a csődvalószínűség strukturális modelljei (Merton, KMV) és a PD-becslési módszerek összevetése.</p>
+<section id="w08-s1"><h2>Az ASRF-modell: Vasicek-féle egyfaktoros Gauss-kopula</h2>
+<p>A hitelportfólió veszteségeloszlásának farkát a csődök együttmozgása határozza meg: független csődök esetén egy nagy portfólió csődrátája minden évben közel PD lenne (\(\rho=0\Rightarrow\mathrm{WCDR}=\mathrm{PD}\)), a csődráták azonban évről évre erősen ingadoznak (közös, gazdasági tényező). A bázeli IRB-tőkefüggvény a Vasicek-féle <strong>egyfaktoros Gauss-kopula</strong> modellre épül; ennek szabályozói változata az <strong>ASRF</strong> (asymptotic single risk factor) modell. A hitelkockázati veszteség modellezésének további módszerei: CreditRisk+ (aktuáriusi, Poisson-alapú) és CreditMetrics (9. hét).</p>
+<div class="def">
+<p class="bt">Modell: egyfaktoros Gauss-kopula (Vasicek; Hull 19.2, 25.8.3)</p>
+<p>Minden \(i\) adóshoz látens változó (pl. eszközhozam): \(\;U_i=\sqrt{\rho}\,F+\sqrt{1-\rho}\,Z_i\), ahol \(F,Z_i\sim N(0,1)\) függetlenek. \(F\) a közös (szisztematikus) tényező, a gazdaság állapota; \(Z_i\) az egyedi tényező; \(\operatorname{corr}(U_i,U_j)=\rho\) (kopulakorreláció, a bázeli dokumentumokban \(R\)). Az adós az időtávon belül csődbe megy, ha \(U_i\lt N^{-1}(\mathrm{PD}_i)\), így feltétel nélkül \(P(\text{csőd})=\mathrm{PD}_i\).</p>
+<p>\[ \mathrm{PD}_i(F)=P\Bigl(Z_i\lt \frac{N^{-1}(\mathrm{PD}_i)-\sqrt{\rho}\,F}{\sqrt{1-\rho}}\Bigr)=N\!\left[\frac{N^{-1}(\mathrm{PD}_i)-\sqrt{\rho}\,F}{\sqrt{1-\rho}}\right]\qquad\text{(feltételes PD, csökken $F$-ben)} \]</p>
+<p>A portfólió csődrátájának \(X\)-percentilise a közös tényező rossz, \((1-X)\)-percentilisű értékéhez (\(F=-N^{-1}(X)\)) tartozik:</p>
+<p>\[ \mathrm{WCDR}(T,X)=N\!\left[\frac{N^{-1}(\mathrm{PD})+\sqrt{\rho}\,N^{-1}(X)}{\sqrt{1-\rho}}\right],\qquad P(\text{csődráta}\le x)=N\!\left[\frac{\sqrt{1-\rho}\,N^{-1}(x)-N^{-1}(\mathrm{PD})}{\sqrt{\rho}}\right] \]</p>
+<p>\(\mathrm{PD}\): a \(T\) időtávra vonatkozó csődvalószínűség; \(N\), \(N^{-1}\): standard normális eloszlásfüggvény és inverze; IRB-ben \(T=1\) év, \(X=99{,}9\%\).</p>
+</div>
+<p><strong>Az ASRF-feltevések:</strong></p>
+<ul>
+<li><em>aszimptotikus</em> (végtelenül granulált) portfólió: sok, egyenként kicsi, hasonló méretű kitettség \(\Rightarrow\) az egyedi kockázat (\(Z_i\)) kidiverzifikálódik, a portfólió csődrátája \(F\) ismeretében determinisztikus: \(\mathrm{PD}(F)\);</li>
+<li><em>egyetlen</em> szisztematikus kockázati tényező (\(F\)) hat minden adósra \(\Rightarrow\) Gordy (2003): a portfólió \(X\)-percentilisű vesztesége \(\approx\sum_i\mathrm{WCDR}_i(T,X)\cdot\mathrm{EAD}_i\cdot\mathrm{LGD}_i\), azaz a kitettségenkénti tőkeigény csak a kitettség saját paramétereitől függ és összeadható;</li>
+<li>Gauss-kopula, kitettségosztályon belül azonos \(\rho\), amelyet a szabályozó ír elő (a bank nem választhat saját korrelációs modellt).</li>
+</ul>
+<p>\(\rho\) két cég eszközhozamainak korrelációjával, közelítőleg részvényhozamaik korrelációjával egyezik meg, így átlagos részvénykorrelációból becsülhető. Hátrány: a Gauss-kopula kevés farokkorrelációt tartalmaz (más kopulával javítható).</p>
+</section>
+<section id="w08-s2"><h2>Az IRB tőkefüggvény</h2>
+<div class="def">
+<p class="bt">IRB tőkekövetelmény (Bázel II; Hull 25.8.3–25.8.6, képletgyűjtemény)</p>
+<p>Egyéves horizont, 99,9%: a várható veszteséget (EL) az árazás és a céltartalék fedezi, a <strong>tőke a nem várt veszteséget (UL)</strong> fedezi:</p>
+<p>\[ \mathrm{VaR}_{99,9\%}\approx\sum_i\mathrm{EAD}_i\,\mathrm{LGD}_i\,\mathrm{WCDR}_i,\qquad \mathrm{EL}=\sum_i\mathrm{EAD}_i\cdot\mathrm{LGD}_i\cdot\mathrm{PD}_i,\qquad \mathrm{UL}=\sum_i\mathrm{EAD}_i\cdot\mathrm{LGD}_i\cdot(\mathrm{WCDR}_i-\mathrm{PD}_i) \]</p>
+<p>\[ \text{tőke}=\mathrm{EAD}\cdot\mathrm{LGD}\cdot(\mathrm{WCDR}-\mathrm{PD})\cdot\mathrm{MA}\cdot1{,}06,\qquad \mathrm{RWA}=12{,}5\cdot\text{tőke} \]</p>
+<p>\[ \mathrm{MA}=\frac{1+(M-2{,}5)\,b}{1-1{,}5\,b},\qquad b=\bigl[0{,}11852-0{,}05478\ln(\mathrm{PD})\bigr]^2 \]</p>
+<p><strong>Vállalati, szuverén, banki kitettség:</strong> \(\rho=0{,}12\frac{1-e^{-50\mathrm{PD}}}{1-e^{-50}}+0{,}24\Bigl[1-\frac{1-e^{-50\mathrm{PD}}}{1-e^{-50}}\Bigr]\approx0{,}12\,(1+e^{-50\,\mathrm{PD}})\), azaz 0,24 (kis PD) és 0,12 (nagy PD) között. <strong>Lakossági:</strong> nincs MA; lakóingatlan-fedezetű hitel \(\rho=0{,}15\), minősített rulírozó \(\rho=0{,}04\), egyéb \(\rho\approx0{,}03+0{,}13\,e^{-35\,\mathrm{PD}}\). \(M\): hátralévő futamidő; \(12{,}5=1/8\%\) (tőke \(=8\%\cdot\mathrm{RWA}\), ennek 4%-a Tier 1); 1,06: a Bázeli Bizottság skálázó tényezője.</p>
+</div>
+<p><strong>Értelmezés.</strong> A WCDR az elméletileg ezer évente egyszer előforduló csődráta. \(\rho\) a PD-vel <em>csökken</em>: rosszabb hitelminőségnél a csőd inkább egyedi, kevésbé függ a gazdaság állapotától. Az MA azt veszi figyelembe, hogy egy évnél hosszabb kitettség értéke a hitelminőség romlása (leminősítés) miatt is csökkenhet, nem csak csőd miatt (\(M=1\Rightarrow\mathrm{MA}=1\); mivel \(b\) a PD-vel csökken, jó adósnál nagyobb a futamidő hatása). Paraméterek: <em>alap IRB</em>-ben a bank csak a PD-t becsli (padló 0,03%), LGD szenior 45%, alárendelt 75%, \(M=2{,}5\); <em>fejlett IRB</em>-ben a bank becsli a PD-t, LGD-t, EAD-t és \(M\)-et; a korrelációt mindig a szabályozó adja. A tőkekövetelmény a PD-ben konkáv (1b. ábra).</p>
+<figure><img src="fig/w08-wcdr-irb.svg" alt="WCDR a PD függvényében különböző korrelációk mellett, valamint az alap IRB tőke, EL és kockázati súly" loading="lazy"><figcaption>1. ábra. (a) WCDR a PD függvényében különböző \(\rho\) mellett (99,9%, 1 év); \(\rho=0\) esetén WCDR = PD. (b) Alap IRB vállalati kitettség (\(\mathrm{LGD}=45\%\), \(M=2{,}5\), 1,06-os szorzó): a tőke és az EL a kitettség %-ában, jobb tengelyen a kockázati súly. Saját számítás a fenti képletekből.</figcaption></figure>
+<p><strong>Számpéldák (Hull 25.7–25.8):</strong> vállalati WCDR (\(\rho(\mathrm{PD})\)-vel) \(\mathrm{PD}=0{,}1;\,0{,}5;\,1;\,1{,}5;\,2\%\) mellett \(3{,}4;\,9{,}8;\,14{,}0;\,16{,}9;\,19{,}0\%\).</p>
+<ul>
+<li>Lépések egy vállalati hitelre (\(\mathrm{PD}=1\%\), alap IRB: \(\mathrm{LGD}=45\%\), \(M=2{,}5\)): \(\rho=0{,}12(1+e^{-0{,}5})=0{,}193\); \(\mathrm{WCDR}=N\bigl[(-2{,}326+\sqrt{0{,}193}\cdot3{,}090)/\sqrt{0{,}807}\bigr]=14{,}0\%\); \(b=[0{,}11852+0{,}05478\cdot4{,}605]^2=0{,}137\), \(\mathrm{MA}=1/(1-1{,}5b)=1{,}26\); tőke \(=0{,}45\cdot(0{,}140-0{,}01)\cdot1{,}26\cdot1{,}06=7{,}8\%\) az EAD-ra, kockázati súly \(12{,}5\cdot7{,}8\%\approx98\%\); \(\mathrm{EL}=0{,}45\%\).</li>
+<li>100 M$ A-minősítésű vállalati hitel, \(\mathrm{PD}=0{,}1\%\), \(\mathrm{LGD}=60\%\), \(M=2{,}5\): \(b=0{,}247\), \(\mathrm{MA}=1/(1-1{,}5\cdot0{,}247)=1{,}59\), \(\mathrm{WCDR}=3{,}4\%\), \(\mathrm{RWA}=12{,}5\cdot100\cdot0{,}6\cdot(0{,}034-0{,}001)\cdot1{,}59=39{,}3\) M$ (Bázel I: 100 M$, Bázel II sztenderd: 50 M$).</li>
+<li>50 M$ lakóingatlan-hitel, \(\mathrm{PD}=0{,}5\%\), \(\mathrm{LGD}=20\%\), \(\rho=0{,}15\): \(\mathrm{WCDR}=N\bigl[(-2{,}576+\sqrt{0{,}15}\cdot3{,}090)/\sqrt{0{,}85}\bigr]=6{,}7\%\), \(\mathrm{RWA}=12{,}5\cdot50\cdot0{,}2\cdot(0{,}067-0{,}005)=7{,}8\) M$ (Bázel I: 25 M$, sztenderd: 17,5 M$). (A Hull-példák az 1,06-os szorzó nélkül számolnak.)</li>
+</ul>
+</section>
+<section id="w08-s3"><h2>TTC vs. PIT kalibráció</h2>
+<figure><img src="fig/w08-vasicek-ttc.svg" alt="A Vasicek-csődráta túllépési valószínűsége és a feltételes (PIT) PD a közös tényező függvényében" loading="lazy"><figcaption>2. ábra. (a) A Vasicek-modell szerinti portfólió-csődráta túllépési valószínűsége (\(\mathrm{PD}=1\%\)): nagyobb korreláció vastagabb farkat és nagyobb 99,9%-os percentilist (WCDR) ad; \(\rho=0\) esetén a csődráta mindig PD. (b) Feltételes (PIT) PD a közös tényező függvényében: átlaga a TTC PD, a 0,1%-os rossz forgatókönyvben (\(F=-3{,}09\)) értéke a WCDR. Saját számítás.</figcaption></figure>
+<div class="scroll"><table>
+<thead>
+<tr><th></th><th>Through-the-cycle (TTC), ciklussemleges</th><th>Point-in-time (PIT), ciklusfüggő</th></tr>
+</thead>
+<tbody>
+<tr><td>Mit mér?</td><td>feltétel nélküli PD: a gazdasági ciklus egészére átlagolt (hosszú távú átlagos) csődgyakoriság</td><td>feltételes PD: az aktuális gazdasági helyzetet tükröző csődvalószínűség</td></tr>
+<tr><td>Vasicek-modellben</td><td>\(\mathrm{PD}=E_F[\mathrm{PD}(F)]\)</td><td>\(\mathrm{PD}(F)\) az aktuális \(F\) mellett</td></tr>
+<tr><td>Tipikus forrás</td><td>hitelminősítők („rate through the cycle”), historikus csődráta-táblák</td><td>piaci (részvényár-alapú) modellek: Moody's KMV, Kamakura</td></tr>
+<tr><td>Reakció</td><td>stabil, ritkán változik; egy rövid távú visszaesés, amely a 3–5 éves PD-t alig érinti, nem változtat a minősítésen</td><td>gyorsan követi a piaci információt, nem cél a stabilitás</td></tr>
+<tr><td>Tőkére gyakorolt hatás</td><td>stabilabb tőkekövetelmény</td><td>a tőkekövetelmény a ciklussal együtt mozog (recesszióban nő)</td></tr>
+</tbody>
+</table></div>
+<p>Hull (28.2.2): a gazdasági tőke számításánál <em>feltételes</em> (ciklusspecifikus) modellben a várható és nem várt veszteség a jelenlegi gazdasági helyzetet tükrözi, <em>feltétel nélküli</em> (ciklussemleges) modellben a cikluson átlagolt feltételeket. A minősítők feltétel nélküli minősítésre törekednek, és az IRB-ben a PD- és LGD-becsléseknek is feltétel nélkülinek kell lenniük. Fontos a konzisztencia: ha az EL feltételes, az UL is legyen az, és fordítva. Az IRB-függvény így egy TTC PD-ből számolja a 99,9%-os rossz forgatókönyv feltételes PD-jét: \(\mathrm{WCDR}=\mathrm{PD}\bigl(F=-N^{-1}(0{,}999)\bigr)\). <em>Szemléltetés</em> (saját számítás a modellből): TTC \(\mathrm{PD}=1\%\), \(\rho=0{,}15\) mellett a PIT PD \(F=+2;\,+1;\,0;\,-1;\,-2;\,-3{,}09\) esetén rendre \(0{,}04;\,0{,}16;\,0{,}58;\,1{,}77;\,4{,}62;\,11{,}03\%\) – az utolsó éppen a WCDR (2b. ábra).</p>
+</section>
+<section id="w08-s4"><h2>Strukturális modellek: a Merton-modell</h2>
+<p>A strukturális modellek közvetlenül a vállalat eszközértékének alakulását modellezik, és ebből vezetik le a nemfizetést. A Merton-modell (1974) a hitelkockázat strukturális modellje: a vállalat egészének értékalakulásából vezeti le a vállalati értékpapírok értékét, a csődtávolságot és a csődvalószínűséget az opcióárazás segítségével. Jelölés: \(A\) eszközérték (\(V\)), \(E\) saját tőke (\(S\), piaci kapitalizáció), \(D\) az egyetlen, \(T\)-ben lejáró zérókupon-hitel névértéke (\(B\)); mérlegazonosság: \(A_t=E_t+B_t\).</p>
+<div class="def">
+<p class="bt">Merton-modell (Hull 17.8; képletgyűjtemény)</p>
+<p>Eszközérték: \(dA_t=\mu_A A_t\,dt+\sigma_A A_t\,dW_t\) (geometriai Brown-mozgás). Lejáratkor: ha \(A_T\ge D\), a hitelezők \(D\)-t, a részvényesek \(A_T-D\)-t kapnak; ha \(A_T\lt D\), csőd: a hitelezők megkapják a teljes \(A_T\)-t, a részvényesek semmit (korlátozott felelősség).</p>
+<p>\[ E_T=\max(A_T-D,0)\ \ \text{(long call)},\qquad B_T=\min(A_T,D)=D-\max(D-A_T,0)\ \ \text{(kockázatmentes kötvény + short put)}, \]</p>
+<p>azaz tőkeáttételes vállalat részvénye \(=\) vételi opció a vállalati eszközökre (kötési ár: a hitel névértéke \(D\), lejárat: a hitel lejárata \(T\)), kockázatos kötvény \(=\mathrm{PV}(D)-\) eladási opció:</p>
+<p>\[ E_0=A_0N(d_1)-De^{-rT}N(d_2),\qquad B_0=De^{-rT}-\bigl[De^{-rT}N(-d_2)-A_0N(-d_1)\bigr]=De^{-rT}N(d_2)+A_0N(-d_1) \]</p>
+<p>\[ d_1=\frac{\ln(A_0/D)+(r+\sigma_A^2/2)T}{\sigma_A\sqrt{T}},\quad d_2=d_1-\sigma_A\sqrt{T};\qquad \mathrm{DD}=\frac{\ln(A_0/D)+(\mu_A-\sigma_A^2/2)\,T}{\sigma_A\sqrt{T}} \]</p>
+<p>\[ \mathrm{EDF}=P(A_T\lt D)=1-N(\mathrm{DD})=N(-\mathrm{DD})\quad\text{(valós világ)},\qquad \mathrm{EDF}=N(-d_2)\quad\text{(kockázatsemleges világ, $\mu_A\to r$)} \]</p>
+<p>\(\ln A_T\sim N\bigl(\ln A_0+(\mu_A-\sigma_A^2/2)T;\ \sigma_A^2T\bigr)\); a csőd annál valószínűbb, minél nagyobb \(D\), és minél kisebb \(A_0\) és \(\mu_A\). DD (distance to default): hány szórásnyira van a várható eszközérték a csődponttól. Osztalék nélkül a vételi opciót nem érdemes lejárat előtt lehívni, azaz a részvényeseknek nem éri meg a hitelt korábban visszafizetni.</p>
+</div>
+<div class="key">
+<p class="bt">A Merton-modell feltevései (mintazh 1.)</p>
+<ul>
+<li>(i) az eszközérték geometriai Brown-mozgást követ;</li>
+<li>(ii) az eszközérték alakulása független a tőkeszerkezettől, speciálisan a hitelállomány nagyságától;</li>
+<li>(iii) az alaptermék (vállalati eszközök) nem kereskedett, de léteznek rá szóló kereskedett származtatott értékpapírok (részvény, kötvény), így ezek árának konzisztensnek kell lennie;</li>
+<li>(iv) nincsenek tranzakciós költségek, folyamatos a kereskedés;</li>
+<li>(v) a kockázatmentes kamatláb konstans;</li>
+<li>(vi) a tulajdonosok felelőssége korlátozott.</li>
+</ul>
+</div>
+<p>Kritika: a (ii) magas tőkeáttételnél problémás; a legkevésbé reális a (iii): az eszközök piaci értéke nem figyelhető meg, nem kereskednek vele. A modell leginkább tőzsdén jegyzett cégekre alkalmazható.</p>
+<figure><img src="fig/w08-merton.svg" alt="Merton-modell: szimulált eszközérték-pályák, lejáratkori lognormális eloszlás, csődpont, DD és EDF" loading="lazy"><figcaption>3. ábra. Merton-modell: szimulált eszközérték-pályák (piros: lejáratkor csőd), a lejáratkori lognormális eloszlás, a csődpont, DD és EDF. Szemléltetés a Hull-példa \(A_0\), \(\sigma_A\) értékeivel, feltételezett \(\mu_A=10\%\) mellett (vö. előadás 46. dia).</figcaption></figure>
+<p><strong>Kalibráció (KMV-eljárás), a számítás lépései.</strong> Az eszközérték és -volatilitás nem figyelhető meg, csak a saját tőke piaci értéke és volatilitása.</p>
+<ol>
+<li>Bemenetek: \(E_0\) (piaci kapitalizáció), \(\sigma_E\) (részvényvolatilitás), \(D\) (a hitel névértéke), \(T\), \(r\).</li>
+<li>Két ismeretlen (\(A_0\), \(\sigma_A\)), két egyenlet: (1) \(E_0=A_0N(d_1)-De^{-rT}N(d_2)\) (Black–Scholes); (2) \(\sigma_E E_0=\frac{\partial E}{\partial A}\sigma_A A_0=N(d_1)\,\sigma_A A_0\) (Itô-lemma, \(\partial E/\partial A=N(d_1)\) a delta). Numerikus megoldás (Excel Solver: \(F^2+G^2\) minimalizálása; R: BS() és BS_delta() függvényekkel, KMV.R).</li>
+<li>\(d_1\), \(d_2\) \(\Rightarrow\) kockázatsemleges \(\mathrm{PD}=N(-d_2)\); a hitel értéke \(B_0=A_0-E_0\), hitelfelár \(-\frac1T\ln(B_0/D)-r\).</li>
+<li>Valós PD-hez \(\mu_A\) is kell (\(\mathrm{DD}\), \(\mathrm{EDF}=N(-\mathrm{DD})\)); az árazáshoz \(\mu_A\) nem szükséges.</li>
+</ol>
+<p><strong>Példa</strong> (előadás, Hull 17.4; 8. handout): \(E_0=3\) M$, \(\sigma_E=80\%\), \(D=10\) M$, \(T=1\), \(r=5\%\) \(\Rightarrow\) \(A_0=12{,}40\), \(\sigma_A=21{,}23\%\), \(d_2=1{,}14\), kockázatsemleges \(\mathrm{PD}=N(-d_2)=12{,}7\%\). A hitel piaci értéke \(A_0-E_0=9{,}40\) M$ (ennyit ér a kötvény), az ígért kifizetés jelenértéke \(10e^{-0{,}05}=9{,}51\), a várható veszteség \((9{,}51-9{,}40)/9{,}51\approx1{,}2\%\), a megtérülés kb. 91%. A hitel implicit hozama folytonos kamatozással \(y=-\frac1T\ln(B_0/D)=6{,}24\%\), azaz a modell szerinti hitelfelár \(y-r\approx1{,}24\%\) (az eladási opció értéke \(\approx0{,}117\)); a szemináriumi megoldás a kockázatos hozamot diszkrét kamatozással közli: \(D/B_0-1=10/9{,}395-1=6{,}44\%\).</p>
+<p><strong>Teljesítmény, valós vs. kockázatsemleges PD.</strong> A Merton-modell és kiterjesztései jól <em>rangsorolják</em> a vállalatokat csődvalószínűség szerint; egy monoton transzformációval (amelyet a Moody's KMV és a Kamakura empirikusan becsül) valós világbeli PD-vé alakítható. A kockázatsemleges világban az eszközérték várható növekedése \(r\lt \mu_A\), ezért a kockázatsemleges PD nagyobb a valósnál. Kiterjesztések: csőd, ha az eszközérték bármikor egy korlát alá esik; több időpontban esedékes adósság.</p>
+</section>
+<section id="w08-s5"><h2>A KMV-modell</h2>
+<p>A Merton-modell gyakorlati, a pénzügyi intézmények által széles körben használt változata (KMV: Kealhofer, McQuown, Vasicek; ma Moody's KMV). Legfontosabb eleme nem az elmélet továbbfejlesztése, hanem a nagy, folyamatosan karbantartott <strong>nemfizetési adatbázis</strong>, amelyen a modell empirikusan tesztelhető és kalibrálható.</p>
+<ul>
+<li><strong>EDF</strong> (expected default frequency, várható nemfizetési gyakoriság): az adott vállalat egy éven belüli nemfizetési valószínűségének becslése. Vállalatspecifikus, szemben a rating-alapú becsléssel, amely szerint az azonos minősítésű cégek PD-je azonos és megegyezik a historikus átlaggal.</li>
+<li>\(A_0\) és \(\sigma_A\) iteratív meghatározása a megfigyelhető \(E_0\)-ból és \(\sigma_E\)-ből; bonyolultabb tőkeszerkezet is kezelhető.</li>
+<li>Csődtávolság: \(\mathrm{DD}=(A_0-\tilde D)/(\sigma_A A_0)\), ahol \(\tilde D\) a csődpont (nemfizetési küszöb): hány szórásnyira van a cég a csődtől (a Merton-féle DD argumentumának közelítése). Elméletileg \(\mathrm{EDF}=N(-\mathrm{DD})\), a gyakorlatban a DD–EDF kapcsolatot empirikus adatokból becsülik.</li>
+</ul>
+</section>
+<section id="w08-s6"><h2>A PD meghatározásának módszerei – összevetés</h2>
+<div class="scroll"><table>
+<thead>
+<tr><th></th><th>Historikus / minősítés alapú</th><th>Felárak, CDS (aktuáriusi szemlélet)</th><th>Strukturális (Merton, KMV)</th></tr>
+</thead>
+<tbody>
+<tr><td>Bemenet</td><td>minősítők kumulatív csődráta-táblái, átmenetmátrix; belső minősítés pénzügyi mutatókból (pl. Altman Z-score)</td><td>kötvényhozam-felár, CDS-spread, feltételezett megtérülési ráta</td><td>részvényár (\(E_0\)), részvényvolatilitás (\(\sigma_E\)), adósság (\(D\)), \(r\)</td></tr>
+<tr><td>PD típusa</td><td>valós világbeli, TTC jellegű</td><td>kockázatsemleges (\(\bar\lambda\approx s/(1-R)\))</td><td>\(N(-d_2)\) kockázatsemleges; \(\mu_A\)-val, ill. KMV-leképezéssel valós (EDF)</td></tr>
+<tr><td>Előny</td><td>hosszú idősor, egyszerű; hitel-VaR-hoz, forgatókönyvekhez</td><td>piaci alapú, gyorsan reagál; hiteltermékek árazásához</td><td>vállalatspecifikus, PIT, gyorsan követi a piaci információt</td></tr>
+<tr><td>Hátrány</td><td>ritkán változik; azonos minősítés = azonos PD; csak minősített cégekre</td><td>likviditási és kockázati prémium miatt felülbecsli a valós PD-t; \(R\) feltevése</td><td>csak tőzsdei cégekre; az eszközérték nem figyelhető meg; egyszerűsített tőkeszerkezet</td></tr>
+</tbody>
+</table></div>
+<div class="key">
+<p class="bt">Lényeg</p>
+<p>Vasicek/ASRF: \(\mathrm{WCDR}=N\bigl[(N^{-1}(\mathrm{PD})+\sqrt{\rho}N^{-1}(0{,}999))/\sqrt{1-\rho}\bigr]\); nagy, granulált portfólió + egy közös tényező \(\Rightarrow\) a tőke kitettségenként összeadható: \(\mathrm{EAD}\cdot\mathrm{LGD}\cdot(\mathrm{WCDR}-\mathrm{PD})\cdot\mathrm{MA}\cdot1{,}06\), \(\mathrm{RWA}=12{,}5\cdot\)tőke. \(\rho\uparrow\Rightarrow\mathrm{WCDR}\uparrow\); vállalati \(\rho\) 0,12–0,24, a PD-vel csökken. TTC = feltétel nélküli, ciklusra átlagolt PD (IRB-input); PIT = aktuális, feltételes PD. Merton: részvény = call az eszközökre, hitel = \(\mathrm{PV}(D)-\)put; \(\mathrm{EDF}=N(-\mathrm{DD})\), kockázatsemlegesen \(N(-d_2)\); KMV: \(E_0,\sigma_E\Rightarrow A_0,\sigma_A\) + empirikus DD–EDF leképezés.</p>
+</div>
+</section>
+<p class="src">Források: Illés Ferenc előadásának diái nem álltak rendelkezésre; az 1–3. szakasz Hull: Risk Management and Financial Institutions 19.2 (Vasicek-modell), 25.8 (IRB, VI. rész), 17.1 és 28.2.2 (ciklus), a 7. szemináriumi segédlet (Szese7) és a Képletgyűjtemény alapján készült. Strukturális modellek: KMV szemináriumi jegyzet (KMVszese), 8. handout (Hitelkockázat 2., első fele), KMV.R, PKK 7. előadás 42–48. dia (2026.11.03.), Hull 17.8; PKK mintazh 1. kérdés; szóbeli tételsor 8. és 10. tétel.</p>
+</article>

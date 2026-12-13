@@ -1,0 +1,1741 @@
+[
+ {
+  "id": "w07-01",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 1,
+  "question": "Miben különbözik a hitelkockázat a csődkockázattól?",
+  "options": [
+   "A csődkockázat tágabb: a hitelminőség romlásából eredő értékvesztést is tartalmazza, a hitelkockázat csak a nemfizetést.",
+   "A hitelkockázat tágabb: a piac által érzékelt csődvalószínűség menet közbeni változását (minősítés, felár, eszközérték) is tartalmazza.",
+   "A hitelkockázat a piaci árak (kamatlábak, árfolyamok) változásából, a csődkockázat a partner nemteljesítéséből eredő veszély.",
+   "A két fogalom azonos tartalmú: mindkettő csak a lejáratkori nemfizetés valószínűségét méri, a menet közbeni változást nem."
+  ],
+  "correct": 1,
+  "explanation": "A csődkockázat (default risk) annak valószínűsége, hogy az adós nem tudja teljesen megfizetni tartozását. A hitelkockázat ennél tágabb: a csődvalószínűség menet közbeni változása – és így a minősítés, a kockázatmentes hozam fölötti felár és az eszköz értékének változása – is beletartozik. A fordított viszony tehát téves; a piaci árak változásából eredő veszteség a piaci kockázat definíciója; a két fogalom nem azonos."
+ },
+ {
+  "id": "w07-02",
+  "week": 7,
+  "tetel": [
+   8
+  ],
+  "difficulty": 1,
+  "question": "Mit becsül a bank saját maga az alap (foundation) IRB-módszerben?",
+  "options": [
+   "A PD-t és az LGD-t; csak az EAD és a futamidő (2,5 év) felügyeleti érték.",
+   "A PD-t, az LGD-t, az EAD-t és a futamidőt is; csak a korrelációs paramétert adja a szabályozó.",
+   "Csak a PD-t; az LGD (45% / 75%), az EAD és a futamidő (2,5 év) felügyeleti érték.",
+   "Semmit: a kockázati súlyokat a külső minősítés alapján a szabályozó adja meg."
+  ],
+  "correct": 2,
+  "explanation": "Alap IRB-ben csak a PD belső becslés (padló 0,03%); az LGD (45% / 75%), az EAD és az \\(M=2{,}5\\) év felügyeleti. Mind a négy paraméter saját becslése a fejlett IRB jellemzője; a külső minősítés szerinti súly a sztenderd módszer. A korrelációt (\\(\\rho\\)) mindkét IRB-változatban a szabályozó adja."
+ },
+ {
+  "id": "w07-03",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 1,
+  "question": "Milyen csődvalószínűséget kapunk a kötvényhozam-felárakból, illetve a CDS-spreadekből?",
+  "options": [
+   "Valós világbeli PD-t, amely jellemzően megegyezik a hitelminősítők historikus csődrátáival.",
+   "Kockázatsemleges PD-t, amely jellemzően kisebb a valós PD-nél, mert a felárból a likviditási prémium levonódik.",
+   "Kockázatsemleges PD-t, amely jellemzően nagyobb a historikus csődráta-táblákból adódó valós PD-nél.",
+   "Valós világbeli, ciklussemleges (TTC) PD-t, amely közvetlenül az IRB-tőkefüggvény bemenete."
+  ],
+  "correct": 2,
+  "explanation": "A felárak és a CDS-díjak (aktuáriusi szemlélet) kockázatsemleges PD-t adnak, a minősítők historikus adatai valósat. A kockázatsemleges PD jóval nagyobb, és a különbség a minősítés romlásával nő (illikviditás, a kereskedők szubjektív PD-je, főként a nem diverzifikálható szisztematikus csődkockázat prémiuma). Az IRB-be ciklussemleges (TTC) valós PD kell, nem a felárból számolt."
+ },
+ {
+  "id": "w07-04",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 2,
+  "question": "Mi a legfontosabb oka annak, hogy a kockázatsemleges PD nagyobb a valós (historikus) PD-nél?",
+  "options": [
+   "A minősítők csődstatisztikái hiányosak, ezért a historikus PD szisztematikusan alulbecsült, a kockázatsemleges a helyes érték.",
+   "A kockázatsemleges világban a várható kifizetést magasabb, kockázattal korrigált hozammal diszkontáljuk, ez növeli a PD-t.",
+   "A kockázatsemleges világban a megtérülési ráta mindig nulla, ezért ugyanahhoz a felárhoz nagyobb PD tartozik.",
+   "A csődök nem függetlenek: a nem diverzifikálható szisztematikus csődkockázatért kockázati prémium jár."
+  ],
+  "correct": 3,
+  "explanation": "Hull négy okot említ: a vállalati kötvények illikvidek; a kereskedők szubjektív PD-je magasabb lehet; a legfontosabb a szisztematikus (nem diverzifikálható) csődkockázat prémiuma; végül a ferde, korlátos felértékű kötvényhozamok. A kockázatsemleges világban épp a kockázatmentes kamattal diszkontálunk, ezért kell nagyobb PD-vel visszaadni az alacsonyabb piaci árat. A historikus PD nem „hibás”: a két PD más-más célra szolgál, és a kockázatsemleges világban sem nulla a megtérülés."
+ },
+ {
+  "id": "w07-05",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 2,
+  "question": "Melyik párosítás helyes a PD-típusok felhasználására?",
+  "options": [
+   "Hiteltermék árazása, csődköltség jelenértéke: valós PD; hitel-VaR és forgatókönyvelemzés: kockázatsemleges PD.",
+   "Hiteltermék árazása, csődköltség jelenértéke: kockázatsemleges PD; hitel-VaR és forgatókönyvelemzés: valós PD.",
+   "Árazáshoz és hitel-VaR-hoz is kockázatsemleges PD, mert csak az tartalmazza a friss piaci információt.",
+   "Árazáshoz és hitel-VaR-hoz is valós PD, mert csak az tükrözi a tényleges csődgyakoriságot."
+  ],
+  "correct": 1,
+  "explanation": "Az árazás kockázatsemleges világban történik (várható kifizetés, kockázatmentes diszkontálás), ezért ott a felárakból kapott PD kell. A VaR és a forgatókönyvelemzés azt kérdezi, mi történhet valójában, ezért a kimeneteket valós PD-vel súlyozzuk (a CreditMetrics is így tesz: valós súlyok, felárakkal történő átértékelés)."
+ },
+ {
+  "id": "w07-06",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 3,
+  "question": "Az S&P kumulatív csődráta-táblája szerint egy CCC/C minősítésű cég 2 éven belül 38,33%, 3 éven belül 43,42% valószínűséggel megy csődbe. Mekkora a 3. év feltételes csődvalószínűsége?",
+  "options": [
+   "8,25%",
+   "5,09%",
+   "13,28%",
+   "14,47%"
+  ],
+  "correct": 0,
+  "explanation": "Feltétel nélküli PD a 3. évre: \\(Q(3)-Q(2)=43{,}42\\%-38{,}33\\%=5{,}09\\%\\). Túlélés a 2. év végéig: \\(V(2)=1-0{,}3833=61{,}67\\%\\). Feltételes PD \\(=5{,}09\\%/61{,}67\\%=8{,}25\\%\\). Az 5,09% a feltétel nélküli érték; a 13,28% a \\(Q(2)\\)-vel (a túlélés helyett) osztott hibás eredmény; a 14,47% a 3 éves kumulatív PD harmada, ami nem feltételes valószínűség."
+ },
+ {
+  "id": "w07-07",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 1,
+  "question": "Mit jelent a \\(\\lambda(t)\\) intenzitás (hazard rate)?",
+  "options": [
+   "\\(\\lambda(t)\\Delta t\\) a \\((t,t+\\Delta t]\\) időszakbeli csőd feltétel nélküli, 0-ból nézett valószínűsége.",
+   "A \\(t\\) időpontig bekövetkező csőd kumulatív valószínűsége, azaz \\(Q(t)=1-V(t)\\).",
+   "A csődkori veszteségráta, \\(1-R\\), egységnyi időre vetítve és a túléléssel súlyozva.",
+   "\\(\\lambda(t)\\Delta t\\) a \\((t,t+\\Delta t]\\) időszakbeli csőd valószínűsége, feltéve, hogy \\(t\\)-ig nem volt csőd."
+  ],
+  "correct": 3,
+  "explanation": "Az intenzitás a pillanatnyi feltételes PD: \\(dV/dt=-\\lambda(t)V(t)\\), így \\(V(t)=e^{-\\int_0^t\\lambda(\\tau)d\\tau}\\) és \\(Q(t)=1-e^{-\\bar\\lambda(t)t}\\). A feltétel nélküli változat a 0-ból nézett valószínűség, \\(Q(t)\\) a kumulatív PD, az \\(1-R\\) pedig az LGD – egyik sem intenzitás."
+ },
+ {
+  "id": "w07-08",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 2,
+  "question": "Hogyan alakul a kumulatív csődráta-táblából számolt éves (feltétel nélküli) PD a futamidő előrehaladtával?",
+  "options": [
+   "Jó minősítésnél jellemzően nő, rossznál (pl. CCC/C) csökken, mert az első éveket túlélők helyzete javul.",
+   "Jó minősítésnél jellemzően csökken, rossz minősítésnél nő, mert a gyenge cégek helyzete évről évre tovább romlik.",
+   "Minden minősítésnél állandó, mert a minősítők a gazdasági ciklus egészére átlagolt (TTC) csődrátát közlik.",
+   "Minden minősítésnél nő, mert a kumulatív csődráta a futamidővel monoton növekszik."
+  ],
+  "correct": 0,
+  "explanation": "A jó minősítésű cég helyzete idővel inkább romolhat, ezért éves PD-je nő; a rossz minősítésű, ha túléli az első 1–2 évet, javul: CCC/C esetén az 1–4. évre 28,30; 10,03; 5,09; 2,94%. A kumulatív csődráta valóban monoton nő, de ebből nem következik, hogy az éves növekmény is nő; a „rate through the cycle” a minősítés stabilitására vonatkozik, nem az éves PD időprofiljára."
+ },
+ {
+  "id": "w07-09",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 1,
+  "question": "Mi történik egy CDS-szerződésben hitelesemény (pl. csőd) bekövetkezésekor?",
+  "options": [
+   "A védelem eladója \\(N(1-R)\\) összeget fizet; a vevő még megfizeti az időarányos díjat, utána nincs több díj.",
+   "A védelem vevője fizet \\(N(1-R)\\) összeget az eladónak, és a díjfizetés is azonnal megszűnik.",
+   "Az eladó a teljes névértéket fizeti \\(R\\)-től függetlenül, a vevő a hátralévő díjakat egy összegben rendezi.",
+   "Az eladó \\(N\\cdot R\\) összeget fizet, a vevő pedig a lejáratig tovább fizeti a CDS-díjat."
+  ],
+  "correct": 0,
+  "explanation": "A vevő a lejáratig vagy a hiteleseményig fizet díjat (CDS-spread); hiteleseménykor az eladó kompenzál: \\(N(1-R)\\) (fizikai elszámolásnál a vevő névértéken eladhatja a kötvényeket, pénzbelinél aukció határozza meg a CTD értékét). Csődkor még esedékes az időarányos díj: pl. 100 M USD, 90 bp/év negyedévente, csőd 3 év 1 hónap után, \\(R=40\\%\\): a vevő 75 000 USD időarányos díjat fizet, az eladó 60 M USD-t. A többi változat a fizetés irányát, nagyságát vagy a díjfizetés megszűnését rontja el."
+ },
+ {
+  "id": "w07-10",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 2,
+  "question": "Egy 5 éves par vállalati kötvény hozama 6%, ugyanerre a névre az 5 éves CDS-spread 100 bp. Milyen arbitrázs adódik, ha a kockázatmentes hozam 4,5%?",
+  "options": [
+   "Kötvény short + védelemeladás, mert a kötvény + CDS kombináció drágább, mint az azonos lejáratú kockázatmentes kötvény.",
+   "Védelemvásárlás kötvény nélkül, mert a 100 bp-os CDS-spread jóval alacsonyabb a kötvény 6%-os hozamánál.",
+   "Kötvényvétel védelem nélkül, mert a kötvény 6%-os hozama meghaladja a 4,5%-os kockázatmentes hozamot.",
+   "Kötvényvétel + védelemvásárlás finanszírozva: a kombináció kb. 5%-ot hoz kockázatmentesen 4,5%-os forrásköltség mellett."
+  ],
+  "correct": 3,
+  "explanation": "Par kötvény + CDS-védelem ≈ kockázatmentes kötvény, hozama \\(6\\%-1\\%=5\\%\\). Ha a kockázatmentes hozam csak 4,5%, ezt a szintetikus kockázatmentes pozíciót olcsóbban finanszírozva kockázatmentes többlethozam érhető el (kötvényvétel + védelemvásárlás). 5,5%-os kockázatmentes hozamnál fordítva: kötvény short + védelemeladás. Védelem nélkül a kötvényvétel nem kockázatmentes, a CDS önmagában pedig nem arbitrázs."
+ },
+ {
+  "id": "w07-11",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás írja le helyesen a CDS szemináriumi árazását (díjfizetés év végén, csőd az év közepén)?",
+  "options": [
+   "A díjfizetéseket a feltétel nélküli PD-vel, a csődkifizetést és az időarányos díjat a túlélési valószínűséggel súlyozzuk; \\(s\\)-et a két láb PV-jének egyenlősége adja.",
+   "Mindkét lábat valós (historikus) PD-vel súlyozzuk, és a referenciaegység kötvényhozamával diszkontálunk; \\(s\\) a két láb PV-jének aránya.",
+   "A díjfizetéseket a túlélési valószínűséggel, a csődkifizetést és az időarányos díjat a feltétel nélküli PD-vel súlyozzuk; \\(s\\)-et a két láb PV-jének egyenlősége adja.",
+   "A díjfizetéseket a túlélési valószínűséggel súlyozzuk; \\(s\\) az a díj, amelynél a díjláb PV-je a védelmi láb PV-jének \\((1-R)\\)-szerese."
+  ],
+  "correct": 2,
+  "explanation": "A díj csak addig jár, amíg nincs csőd, ezért \\(V(t_i)\\)-vel súlyozzuk; a csődkifizetés és az időarányos díj az \\(i\\). évbeli csődhöz kötődik, így súlyuk a feltétel nélküli \\(q_i=V(t_{i-1})-V(t_i)\\). Kockázatsemleges PD-kkel és kockázatmentes diszkontálással: \\(s\\left[\\sum V(t_i)e^{-rt_i}+\\sum q_i\\tfrac12e^{-r(t_i-0{,}5)}\\right]=\\sum q_i(1-R)e^{-r(t_i-0{,}5)}\\). Az \\((1-R)\\) már a védelmi lábban szerepel, másodszor nem kell alkalmazni."
+ },
+ {
+  "id": "w07-12",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 3,
+  "question": "5 éves CDS árazásánál (névérték 1, \\(r=5\\%\\), \\(R=40\\%\\), évi 2% feltételes PD) a díjfizetések PV-je \\(4{,}0704\\,s\\), a csődkori időarányos díj PV-je \\(0{,}0426\\,s\\), a várható csődkifizetés PV-je 0,0511. Mekkora a CDS-spread?",
+  "options": [
+   "1,24% évente",
+   "1,26% évente",
+   "2,07% évente",
+   "0,74% évente"
+  ],
+  "correct": 0,
+  "explanation": "\\(s=0{,}0511/(4{,}0704+0{,}0426)=1{,}24\\%\\) évente. Ha az időarányos díjat kihagyjuk, \\(0{,}0511/4{,}0704=1{,}26\\%\\) adódik. A 2,07% az \\(s/(1-R)\\), vagyis az intenzitás becslése (ellenőrzésként ≈ a 2%-os feltételes PD), a 0,74% pedig \\((1-R)\\)-rel még egyszer megszorzott érték – az LGD már benne van a 0,0511-ben."
+ },
+ {
+  "id": "w07-13",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 3,
+  "question": "1 éves zérókupon-kötvény, névérték 100, \\(r=10\\%\\) (folytonos), valós PD = 5%, LGD = 100%. A csődkockázat nem diverzifikálható, ezért a várható kifizetést 12%-kal diszkontálják: \\(B=95e^{-0{,}12}=84{,}26\\). Mekkora az ezt az árat visszaadó kockázatsemleges PD?",
+  "options": [
+   "5,00%",
+   "15,74%",
+   "6,23%",
+   "6,88%"
+  ],
+  "correct": 3,
+  "explanation": "Kockázatsemlegesen \\(r\\)-rel diszkontálunk: \\(100(1-q)e^{-0{,}10}=84{,}26\\Rightarrow q=1-84{,}26\\,e^{0{,}10}/100=6{,}88\\%\\), ami nagyobb a valós 5%-nál. Az 5% a valós PD (diverzifikálható esetben ez 85,96-os árat adna); a 15,74% a diszkontálás nélküli \\(1-84{,}26/100\\); a 6,23 a hitelbiztosítás maximális díja, \\(B^*-B=90{,}48-84{,}26\\), nem valószínűség."
+ },
+ {
+  "id": "w07-14",
+  "week": 7,
+  "tetel": [
+   8
+  ],
+  "difficulty": 1,
+  "question": "Mekkora a lakóingatlannal fedezett jelzáloghitel kockázati súlya Bázel I-ben, illetve a Bázel II sztenderd módszerében?",
+  "options": [
+   "50%, illetve 35%",
+   "100%, illetve 75%",
+   "50%, illetve 75%",
+   "35%, illetve 50%"
+  ],
+  "correct": 0,
+  "explanation": "A szemináriumi példában (10 M USD jelzáloghitel) Bázel I: \\(\\mathrm{RWA}=0{,}5\\cdot10=5\\) M USD, Bázel II sztenderd: \\(0{,}35\\cdot10=3{,}5\\) M USD. A 75% az egyéb lakossági kitettség sztenderd súlya, a 100% a vállalati (Bázel I-ben az egyéb) kitettségé."
+ },
+ {
+  "id": "w07-15",
+  "week": 7,
+  "tetel": [
+   8
+  ],
+  "difficulty": 3,
+  "question": "10 M USD lakossági jelzáloghitel, PD = 1%, LGD = 30%, \\(\\rho=0{,}15\\); ebből \\(\\mathrm{WCDR}=11{,}03\\%\\). Mekkora az IRB szerinti RWA (lakossági kitettség: nincs MA; 1,06-os szorzó nélkül)?",
+  "options": [
+   "4,14 M USD",
+   "0,30 M USD",
+   "3,76 M USD",
+   "0,38 M USD"
+  ],
+  "correct": 2,
+  "explanation": "Tőke \\(=\\mathrm{EAD}\\cdot\\mathrm{LGD}\\cdot(\\mathrm{WCDR}-\\mathrm{PD})=10\\cdot0{,}3\\cdot(0{,}1103-0{,}01)=0{,}301\\) M USD, \\(\\mathrm{RWA}=12{,}5\\cdot0{,}301=3{,}76\\) M USD. A 4,14 az EL levonása nélkül (\\(12{,}5\\cdot10\\cdot0{,}3\\cdot0{,}1103\\)) adódik; a 0,30 maga a tőke, nem az RWA; a 0,38 a \\(12{,}5\\cdot\\mathrm{EL}=12{,}5\\cdot0{,}03\\) – az EL-t az árazás és a céltartalék fedezi, nem a tőke."
+ },
+ {
+  "id": "w07-16",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 2,
+  "question": "Legfeljebb mennyit érdemes fizetni egy kockázatos kötvény hitelbiztosításáért (a CDS elméleti díja)?",
+  "options": [
+   "A névérték és a kockázatos kötvény árának különbségét, \\(\\text{NÉ}-B\\), mert csődkor legfeljebb a teljes névérték veszhet el.",
+   "A kockázatmentes és a kockázatos kötvény árának különbségét, \\(B^*-B\\), vagyis a várható hitelveszteség jelenértékét.",
+   "A kockázatos kötvény árának valós PD-szeresét, \\(\\mathrm{PD}\\cdot B\\), mert pontosan ennyi a kötvény várható vesztesége.",
+   "A kockázatmentes kötvény árának LGD-szeresét, \\(\\mathrm{LGD}\\cdot B^*\\), mert csődkor ennyi vész el."
+  ],
+  "correct": 1,
+  "explanation": "\\(\\mathrm{PV}(\\text{hitelveszteség})=\\mathrm{PV}(\\mathrm{PD}\\cdot\\mathrm{LGD}\\cdot\\mathrm{EAD})=B^*-B\\): a biztosított kockázatos kötvény a kockázatmentessel egyenértékű. A szemináriumi példában 90,48 − 85,96 = 4,52 (diverzifikálható kockázat), ill. 90,48 − 84,26 = 6,23 (nem diverzifikálható). A \\(\\text{NÉ}-B\\) a pénz időértékét is tartalmazza; a \\(\\mathrm{PD}\\cdot B\\) kihagyja az LGD-t és rossz alapra vetít; az \\(\\mathrm{LGD}\\cdot B^*\\) a csőd valószínűségét hagyja ki."
+ },
+ {
+  "id": "w07-17",
+  "week": 7,
+  "tetel": [
+   9
+  ],
+  "difficulty": 1,
+  "question": "Mit jelent a CDS-ben a legolcsóbban szállítható kötvény (cheapest-to-deliver)?",
+  "options": [
+   "A védelem eladója választja ki a legolcsóbb kötvényt, amelyet csődkor a vevőnek névértéken, készpénz helyett átad.",
+   "A védelem vevője az azonos szenioritású szállítható kötvények közül a legolcsóbbat adja el névértéken.",
+   "A referenciaegység legrövidebb hátralévő lejáratú kötvénye, amelynek piaci ára csődkor várhatóan a legmagasabb.",
+   "A CDS-index (pl. iTraxx) legalacsonyabb spreadű tagjának kötvénye, amely a díj alapja."
+  ],
+  "correct": 1,
+  "explanation": "Fizikai elszámolásnál a vevő névértéken eladhatja a referenciaegység kötvényeit; ha több azonos szenioritású kötvény szállítható, a legolcsóbbat választja (CTD-opció – az egyik oka a CDS–kötvény bázisnak). Pénzbeli elszámolásnál aukció határozza meg a CTD kötvény értékét. Nem az eladó választ, és nincs köze a lejárathoz vagy az indexhez."
+ },
+ {
+  "id": "w08-01",
+  "week": 8,
+  "tetel": [
+   8
+  ],
+  "difficulty": 1,
+  "question": "A Vasicek-féle egyfaktoros modellben \\(U_i=\\sqrt{\\rho}\\,F+\\sqrt{1-\\rho}\\,Z_i\\). Mit jelöl \\(F\\)?",
+  "options": [
+   "Az \\(i\\)-edik adós egyedi (idioszinkratikus) kockázati tényezőjét, amely más adósokra nem hat.",
+   "Az adós csődküszöbét, \\(N^{-1}(\\mathrm{PD}_i)\\)-t, amely alá esve csődbe megy.",
+   "A szabályozó által előírt kopulakorrelációt az adósok között.",
+   "A közös, szisztematikus tényezőt (a gazdaság állapotát), amely minden adósra hat."
+  ],
+  "correct": 3,
+  "explanation": "\\(F\\) és \\(Z_i\\) független standard normálisok: \\(F\\) a közös tényező, \\(Z_i\\) az egyedi; így \\(U_i\\sim N(0,1)\\) és \\(\\operatorname{corr}(U_i,U_j)=\\rho\\). Az adós csődbe megy, ha \\(U_i<N^{-1}(\\mathrm{PD}_i)\\) – ez a küszöb; \\(\\rho\\) a korreláció. Egyik sem \\(F\\)."
+ },
+ {
+  "id": "w08-02",
+  "week": 8,
+  "tetel": [
+   8
+  ],
+  "difficulty": 2,
+  "question": "Miért számolható az IRB-tőke kitettségenként, és miért adhatók össze a kitettségenkénti tőkék?",
+  "options": [
+   "Mert a csődök a modellben függetlenek, így a kitettségenkénti veszteségek és tőkeigények egyszerűen összeadódnak.",
+   "Mert a VaR mindig szubadditív, így a kitettségenkénti VaR-ok összege a portfólió VaR-jának mindig felső korlátja.",
+   "Egy tényező és teljes granularitás mellett a portfólió-percentilis a feltételes kitettségveszteségek összege.",
+   "Mert a koncentrációs kockázatot az 1. pillérben külön tőketétel fedezi, így a kitettségek egymástól függetlenek."
+  ],
+  "correct": 2,
+  "explanation": "Gordy (2003): az ASRF-feltevések mellett a portfólió \\(X\\)-percentilisű vesztesége \\(\\approx\\sum_i\\mathrm{WCDR}_i\\,\\mathrm{EAD}_i\\,\\mathrm{LGD}_i\\), így a tőkeigény csak a kitettség saját paramétereitől függ, és nem attól, mi van még a portfólióban. A csődök nem függetlenek (a közös \\(F\\)-en keresztül korreláltak); a VaR nem mindig szubadditív; a koncentrációs kockázat a 2. pillér feladata."
+ },
+ {
+  "id": "w08-03",
+  "week": 8,
+  "tetel": [
+   8
+  ],
+  "difficulty": 2,
+  "question": "Mi következik a Vasicek-modellben, ha az adósok közötti korreláció \\(\\rho=0\\)?",
+  "options": [
+   "\\(\\mathrm{WCDR}=\\mathrm{PD}\\): nagy portfólióban a csődráta mindig PD, a nem várt veszteség és a tőkeigény nulla.",
+   "\\(\\mathrm{WCDR}=0\\): korreláció nélkül nincs együttes csőd, így a 99,9%-os csődráta is nulla.",
+   "\\(\\mathrm{WCDR}=99{,}9\\%\\): korreláció nélkül az egyedi kockázat dominál, így a csődráta a konfidenciaszinttel egyenlő.",
+   "\\(\\mathrm{WCDR}=\\mathrm{PD}\\cdot N^{-1}(0{,}999)\\): a csődráta a PD és a standard normális eloszlás 99,9%-os kvantilisének szorzata."
+  ],
+  "correct": 0,
+  "explanation": "\\(\\rho=0\\)-nál \\(\\mathrm{WCDR}=N[N^{-1}(\\mathrm{PD})]=\\mathrm{PD}\\): független csődöknél a granulált portfólió csődrátája determinisztikusan PD, tehát \\(\\mathrm{UL}=\\mathrm{EAD}\\cdot\\mathrm{LGD}\\cdot(\\mathrm{WCDR}-\\mathrm{PD})=0\\). A csődráták évről évre tapasztalt ingadozása mutatja, hogy a valóságban \\(\\rho>0\\). A többi kifejezés nem a Vasicek-képlet \\(\\rho=0\\) határesete."
+ },
+ {
+  "id": "w08-04",
+  "week": 8,
+  "tetel": [
+   8
+  ],
+  "difficulty": 2,
+  "question": "Hogyan függ a vállalati kitettségek felügyeleti korrelációja a PD-től, és miért?",
+  "options": [
+   "Nő (kb. 0,12-ről 0,24-re): a gyengébb adósok recesszióban együtt mennek csődbe, ezért erősebb a függésük.",
+   "Csökken (kb. 0,24-ről 0,12-re): a gyengébb adósok csődje inkább egyedi okú, kevésbé függ a gazdaság állapotától.",
+   "Állandó 0,15, mert a vállalati kitettségekre a szabályozó PD-től független korrelációt ír elő.",
+   "Csökken (0,24-ről 0,12-re), hogy a magasabb PD miatti nagyobb tőkeigényt a szabályozó teljesen kioltsa."
+  ],
+  "correct": 1,
+  "explanation": "\\(\\rho\\approx0{,}12\\,(1+e^{-50\\,\\mathrm{PD}})\\): kis PD-nél kb. 0,24, nagy PD-nél 0,12. A jobb adósokat inkább a gazdaság egészének romlása viszi csődbe, a gyengébbeket egyedi tényezők. A 0,15 a lakóingatlannal fedezett lakossági hitelek korrelációja. A csökkenő \\(\\rho\\) nem oltja ki a PD hatását: a tőke a PD-ben nő (konkáv módon)."
+ },
+ {
+  "id": "w08-05",
+  "week": 8,
+  "tetel": [
+   8
+  ],
+  "difficulty": 2,
+  "question": "Mi a futamidő-korrekció (MA) szerepe az IRB-tőkefüggvényben?",
+  "options": [
+   "Egy évnél hosszabb kitettség értéke leminősítés miatt is csökkenhet; \\(M=1\\)-nél \\(\\mathrm{MA}=1\\), és jó adósnál nagyobb a futamidő hatása.",
+   "A hosszabb futamidő erősebb diszkontálást jelent, ezért hosszú futamidőnél \\(\\mathrm{MA}<1\\), ami csökkenti a tőkét.",
+   "Egy évnél hosszabb kitettség értéke leminősítés miatt is csökkenhet; \\(M=2{,}5\\)-nél \\(\\mathrm{MA}=1\\), és rossz adósnál nagyobb a hatás.",
+   "A lakossági kitettségeknél a legnagyobb, mert ott a leghosszabbak a futamidők (pl. jelzáloghiteleknél)."
+  ],
+  "correct": 0,
+  "explanation": "\\(\\mathrm{MA}=\\frac{1+(M-2{,}5)b}{1-1{,}5b}\\), \\(b=[0{,}11852-0{,}05478\\ln\\mathrm{PD}]^2\\). \\(M=1\\)-nél a számláló \\(1-1{,}5b\\), így \\(\\mathrm{MA}=1\\); \\(M=2{,}5\\)-nél \\(\\mathrm{MA}=1/(1-1{,}5b)>1\\) (PD = 1%-nál 1,26). Mivel \\(b\\) a PD-vel csökken, jó adósnál erősebb a futamidő hatása. Lakossági kitettségre nincs MA."
+ },
+ {
+  "id": "w08-06",
+  "week": 8,
+  "tetel": [
+   8
+  ],
+  "difficulty": 3,
+  "question": "Mekkora a vállalati kitettség felügyeleti korrelációja PD = 1% mellett a \\(\\rho\\approx0{,}12\\,(1+e^{-50\\,\\mathrm{PD}})\\) közelítéssel?",
+  "options": [
+   "0,239",
+   "0,146",
+   "0,121",
+   "0,193"
+  ],
+  "correct": 3,
+  "explanation": "\\(\\rho=0{,}12\\,(1+e^{-50\\cdot0{,}01})=0{,}12\\,(1+e^{-0{,}5})=0{,}12\\cdot1{,}6065=0{,}193\\). A 0,239 az 50-es szorzó elhagyásával (\\(e^{-0{,}01}\\)), a 0,121 a PD 10%-ként való behelyettesítésével (\\(e^{-5}\\)), a 0,146 a hibás \\(0{,}24\\,e^{-0{,}5}\\) képlettel adódik. Az eredmény a 0,12–0,24 sávba esik, és a PD növekedésével a 0,12 felé tart."
+ },
+ {
+  "id": "w08-07",
+  "week": 8,
+  "tetel": [
+   8
+  ],
+  "difficulty": 3,
+  "question": "Vállalati hitel, alap IRB: PD = 1%, LGD = 45%, \\(M=2{,}5\\); ebből \\(\\rho=0{,}193\\), \\(\\mathrm{WCDR}=14{,}0\\%\\), \\(\\mathrm{MA}=1{,}26\\). Mekkora a kockázati súly (az 1,06-os skálázó tényezővel)?",
+  "options": [
+   "kb. 92%",
+   "kb. 73%",
+   "kb. 105%",
+   "kb. 98%"
+  ],
+  "correct": 3,
+  "explanation": "Tőke az EAD %-ában: \\(0{,}45\\cdot(0{,}140-0{,}01)\\cdot1{,}26\\cdot1{,}06=7{,}8\\%\\); kockázati súly \\(=12{,}5\\cdot7{,}8\\%\\approx98\\%\\), közel a minősítés nélküli vállalat 100%-os sztenderd súlyához. A 92% az 1,06 elhagyásával, a 73% az MA és az 1,06 elhagyásával, a 105% a PD levonása nélkül (a VaR-ra, nem az UL-re) adódik."
+ },
+ {
+  "id": "w08-08",
+  "week": 8,
+  "tetel": [
+   10
+  ],
+  "difficulty": 1,
+  "question": "Mi a részvény a Merton-modellben?",
+  "options": [
+   "Eladási opció a vállalat eszközeire, kötési ára a hitel névértéke, lejárata a hitel lejárata.",
+   "Vételi opció a vállalat eszközeire, kötési ára a hitel névértéke, lejárata a hitel lejárata.",
+   "Vételi opció a vállalat hitelére, kötési ára a vállalati eszközök értéke, lejárata a hitel lejárata.",
+   "Kockázatmentes kötvény mínusz egy eladási opció a vállalat eszközeire, kötési ár a hitel névértéke."
+  ],
+  "correct": 1,
+  "explanation": "Korlátozott felelősség mellett lejáratkor \\(E_T=\\max(A_T-D,0)\\): long call az eszközökre (\\(K=D\\)). A hitel \\(B_T=\\min(A_T,D)=D-\\max(D-A_T,0)\\), azaz kockázatmentes kötvény + short put – ez az utolsó leírás, de az a hitelre vonatkozik, nem a részvényre. A put a hitelezők által a részvényeseknek implicit kiírt csődbiztosítás."
+ },
+ {
+  "id": "w08-09",
+  "week": 8,
+  "tetel": [
+   10
+  ],
+  "difficulty": 2,
+  "question": "Melyik Merton-feltevést tartják a legkevésbé reálisnak, és miért?",
+  "options": [
+   "A korlátozott felelősséget, mert csődben a részvényesek a hitelezőknek saját vagyonukkal is felelnek.",
+   "Az alaptermékre vonatkozót: a vállalati eszközök piaci értéke nem figyelhető meg, nem kereskednek velük.",
+   "A konstans kockázatmentes kamatlábat, mert a kamatláb változása okozza a PD-becslés legnagyobb hibáját.",
+   "A geometriai Brown-mozgást, mert emiatt az eszközérték negatívvá válhat, ami nem értelmezhető."
+  ],
+  "correct": 1,
+  "explanation": "A tananyag szerint a (iii) feltevés a legkevésbé reális: az eszközök piaci értéke legtöbbször meg sem állapítható pontosan, nemhogy kereskednének vele – ezért kell a részvényárból kalibrálni, és ezért alkalmazható a modell főleg tőzsdei cégekre. (A tőkeszerkezettől való függetlenség magas tőkeáttételnél problémás.) GBM mellett az eszközérték nem lehet negatív; a korlátozott felelősség valós jogi jellemző."
+ },
+ {
+  "id": "w08-10",
+  "week": 8,
+  "tetel": [
+   10
+  ],
+  "difficulty": 2,
+  "question": "Mi a kapcsolat a Merton-modell valós és kockázatsemleges csődvalószínűsége között?",
+  "options": [
+   "Valósan \\(\\mathrm{PD}=N(-d_2)\\), kockázatsemlegesen \\(N(-d_1)\\); a kettő különbsége a vételi opció deltájából adódik.",
+   "Valósan \\(\\mathrm{EDF}=N(-\\mathrm{DD})\\) (\\(\\mu_A\\)-val); kockázatsemlegesen \\(N(-d_2)\\), ami kisebb, mert \\(r<\\mu_A\\).",
+   "Valósan \\(\\mathrm{EDF}=N(-\\mathrm{DD})\\) (\\(\\mu_A\\)-val); kockázatsemlegesen \\(\\mu_A\\to r\\), így \\(N(-d_2)\\), ami nagyobb.",
+   "A kettő azonos, mert a mértékcsere (Girsanov) a volatilitást nem változtatja, így a PD-t sem."
+  ],
+  "correct": 2,
+  "explanation": "\\(\\mathrm{DD}=\\frac{\\ln(A_0/D)+(\\mu_A-\\sigma_A^2/2)T}{\\sigma_A\\sqrt T}\\); kockázatsemleges világban az eszközérték csak \\(r<\\mu_A\\) ütemben nő, ezért gyakrabban esik a csődpont alá: \\(N(-d_2)>N(-\\mathrm{DD})\\). Girsanov szerint a volatilitás nem változik, de a sodródás igen, és a PD a sodródástól is függ. \\(N(-d_1)\\) nem csődvalószínűség. Az árazáshoz \\(\\mu_A\\) nem kell, a valós PD-hez igen."
+ },
+ {
+  "id": "w08-11",
+  "week": 8,
+  "tetel": [
+   10
+  ],
+  "difficulty": 2,
+  "question": "Melyik egyenletpárral kalibráljuk a Merton-modellt (KMV-eljárás) a nem megfigyelhető \\(A_0\\)-ra és \\(\\sigma_A\\)-ra?",
+  "options": [
+   "\\(E_0=A_0N(d_1)-De^{-rT}N(d_2)\\) és \\(\\sigma_E E_0=N(d_1)\\,\\sigma_A A_0\\)",
+   "\\(E_0=A_0-De^{-rT}\\) és \\(\\sigma_E=\\sigma_A\\)",
+   "\\(E_0=A_0N(d_1)-De^{-rT}N(d_2)\\) és \\(\\sigma_A A_0=N(d_2)\\,\\sigma_E E_0\\)",
+   "\\(E_0=De^{-rT}N(-d_2)-A_0N(-d_1)\\) és \\(\\sigma_E E_0=N(d_1)\\,\\sigma_A A_0\\)"
+  ],
+  "correct": 0,
+  "explanation": "Az első a Black–Scholes-képlet (részvény = call az eszközökre), a második az Itô-lemmából: \\(\\sigma_EE_0=\\frac{\\partial E}{\\partial A}\\sigma_AA_0\\), ahol \\(\\partial E/\\partial A=N(d_1)\\) a delta. A két nemlineáris egyenletet numerikusan oldjuk meg (Solver: \\(F^2+G^2\\) minimalizálása). A \\(De^{-rT}N(-d_2)-A_0N(-d_1)\\) a put értéke (a hitel csődkockázatának ára), nem a részvényé; a két volatilitás nem egyenlő; a delta \\(N(d_1)\\), nem \\(N(d_2)\\)."
+ },
+ {
+  "id": "w08-12",
+  "week": 8,
+  "tetel": [
+   10
+  ],
+  "difficulty": 2,
+  "question": "Hogyan hat a Merton-modellben az eszközvolatilitás növekedése (változatlan \\(A_0\\) és \\(D\\) mellett)?",
+  "options": [
+   "A put értéke csökken, a hitel értéke nő, a hitelfelár csökken; a részvényesek (a call tulajdonosai) veszítenek.",
+   "A put értéke nő, a hitel értéke csökken, a hitelfelár nő; a részvényesek (a call tulajdonosai) nyernek.",
+   "A hitel és a részvény értéke is csökken, mert mindkettő értékét egyaránt rontja a csődvalószínűség növekedése.",
+   "A PD nő, de a hitel értéke nem változik, mert a névérték és a lejárat rögzített."
+  ],
+  "correct": 1,
+  "explanation": "Mindkét opció vegája pozitív: nagyobb \\(\\sigma_A\\)-nál a call (részvény) és a put is többet ér. Mivel \\(B_0=De^{-rT}-\\text{put}\\), a hitel értéke csökken, a felár nő; \\(A_0=E_0+B_0\\) változatlan, így amennyit a hitelezők veszítenek, annyit nyernek a részvényesek – ez a hitelezők és a tulajdonosok érdekellentéte."
+ },
+ {
+  "id": "w08-13",
+  "week": 8,
+  "tetel": [
+   8
+  ],
+  "difficulty": 2,
+  "question": "Milyen PD kell az IRB-tőkefüggvénybe, és hogyan értelmezhető a WCDR a TTC–PIT szemléletben?",
+  "options": [
+   "TTC (ciklusra átlagolt) PD; a WCDR a 99,9%-os rossz állapothoz (\\(F=-3{,}09\\)) tartozó PIT PD.",
+   "PIT (aktuális) PD, mert a tőkének a jelenlegi gazdasági helyzetet kell tükröznie; a WCDR pedig a TTC PD.",
+   "TTC PD; a WCDR a TTC PD becslésének 99,9%-os konfidenciaintervallumához tartozó felső határ.",
+   "PIT PD; a WCDR a PIT PD-k teljes gazdasági ciklusra vett átlaga."
+  ],
+  "correct": 0,
+  "explanation": "A Vasicek-modellben \\(\\mathrm{PD}=E_F[\\mathrm{PD}(F)]\\) a TTC, \\(\\mathrm{PD}(F)\\) a PIT PD; \\(\\mathrm{WCDR}=\\mathrm{PD}(F=-N^{-1}(0{,}999))\\). Az IRB-ben a PD-becslésnek feltétel nélkülinek kell lennie; PIT PD-vel a tőkekövetelmény a ciklussal együtt mozogna. Pl. TTC PD = 1%, \\(\\rho=0{,}15\\): PIT PD \\(F=0\\)-nál 0,58%, \\(F=-3{,}09\\)-nél 11,03% (= WCDR). A WCDR nem becslési konfidenciahatár, hanem a csődráta-eloszlás percentilise."
+ },
+ {
+  "id": "w08-14",
+  "week": 8,
+  "tetel": [
+   10
+  ],
+  "difficulty": 1,
+  "question": "Mi a KMV-modell legfontosabb gyakorlati eleme a Merton-modellhez képest?",
+  "options": [
+   "Hogy az eszközértéket közvetlenül a könyv szerinti mérlegből veszi, így nincs szükség a részvényárból való kalibrációra.",
+   "Hogy a PD-t a hitelminősítők kumulatív csődráta-tábláiból veszi át, minősítési kategóriánként és lejáratonként.",
+   "Hogy a csődök együttmozgását több közös tényezős Gauss-kopulával modellezi a portfólióban.",
+   "A nagy, folyamatosan karbantartott nemfizetési adatbázis, amelyen a DD–EDF kapcsolatot empirikusan becsülik."
+  ],
+  "correct": 3,
+  "explanation": "A KMV (Kealhofer, McQuown, Vasicek; ma Moody's KMV) legfontosabb eleme nem elméleti újítás, hanem az adatbázis: \\(A_0\\) és \\(\\sigma_A\\) iteratív becslése \\(E_0\\)-ból és \\(\\sigma_E\\)-ből, csődpont, \\(\\mathrm{DD}=(A_0-\\tilde D)/(\\sigma_AA_0)\\), majd empirikus DD → EDF leképezés. Az EDF vállalatspecifikus, szemben a minősítésalapú becsléssel; a mérlegben nincs piaci eszközérték."
+ },
+ {
+  "id": "w08-15",
+  "week": 8,
+  "tetel": [
+   10
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás jellemzi helyesen a strukturális (Merton/KMV) PD-t a minősítésalapú (historikus) PD-vel szemben?",
+  "options": [
+   "TTC jellegű és stabil: az azonos minősítésű cégekhez azonos PD-t rendel, és hosszú historikus idősorra épül.",
+   "Vállalatspecifikus és PIT jellegű, gyorsan reagál, de csak tőzsdén jegyzett cégekre alkalmazható.",
+   "Bármely, akár tőzsdén nem jegyzett cégre alkalmazható, mert csak könyv szerinti mérlegadatot igényel.",
+   "Kockázatsemleges felárakra épül, ezért a likviditási prémium miatt mindig felülbecsli a valós PD-t."
+  ],
+  "correct": 1,
+  "explanation": "A strukturális modell a részvényárból és -volatilitásból dolgozik, ezért vállalatspecifikus, PIT, gyorsan reagál; hátránya, hogy csak tőzsdei cégekre megy, az eszközérték nem figyelhető meg, és a tőkeszerkezet egyszerűsített. A TTC-s, minősítésenként azonos PD a historikus, minősítésalapú becslés jellemzője; a felárakra épülő, likviditási prémium miatt felülbecslő PD a CDS/kötvényfelár-alapú (aktuáriusi) becslés."
+ },
+ {
+  "id": "w08-16",
+  "week": 8,
+  "tetel": [
+   8
+  ],
+  "difficulty": 1,
+  "question": "Mit jelent a WCDR (worst case default rate) az IRB-ben?",
+  "options": [
+   "A legrosszabb minősítési kategória (CCC/C) historikus éves csődrátáját, a minősítők közlése szerint.",
+   "Azt az egyéves csődrátát, amely 99,9% valószínűséggel legalább bekövetkezik (vagyis a csődráta-eloszlás 0,1%-os kvantilisét).",
+   "Azt az egyéves csődrátát, amelyet 99,9% valószínűséggel nem lépünk túl (elméletileg ezer évente egyszer fordul elő).",
+   "Az egyedi adós PD-jét a közös tényező legjobb, 99,9%-os percentilisű állapotában."
+  ],
+  "correct": 2,
+  "explanation": "A WCDR a portfólió-csődráta 99,9%-os percentilise 1 éves horizonton, vagyis a közös tényező rossz, 0,1%-os percentilisű állapotához tartozó feltételes PD: \\(\\mathrm{WCDR}=N\\big[(N^{-1}(\\mathrm{PD})+\\sqrt\\rho\\,N^{-1}(0{,}999))/\\sqrt{1-\\rho}\\big]\\). Nem a CCC/C historikus rátája, nem az alsó kvantilis, és nem a jó gazdasági állapothoz tartozik."
+ },
+ {
+  "id": "w08-17",
+  "week": 8,
+  "tetel": [
+   10
+  ],
+  "difficulty": 1,
+  "question": "Mit mér a csődtávolság (distance to default, DD) a Merton-modellben?",
+  "options": [
+   "A részvény piaci értékének és a hitel névértékének arányát, vagyis a vállalat tőkeáttételének reciprokát.",
+   "A csődig várhatóan hátralévő időt években, az eszközérték sodródásából számolva.",
+   "Hány szórásnyira van a lejáratkori várható (log)eszközérték a csődponttól, azaz a hitel névértékétől.",
+   "Az eszközérték és a saját tőke különbségét, vagyis a kockázatos hitel piaci értékét."
+  ],
+  "correct": 2,
+  "explanation": "\\(\\mathrm{DD}=\\frac{\\ln(A_0/D)+(\\mu_A-\\sigma_A^2/2)T}{\\sigma_A\\sqrt T}\\): a log-eszközérték várható értékének standardizált távolsága \\(\\ln D\\)-től; \\(\\mathrm{EDF}=N(-\\mathrm{DD})\\). A KMV-féle közelítés \\((A_0-\\tilde D)/(\\sigma_AA_0)\\). Az \\(A_0-E_0\\) a hitel értéke (\\(B_0\\)), nem távolság; a DD nem időtartam és nem tőkeáttételi arány."
+ },
+ {
+  "id": "w08-18",
+  "week": 8,
+  "tetel": [
+   10
+  ],
+  "difficulty": 3,
+  "question": "Hull-példa: \\(E_0=3\\), \\(D=10\\) (1 év múlva lejáró zérókupon-hitel), \\(r=5\\%\\) folytonos kamatozással; a kalibráció \\(A_0=12{,}395\\)-öt ad. Mekkora a hitel folytonos kamatozású hitelfelára?",
+  "options": [
+   "kb. 1,24%",
+   "kb. 1,44%",
+   "kb. 1,17%",
+   "kb. 6,24%"
+  ],
+  "correct": 0,
+  "explanation": "\\(B_0=A_0-E_0=9{,}395\\); hozam \\(y=-\\frac1T\\ln(B_0/D)=-\\ln(0{,}9395)=6{,}24\\%\\), felár \\(y-r=1{,}24\\%\\). A 6,24% maga a hozam, nem a felár; az 1,44% a diszkrét hozam (\\(10/9{,}395-1=6{,}44\\%\\)) és a folytonos 5% keveréke – a két konvenciót nem szabad keverni; az 1,17% a put értéke (\\(10e^{-0{,}05}-9{,}395=0{,}117\\)) a névérték százalékában, nem hozamfelár."
+ },
+ {
+  "id": "w09-01",
+  "week": 9,
+  "tetel": [
+   11
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás igaz a hitelkockázati VaR számítására?",
+  "options": [
+   "Jellemzően 10 napos horizonton számoljuk; a kimenetek valószínűsége és az átértékelés is kockázatsemleges PD-vel történik.",
+   "Jellemzően 1 éves horizonton számoljuk; a kimenetek valószínűsége és az átértékelés is valós (historikus) PD-vel történik.",
+   "Jellemzően 1 éves horizonton; a kimenetek valószínűsége valós PD, az átértékelés kockázatsemleges felárakkal történik.",
+   "Jellemzően 1 napos horizonton számoljuk, és a \\(\\sqrt T\\)-szabállyal skálázzuk fel 1 évre, mert a csődök ritkák és kevés az adat."
+  ],
+  "correct": 2,
+  "explanation": "A banki könyvi tételekre a horizont jellemzően 1 év (Bázel: 99,9%). A VaR szcenárióelemzés, ezért a kimeneteket valós PD-vel súlyozzuk; az egyes kimenetekben viszont a pozíció értéke piaci ár, amely a kockázatsemleges PD-t tartalmazó felárakból adódik. A \\(\\sqrt T\\)-szabály a ferde, diszkrét hitelveszteség-eloszlásra nem alkalmazható."
+ },
+ {
+  "id": "w09-02",
+  "week": 9,
+  "tetel": [
+   11
+  ],
+  "difficulty": 1,
+  "question": "Melyik hitelkockázati modell méri a csődön túl a leminősítésből eredő értékvesztést is?",
+  "options": [
+   "CreditMetrics: minden horizontvégi minősítésben újraértékeli a pozíciót.",
+   "Vasicek-modell: zárt képlettel adja a portfólió csődrátájának 99,9%-os percentilisét.",
+   "Credit Risk Plus: a csődszám Poisson-, ill. negatív binomiális eloszlásából indul.",
+   "Merton-modell: az eszközérték lejáratkori csődpont alá esésének valószínűségét adja."
+  ],
+  "correct": 0,
+  "explanation": "A Vasicek-modell és a Credit Risk Plus csak a csődből eredő veszteséget méri (csődkor ismeri el), a CreditMetrics csődöt és leminősítést is (átmenetmátrix + átértékelés minden minősítésben, korrelált esetben MC-szimuláció). A Merton-modell a lejáratkori csőd valószínűségét adja, migrációt nem modellez."
+ },
+ {
+  "id": "w09-03",
+  "week": 9,
+  "tetel": [
+   11
+  ],
+  "difficulty": 1,
+  "question": "Melyik tulajdonság igaz egy átmenetmátrixra (\\(m_{ij}\\): az \\(i\\) minősítésű adós \\(j\\)-be kerülésének valószínűsége egy periódus alatt)?",
+  "options": [
+   "Elemei nemnegatívak, minden oszlop összege 1, a csőd sora egyenletes eloszlású.",
+   "Szimmetrikus (\\(m_{ij}=m_{ji}\\)), mert két minősítés között a fel- és a leminősítés azonos valószínűségű.",
+   "Elemei nemnegatívak, minden sor összege 1, a csőd elnyelő állapot (utolsó sora \\(0,\\dots,0,1\\)).",
+   "A főátló elemeinek összege 1, a csőd oszlopa csupa nulla, mert csődből nincs kilépés."
+  ],
+  "correct": 2,
+  "explanation": "Az \\(i\\). sor az \\(i\\) minősítésű adós lehetséges periódusvégi állapotainak eloszlása, ezért a sorösszeg 1; az utolsó oszlop az egyes minősítések egyperiódusos PD-je; csődből nincs visszaút (elnyelő állapot). A mátrix nem szimmetrikus, az oszlopösszegekre és a főátlóra nincs ilyen megkötés."
+ },
+ {
+  "id": "w09-04",
+  "week": 9,
+  "tetel": [
+   11
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás igaz az átmenetmátrix több- és tört periódusra való kiterjesztésére?",
+  "options": [
+   "Markov-feltevés mellett az \\(n\\) éves mátrix \\(M^n\\), a tört periódusú \\(M^t=H\\Lambda^tH^{-1}\\); a rating-momentum sérti a feltevést.",
+   "Az \\(n\\) éves mátrix \\(n\\cdot M\\), a féléves \\(M/2\\), mert a valószínűségek az idővel arányosan nőnek.",
+   "Az \\(n\\) éves mátrix \\(M^n\\), de tört periódusra nem számítható, csak historikus adatokból becsülhető.",
+   "Markov-feltevés mellett az \\(n\\) éves mátrix \\(M^n\\); a rating-momentum miatt ez túlbecsüli a nagy leminősítések és a csőd gyakoriságát."
+  ],
+  "correct": 0,
+  "explanation": "Időben állandó, független migrációk (Markov-lánc) mellett \\(M^{(2)}=M\\cdot M\\), általában \\(M^n\\); tört hatvány sajátérték-felbontással (\\(\\Lambda^t\\): a sajátértékek \\(t\\)-edik hatványa) vagy binomiális sorral. A rating-momentum (a frissen leminősített adós nagyobb eséllyel minősül le ismét) miatt a hatványozott mátrix alulbecsli a nagy leminősítéseket és a csődöt. Az \\(n\\cdot M\\) sorösszege \\(n\\) lenne, ez nem átmenetmátrix."
+ },
+ {
+  "id": "w09-05",
+  "week": 9,
+  "tetel": [
+   11
+  ],
+  "difficulty": 3,
+  "question": "A handout átmenetmátrixában a B minősítésű adós egyéves átmenet-valószínűségei A/B/C/D-be: 0,10 / 0,70 / 0,10 / 0,10; az A sor D-eleme 0,02, a C soré 0,20, a D elnyelő. Mekkora a B adós 2 éves csődvalószínűsége?",
+  "options": [
+   "20,0%",
+   "19,0%",
+   "9,2%",
+   "19,2%"
+  ],
+  "correct": 3,
+  "explanation": "\\(M^2\\) B sorának D-eleme: \\(0{,}1\\cdot0{,}02+0{,}7\\cdot0{,}1+0{,}1\\cdot0{,}2+0{,}1\\cdot1=0{,}192\\). A 9,2% csak a 2. évi csődöket tartalmazza (az első évi 10%-ot kihagyja); a 20% a \\(2\\cdot10\\%\\), pedig a 2. évben csak a túlélő 90% hordoz csődkockázatot; a 19,0% az \\(1-0{,}9^2\\), ami azt feltételezné, hogy a túlélők az új minősítésüktől függetlenül 10%-os PD-vel rendelkeznek."
+ },
+ {
+  "id": "w09-06",
+  "week": 9,
+  "tetel": [
+   11
+  ],
+  "difficulty": 2,
+  "question": "Ugyanerre a B adósra a féléves mátrix (\\(\\sqrt M\\)) szerinti PD 5,07%. Miért nagyobb ez a 10%-os éves PD felénél?",
+  "options": [
+   "Mert a mátrix négyzetgyöke kerekítési hibát tartalmaz; pontos számítással pontosan 5,00% adódna.",
+   "Mert a második félévben csak az első félév túlélői mehetnek csődbe, így a 10%-hoz félévente 5%-nál több kell.",
+   "Mert a csődvalószínűség a \\(\\sqrt T\\)-szabály szerint az idő négyzetgyökével arányosan skálázódik.",
+   "Mert a féléves mátrixban negatív elemek jelennek meg, és ezeket a PD növelésével kell korrigálni."
+  ],
+  "correct": 1,
+  "explanation": "Ha félévente kb. \\(p\\) a PD, az éves PD kb. \\(1-(1-p)^2<2p\\): a második félévben a már csődbe ment adósok nem mehetnek újra csődbe, ezért \\(p>5\\%\\) (a migrációkat is figyelembe vevő pontos érték 5,07%). Ugyanezért kisebb a 2 éves PD (19,2%) 20%-nál. A \\(\\sqrt T\\)-szabály 7,07%-ot adna, és a hozamok szórására vonatkozik; a példában a sajátértékek pozitívak, \\(\\sqrt M\\) elemei nemnegatívak, és \\(\\sqrt M\\cdot\\sqrt M=M\\)."
+ },
+ {
+  "id": "w09-07",
+  "week": 9,
+  "tetel": [
+   11
+  ],
+  "difficulty": 3,
+  "question": "CreditMetrics-portfólió (8. handout): \\(P_0=3797{,}71\\). Az év végi értékeloszlás alsó farka érték szerint rendezve (érték [valószínűség]): 0 [0,02]; 1150,13 [0,06]; 1342,75 [0,015]; 1479,22 [0,005]; 3042,24 [0,02]; … Mekkora a 90%-os VaR, ha a kritikus érték az a kimenet, ahol a kumulált valószínűség először meghaladja a 10%-ot?",
+  "options": [
+   "2318,49",
+   "755,47",
+   "870,07",
+   "3042,24"
+  ],
+  "correct": 1,
+  "explanation": "Kumulált valószínűségek: 0,02; 0,08; 0,095; 0,100; 0,120. Az 1479,22-nél éppen 10% (nem haladja meg), így a kritikus érték 3042,24, és \\(\\mathrm{VaR}_{90\\%}=P_0-V_{\\text{krit}}=3797{,}71-3042{,}24=755{,}47\\). A 2318,49 a „legalább 10%” szabállyal (kritikus érték 1479,22) adódna – diszkrét eloszlásnál a VaR ugrik; a 870,07 az év végi várható értékhez (3912,31) mért eltérés, nem a mai értékhez; a 3042,24 maga a kritikus érték."
+ },
+ {
+  "id": "w09-08",
+  "week": 9,
+  "tetel": [
+   11
+  ],
+  "difficulty": 2,
+  "question": "Korrelált migráció Gauss-kopulával: a B minősítésű adós átmenet-valószínűségei A/B/C/D-be 0,10 / 0,70 / 0,10 / 0,10. Melyik küszöbrendszer helyes a standard normális látens változóra (kis \\(x\\) = jobb minősítés)?",
+  "options": [
+   "A: \\(x<-1{,}28\\); B: \\(-1{,}28<x<0{,}52\\); C: \\(0{,}52<x<1{,}28\\); D: \\(x>1{,}28\\)",
+   "A: \\(x<-0{,}84\\); B: \\(-0{,}84<x<0{,}84\\); C: \\(0{,}84<x<1{,}28\\); D: \\(x>1{,}28\\)",
+   "A: \\(x<-1{,}645\\); B: \\(-1{,}645<x<-0{,}84\\); C: \\(-0{,}84<x<0{,}84\\); D: \\(x>0{,}84\\)",
+   "A: \\(x<-1{,}28\\); B: \\(-1{,}28<x<0{,}84\\); C: \\(0{,}84<x<1{,}28\\); D: \\(x>1{,}28\\)"
+  ],
+  "correct": 3,
+  "explanation": "A küszöbök a sor kumulált valószínűségeiből jönnek: \\(N^{-1}(0{,}1)=-1{,}28\\), \\(N^{-1}(0{,}8)=0{,}84\\), \\(N^{-1}(0{,}9)=1{,}28\\) – így a marginális valószínűségek pontosan a mátrix sorát adják. A 0,52 \\(=N^{-1}(0{,}7)\\) a nem kumulált valószínűségből jön; a \\(-0{,}84\\)-es első küszöb 20%-ot adna az A-nak; az utolsó rendszer a C minősítésű kötvény sorából (0,05 / 0,15 / 0,60 / 0,20) számolt küszöböké."
+ },
+ {
+  "id": "w09-09",
+  "week": 9,
+  "tetel": [
+   12
+  ],
+  "difficulty": 1,
+  "question": "Miért nehezebb a derivatív ügyletek partnerkockázatát mérni, mint egy hagyományos hitel kockázatát?",
+  "options": [
+   "A kitettség (a jövőbeli pozitív piaci érték) bizonytalan, piaci változóktól függ, és csak pozitív értéknél van.",
+   "A derivatív partnerek csődvalószínűsége mindig nagyobb, mint a hagyományos banki hitelfelvevőké, főleg válságban.",
+   "A derivatívák kitettsége mindig a teljes névérték, ami jellemzően jóval nagyobb egy hasonló futamidejű hitel összegénél.",
+   "Csődkor a negatív értékű ügyletekből is veszteségünk keletkezik, nem csak a pozitív értékűekből."
+  ],
+  "correct": 0,
+  "explanation": "Egy 10 millió USD-s hitel kitettsége végig kb. 10 millió, egy swap jövőbeli értéke viszont napról napra változik. A partner csődjekor pozitív értéknél fedezetlen hitelezők vagyunk, negatív értéknél az értéket ki kell fizetnünk a csődvagyonba (se nyereség, se veszteség), ezért a kitettség \\(\\max(V,0)\\). Eladott opción nincs, vett opción mindig van kitettség."
+ },
+ {
+  "id": "w09-10",
+  "week": 9,
+  "tetel": [
+   12
+  ],
+  "difficulty": 3,
+  "question": "Egy bank három derivatív ügylete ugyanazzal a partnerrel +24, −17 és +8 millió USD piaci értékű. Mekkora a kitettség nettósítás nélkül, illetve ISDA-nettósítással (biztosíték nincs)?",
+  "options": [
+   "49, illetve 15 millió USD",
+   "15, illetve 32 millió USD",
+   "32, illetve 15 millió USD",
+   "32, illetve 32 millió USD"
+  ],
+  "correct": 2,
+  "explanation": "Nettósítás nélkül a csődös partner az ügyleteket külön kezelheti: \\(\\sum_i\\max(V_i,0)=24+8=32\\). Nettósítással az összes ügylet egynek számít: \\(\\max(\\sum_iV_i,0)=\\max(15,0)=15\\) – az „opció a portfólióra” sosem ér többet, mint az „opciók portfóliója”. A 49 az abszolút értékek összege (a negatív értékű ügyletből nincs kitettség); a 32/32 figyelmen kívül hagyja a nettósítást; a 15/32 felcseréli a kettőt."
+ },
+ {
+  "id": "w09-11",
+  "week": 9,
+  "tetel": [
+   12
+  ],
+  "difficulty": 2,
+  "question": "A válság utáni szabályozás mellett mely OTC-ügyletekből ered elsősorban a bankok partnerkockázata?",
+  "options": [
+   "A CCP-n keresztül elszámolt sztenderd ügyletekből, mert a CCP sem kezdeti, sem változó letétet nem szed.",
+   "A pénzügyi intézmények közötti sztenderdizált ügyletekből, mert ezeket bilaterálisan kell elszámolni.",
+   "A bilaterálisan elszámoltakból: nem sztenderd, nem rendszerszintű ügyfelekkel kötött és a szabály előtti ügyletek.",
+   "Minden OTC-ügyletből egyformán, mert a CCP csak a tőzsdei határidős ügyleteket számolja el."
+  ],
+  "correct": 2,
+  "explanation": "A pénzügyi intézmények közötti sztenderdizált derivatívákat CCP-n keresztül kell elszámolni; a CCP mindkét fél partnere lesz, kezdeti és változó letétet szed és nettósít, így a partnerkockázat nagyrészt megszűnik (a CCP-nél koncentrálódik). Bilaterális marad a nem sztenderd ügylet, a nem rendszerszintű ügyfelekkel (gyakran biztosíték nélkül) kötött és a szabály előtti ügylet – ezekre számol a bank CVA-t és DVA-t."
+ },
+ {
+  "id": "w09-12",
+  "week": 9,
+  "tetel": [
+   12
+  ],
+  "difficulty": 1,
+  "question": "A \\(\\mathrm{CVA}=\\sum_i(1-R)\\,q_i\\,v_i\\) képletben mit jelöl \\(q_i\\) és \\(v_i\\)?",
+  "options": [
+   "\\(q_i\\): a partner kockázatsemleges PD-je az \\(i\\). intervallumban; \\(v_i\\): a várható nettó kitettség jelenértéke.",
+   "\\(q_i\\): a partner valós (historikus) PD-je; \\(v_i\\): a csúcskitettség (pl. 97,5%-os percentilis) az intervallum végén.",
+   "\\(q_i\\): a bank saját kockázatsemleges PD-je az intervallumban; \\(v_i\\): a partner várható kitettsége a bankkal szemben.",
+   "\\(q_i\\): a partner túlélési valószínűsége \\(t_i\\)-ig; \\(v_i\\): a partnerrel kötött ügyletek névértékének jelenértéke."
+  ],
+  "correct": 0,
+  "explanation": "A CVA árazás, ezért \\(q_i\\) kockázatsemleges (a felárakból: \\(\\bar\\lambda_i=s_i/(1-R)\\), \\(q_i=e^{-\\bar\\lambda_{i-1}t_{i-1}}-e^{-\\bar\\lambda_it_i}\\)), \\(v_i\\) pedig a nettósítás és biztosíték utáni várható kitettség jelenértéke, MC-szimulációval kockázatsemleges világban. A bank saját PD-je és a partner kitettsége a bankkal szemben a DVA bemenetei; a csúcskitettség szcenárióelemzési mutató."
+ },
+ {
+  "id": "w09-13",
+  "week": 9,
+  "tetel": [
+   12
+  ],
+  "difficulty": 2,
+  "question": "Hogyan hat a rossz irányú kockázat (wrong-way risk) a \\(\\mathrm{CVA}=\\sum(1-R)q_iv_i\\) képlet pontosságára?",
+  "options": [
+   "Felülbecsli a CVA-t, mert a kitettség negatívan korrelál a partner csődvalószínűségével.",
+   "Pontos marad, mert a kockázatsemleges \\(q_i\\) a kitettséggel való korrelációt is tartalmazza.",
+   "Alulbecsli a CVA-t; kezelésként a szabályozó a partner \\(q_i\\) csődvalószínűségeit az 1,06-os skálázó tényezővel szorozza.",
+   "Alulbecsli a CVA-t, mert sérül a kitettség és a PD függetlensége; kezelés: alfa-szorzó (szabályozói 1,4)."
+  ],
+  "correct": 3,
+  "explanation": "Rossz irányú kockázatnál a kitettség pozitívan korrelál a partner PD-jével (akkor nő, amikor a csőd valószínűbb), így a független szorzattá bontás (\\(q_i\\cdot v_i\\)) alábecsül; jó irányúnál felülbecsül. Kezelés: alfa-szorzó a \\(v_i\\)-re (szabályozói \\(\\alpha=1{,}4\\), saját modellel legalább 1,2), vagy a hazárdráta modellezése a piaci változók függvényeként (Hull–White). Az 1,06 az IRB skálázó tényezője."
+ },
+ {
+  "id": "w09-14",
+  "week": 9,
+  "tetel": [
+   12
+  ],
+  "difficulty": 1,
+  "question": "Melyik példa rossz irányú kockázat (wrong-way risk) a bank szempontjából?",
+  "options": [
+   "A partner CDS-védelmet vesz a banktól olyan referenciaegységre, amelynek felára az övével együtt mozog.",
+   "A partner CDS-védelmet ad el a banknak olyan referenciaegységre, amelynek felára az övével együtt mozog.",
+   "A partner fedezeti céllal köt ügyletet, amelynek vesztesége idején az alapkitettsége nyer.",
+   "A bank biztosíték nélkül vesz opciót egy partnertől, amelynek PD-je a kitettségtől független."
+  ],
+  "correct": 1,
+  "explanation": "Ha a referenciaegység felára nő, nő a védelem értéke (a kitettségünk), és a felárak együttmozgása miatt a védelem eladójának PD-je is – ez rossz irányú kockázat. A védelmet vevő és a fedezeti céllal kötő partner jó irányú kockázat (a fedező partner PD-je inkább csökken, ha az ügylet ellene mozdul). A független kitettség a CVA-képlet alapfeltevése, se nem rossz, se nem jó irányú."
+ },
+ {
+  "id": "w09-15",
+  "week": 9,
+  "tetel": [
+   12
+  ],
+  "difficulty": 3,
+  "question": "Arany-forward (8. handout): a bank 2 év múlva 1500 USD/uncia áron vesz aranyat egy bányától; \\(F_0=1600\\), \\(r=5\\%\\). A várható kitettségek jelenértéke \\(v_1=132{,}38\\), \\(v_2=186{,}65\\), a bánya PD-je \\(q_1=2\\%\\), \\(q_2=3\\%\\), \\(R=30\\%\\). Mekkora a CVA és a korrigált érték (USD/uncia)?",
+  "options": [
+   "CVA = 2,47; korrigált érték 88,01",
+   "CVA = 8,25; korrigált érték 82,24",
+   "CVA = 5,77; korrigált érték 96,26",
+   "CVA = 5,77; korrigált érték 84,71"
+  ],
+  "correct": 3,
+  "explanation": "\\(\\mathrm{CVA}=(1-R)\\sum q_iv_i=0{,}7\\,(0{,}02\\cdot132{,}38+0{,}03\\cdot186{,}65)=5{,}77\\). Csődmentes érték: \\((1600-1500)e^{-0{,}1}=90{,}48\\); korrigált érték \\(90{,}48-5{,}77=84{,}71\\). A 2,47 az \\(R\\)-rel (\\(1-R\\) helyett) szorzott, a 8,25 az \\((1-R)\\) nélküli eredmény; a 96,26 hozzáadja a CVA-t, holott az csökkenti az értéket."
+ },
+ {
+  "id": "w09-16",
+  "week": 9,
+  "tetel": [
+   12
+  ],
+  "difficulty": 2,
+  "question": "Mi a DVA, és hogyan jelenik meg a derivatíva mérlegértékében?",
+  "options": [
+   "A partner várható vesztesége a bank csődjéből (a CVA tükörképe); érték \\(=f_{nd}-\\mathrm{CVA}+\\mathrm{DVA}\\).",
+   "A bank várható vesztesége a partner csődjéből, valós PD-vel számolva; érték \\(=f_{nd}-\\mathrm{CVA}-\\mathrm{DVA}\\).",
+   "A változó letét finanszírozásának költsége; érték \\(=f_{nd}-\\mathrm{CVA}-\\mathrm{DVA}\\).",
+   "A partner várható vesztesége a bank csődjéből; érték \\(=f_{nd}+\\mathrm{CVA}-\\mathrm{DVA}\\)."
+  ],
+  "correct": 0,
+  "explanation": "A derivatíva zéróösszegű: a partner várható vesztesége a mi csődünkből nekünk várható „nyereség”. Képlete a CVA-é, de \\(q_i\\) a bank saját PD-je, \\(v_i\\) a partner kitettsége a bankkal szemben (az arany-példában \\(\\mathrm{DVA}=0{,}83\\), érték \\(90{,}48-5{,}77+0{,}83=85{,}54\\)). Paradoxon: a bank felárának növekedése növeli a DVA-t, ezért a szabályozó kiszűri az elsődleges alapvető tőkéből. A változó letét finanszírozása az FVA."
+ },
+ {
+  "id": "w09-17",
+  "week": 9,
+  "tetel": [
+   12
+  ],
+  "difficulty": 2,
+  "question": "Mikor egyszerűsödik a CVA-val korrigált érték az \\(f_0^*=f_0\\,e^{-(y^*-y)T}\\) alakra?",
+  "options": [
+   "Ha az ügylet értéke mindkét irányba mozoghat (pl. forward vagy kamatswap), és a kitettség a lejárat felé nő.",
+   "Ha az ügylet mindig eszköz (pl. biztosíték nélküli vett opció): ekkor \\(v_i=f_0\\), mint a partner zérókötvényénél.",
+   "Ha a partnerrel nettósítási megállapodás és napi változó letét van, így a várható kitettség nulla.",
+   "Ha az ügylet mindig kötelezettség (pl. eladott opció), mert ekkor a partner a bank felárával diszkontál."
+  ],
+  "correct": 1,
+  "explanation": "Mindig pozitív értékű egyedi ügyletnél a diszkontált érték martingál, így \\(v_i=f_0\\) minden \\(i\\)-re: \\(\\mathrm{CVA}=(1-R)f_0\\sum q_i\\) – pontosan úgy viselkedik, mint a partner azonos rangú zérókötvénye, ezért a korrigált érték a hozamfelárral diszkontálható. Pl. 2 éves OTC opció, csődmentes ár 3 USD, felár 1,5%: \\(3e^{-0{,}015\\cdot2}=2{,}91\\) USD. Eladott opción nincs partnerkockázatunk; a forward kitettsége opciószerű (Black-képlet), nem állandó."
+ },
+ {
+  "id": "w10-01",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Mi a kockáztatott pénzáramlás (CFaR) definíciója?",
+  "options": [
+   "A pozíció piaci értékének 1–10 napos vesztesége, amelyet adott megbízhatósági szinten nem lépünk túl.",
+   "A pénzáramlás szórásának és a standard normális kvantilisnek a szorzata, az időszaktól függetlenül.",
+   "A várható pénzáramlás és a historikus mintában megfigyelt legrosszabb éves pénzáramlás különbsége.",
+   "Az időszaki pénzáramlás várható értéktől való elmaradása adott megbízhatósági szinten: \\(E[CF_t]-q_{1-\\alpha}(CF_t)\\)."
+  ],
+  "correct": 3,
+  "explanation": "A CFaR folyamváltozót (egy időszak pénzáramlását) mér, a kockázati tényezők (árfolyam, kamatláb, árupiaci ár) változása miatt; 95%-on a várható érték és az 5%-os kvantilis különbsége. Az EaR ugyanez a számviteli eredményre. A piaci érték rövid távú vesztesége a VaR; a normális képlet a ferde CF-eloszlásra nem alkalmas; a legrosszabb historikus érték nem kvantilis. (A szemináriumi megoldás magát a kvantilist közli CFaR-ként, a várható értéket külön.)"
+ },
+ {
+  "id": "w10-02",
+  "week": 10,
+  "tetel": [
+   1,
+   2
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás jellemzi helyesen a CFaR-t a piaci VaR-ral szemben?",
+  "options": [
+   "Állományváltozót (piaci értéket) mér rövid horizonton, feltéve, hogy a pozíció bármikor piaci áron likvidálható.",
+   "Hosszú horizonton is normális eloszlást feltételez, ezért jellemzően analitikusan számolható.",
+   "Főként bankok kereskedési könyvére és a piaci kockázati tőkekövetelmény számítására használják.",
+   "Folyamváltozót (időszaki pénzáramlást) mér hosszú, periódusonkénti horizonton, folytatódó működést feltételezve."
+  ],
+  "correct": 3,
+  "explanation": "A VaR a pozíció piaci értékének rövid távú (1–10 nap) változását méri, változatlan, likvidálható pozíciót feltételezve. A CFaR/EaR nem pénzügyi vállalatok eszköze (treasury, ERM, fedezési stratégia): a működési kitettség nem zárható le, a horizont tervezési (negyedév, év, több év), és a nemlineáris CF-függvény miatt az eloszlás ferde – ezért a tényezőpályákat szimuláljuk (MC vagy bootstrap)."
+ },
+ {
+  "id": "w10-03",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Mi a Cholesky-dekompozíció?",
+  "options": [
+   "Szimmetrikus, pozitív definit mátrix felbontása \\(\\Sigma=LL^\\top\\) alakba, ahol \\(L\\) alsó háromszögmátrix.",
+   "Tetszőleges diagonalizálható négyzetes mátrix felbontása sajátértékekre és sajátvektorokra: \\(\\Sigma=H\\Lambda H^{-1}\\).",
+   "A kovarianciamátrix felbontása egy diagonális varianciamátrix és egy korrelációs mátrix összegére.",
+   "Szimmetrikus, pozitív definit mátrix felbontása \\(\\Sigma=Q^\\top Q\\) alakba, ahol \\(Q\\) ortogonális (forgatási) mátrix."
+  ],
+  "correct": 0,
+  "explanation": "A két háromszögmátrix egymás transzponáltja. Ha \\(u\\sim N(0,I)\\), akkor \\(x=Lu\\) kovarianciamátrixa \\(\\mathrm{Cov}(x)=LIL^\\top=\\Sigma\\), és normálisok lineáris kombinációjaként normális – így állítunk elő korrelált tényezőket MC-szimulációhoz (CFaR, CreditMetrics). A sajátérték-felbontás más eljárás (pl. az átmenetmátrix tört hatványához); ortogonális \\(Q\\)-ra \\(Q^\\top Q=I\\) lenne."
+ },
+ {
+  "id": "w10-04",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Hogyan állítunk elő két, egymással \\(\\rho\\) korrelációjú standard normális változót független \\(u_1,u_2\\sim N(0,1)\\) húzásokból?",
+  "options": [
+   "\\(x_1=u_1,\\;x_2=\\rho\\,u_1+(1-\\rho)\\,u_2\\)",
+   "\\(x_1=u_1,\\;x_2=\\rho\\,u_1+\\sqrt{1-\\rho^2}\\,u_2\\)",
+   "\\(x_1=u_1,\\;x_2=\\sqrt{\\rho}\\,u_1+\\sqrt{1-\\rho}\\,u_2\\)",
+   "\\(x_1=u_1,\\;x_2=\\rho\\,u_1+(1-\\rho^2)\\,u_2\\)"
+  ],
+  "correct": 1,
+  "explanation": "Ellenőrzés: \\(\\mathrm{Var}(x_2)=\\rho^2+(1-\\rho^2)=1\\), \\(\\mathrm{Cov}(x_1,x_2)=\\rho\\); ez az \\(L=\\begin{pmatrix}1&0\\\\\\rho&\\sqrt{1-\\rho^2}\\end{pmatrix}\\) Cholesky-mátrix. A \\((1-\\rho)\\) és \\((1-\\rho^2)\\) súlyokkal a variancia nem 1; a \\(\\sqrt\\rho\\), \\(\\sqrt{1-\\rho}\\) súlyokkal (a Vasicek-felírás mintájára) a variancia 1, de a korreláció \\(\\sqrt\\rho\\) lenne."
+ },
+ {
+  "id": "w10-05",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 3,
+  "question": "Két korrelált tényező szimulációja (\\(\\rho=0{,}5\\)): a független standard normális húzások \\(u_1=1{,}1459\\), \\(u_2=0{,}9799\\). Mekkora \\(x_2\\), ha \\(x_1=u_1\\), és a korrelálást Cholesky-felbontással végezzük?",
+  "options": [
+   "1,0629",
+   "1,5032",
+   "1,3079",
+   "1,4216"
+  ],
+  "correct": 3,
+  "explanation": "\\(x_2=\\rho u_1+\\sqrt{1-\\rho^2}\\,u_2=0{,}5\\cdot1{,}1459+\\sqrt{0{,}75}\\cdot0{,}9799=0{,}5730+0{,}8486=1{,}4216\\). Az 1,0629 a \\((1-\\rho)\\) súllyal, az 1,3079 a gyök nélküli \\((1-\\rho^2)\\) súllyal, az 1,5032 a \\(\\sqrt\\rho\\), \\(\\sqrt{1-\\rho}\\) súlyokkal adódik – ez utóbbi \\(\\sqrt{0{,}5}=0{,}71\\) korrelációt adna, nem 0,5-öt."
+ },
+ {
+  "id": "w10-06",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 2,
+  "question": "Mi történik a Cholesky-felbontással, ha a becsült korrelációs mátrix nem pozitív definit (pl. eltérő időszakokból becsült korrelációk miatt)?",
+  "options": [
+   "A felbontás létezik, csak \\(L\\) alsó helyett felső háromszögmátrix lesz, ami a szimulációt egyáltalán nem befolyásolja.",
+   "A felbontás ilyenkor is végrehajtható, de a szimulált változók egymástól teljesen függetlenek lesznek, korreláció nélkül.",
+   "A számítás során negatív szám kerül a gyök alá, a felbontás nem létezik: a korrelációs becslés inkonzisztens.",
+   "A felbontás ilyenkor is végrehajtható, de a szimulált korrelációk a becsült korrelációk abszolút értékei lesznek."
+  ],
+  "correct": 2,
+  "explanation": "Az \\(l_{jj}=\\sqrt{c_{jj}-\\sum_{k<j}l_{jk}^2}\\) lépésben negatív szám adódik a gyök alatt, ha a mátrix nem pozitív definit; ekkor nincs olyan \\(L\\), amelyre \\(\\Sigma=LL^\\top\\) – vagyis nem létezik ilyen kovarianciájú véletlen vektor. A becsült mátrixnak szimmetrikusnak és pozitív definitnek kell lennie (a szemináriumon mintakovarianciával becsüljük)."
+ },
+ {
+  "id": "w10-07",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 2,
+  "question": "Miért kell a bootstrap-szimulációnál mindig egész napot (hónapot) – az összes tényező ugyanazon időszaki változását – együtt húzni?",
+  "options": [
+   "Hogy megmaradjon a tényezők együttes eloszlása és korrelációja; tényezőnként külön húzva függetlenné válnának.",
+   "Hogy megmaradjon az idősorok autokorrelációja és a volatilitás-csoportosulás, amelyet a bootstrap így megőriz.",
+   "Mert a visszatevéses mintavétel csak egész periódusokra értelmezett, töredékidőszakra nem.",
+   "Hogy a szimulált pályák a centrális határeloszlás-tétel miatt normális eloszlásúak legyenek."
+  ],
+  "correct": 0,
+  "explanation": "Az EaR-példában az olajár és az USDHUF ugyanazon havi változásait (ill. a forintos olajár hozamát) húzzuk, így marad meg a korreláció. A bootstrap épp az autokorrelációt és a volatilitás-csoportosulást rombolja szét (független, azonos eloszlású periódusokat feltételez), és nem cél a normalitás: a tapasztalati, vastag farkú eloszlást őrzi meg."
+ },
+ {
+  "id": "w10-08",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás írja le helyesen a bootstrap és a Monte-Carlo-szimuláció különbségét?",
+  "options": [
+   "A bootstrap normális eloszlást feltételez, ezért a vastag farkat nem kezeli; a Monte-Carlo a tapasztalati eloszlást használja.",
+   "A bootstrap mintán kívüli kimeneteket is generál, de a tényezők korrelációját külön, Cholesky-felbontással kell bevinni.",
+   "A bootstrap nem feltételez eloszlást és megőrzi a vastag farkat, de független periódusokat feltételez, mintán kívüli kimenetet nem ad.",
+   "A bootstrap csak egyperiódusos (1 napos) forgatókönyvekre használható, hosszú horizontra csak a Monte-Carlo."
+  ],
+  "correct": 2,
+  "explanation": "A MC feltételezett eloszlásból húz (modellkockázat, de mintán kívüli kimenet is lehet; a korrelációt Cholesky viszi be), a bootstrap a historikus együttes változásokat húzza visszatevéssel (nincs eloszlásfeltevés, a korreláció automatikusan megmarad, de csak a múlt ismétlődhet). Többperiódusos pályák is építhetők vele (pl. 12 havi EaR-pálya), \\(\\sqrt T\\)-szabály nélkül."
+ },
+ {
+  "id": "w10-09",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 2,
+  "question": "A szemináriumi CFaR-példában (német vállalat, 100 M USD SOFR-alapú hitel, eurós bevétel) miért kisebb a CFaR \\(\\rho=+0{,}5\\), mint \\(\\rho=-0{,}5\\) korreláció mellett?",
+  "options": [
+   "Mert pozitív korrelációnál a SOFR és az EURUSD-árfolyam volatilitása is kisebb, így szűkebb az eloszlás.",
+   "Mert pozitív \\(\\rho\\)-nál a magasabb SOFR erősebb euróval jár, ami csökkenti a dolláros kamat euróértékét.",
+   "Mert pozitív \\(\\rho\\)-nál a magasabb SOFR gyengébb euróval jár, ami az eurós bevétel dollárértékét növeli.",
+   "Mert a korreláció hatása az 1. évben a legerősebb, amikor a kamatfizetés összege még nem ismert."
+  ],
+  "correct": 1,
+  "explanation": "A kamatfizetés euróban \\((\\mathrm{SOFR}+2\\%)\\cdot100/S_t\\): ha a SOFR nő (drágább kamat), de közben az euró erősödik (\\(S_t\\) nő), a két hatás részben kioltja egymást. Negatív \\(\\rho\\) felerősíti a kockázatot. A volatilitásokat a korreláció nem változtatja; az 1. évben a kamat már ismert (4% + 2%), ott a CFaR \\(\\rho\\)-tól független."
+ },
+ {
+  "id": "w10-10",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás igaz a szemináriumi CFaR-példa eredményeire?",
+  "options": [
+   "A CFaR az idővel nő; az 5. évet a dolláros tőketörlesztés árfolyamkockázata uralja, az eloszlás ferde.",
+   "A CFaR az idővel csökken, mert a hátralévő kamatfizetések száma és összege évről évre kisebb.",
+   "A pénzáramlás minden évben normális eloszlású, mert a kockázati tényezők loghozama is normális.",
+   "Az 5. évi CFaR azért nagy, mert ott a legnagyobbak a SOFR-sokkok; az árfolyam ott már nem számít."
+  ],
+  "correct": 0,
+  "explanation": "A tényezők bizonytalansága \\(\\sqrt t\\)-vel nő, ezért a kvantilis évről évre lejjebb kerül (nagy mintán \\(\\rho=0{,}5\\)-nél kb. 0,95; 1,30; 1,59; 1,85; 41,1 M EUR). Az 5. évben a \\(-100/S_5\\) tőketörlesztés dominál, ami az árfolyam reciprokának nemlineáris függvénye – ezért (és a SOFR miatt) a CF-eloszlás ferde, nem normális, akkor is, ha a loghozamok normálisak."
+ },
+ {
+  "id": "w10-11",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 3,
+  "question": "Szemináriumi CFaR-példa: \\(CF_t=22{,}77-(\\mathrm{SOFR}_{t-1}+2\\%)\\cdot100/S_t\\) millió EUR, ahol \\(S_t\\) az EURUSD-árfolyam, a kezdeti SOFR 4%. Mekkora \\(CF_1\\), ha a szimulált árfolyam \\(S_1=1{,}2274\\)?",
+  "options": [
+   "15,41 M EUR",
+   "16,77 M EUR",
+   "17,88 M EUR",
+   "17,32 M EUR"
+  ],
+  "correct": 2,
+  "explanation": "Az 1. évi kamatot az év eleji SOFR határozza meg: \\((4\\%+2\\%)\\cdot100=6\\) M USD, euróban \\(6/1{,}2274=4{,}89\\) M EUR, így \\(CF_1=22{,}77-4{,}89=17{,}88\\). A 15,41 az árfolyammal szorzott (osztás helyett) érték – EURUSD = 1,2274 azt jelenti, hogy 1 EUR = 1,2274 USD; a 16,77 az átváltás elhagyásával, a 17,32 a kezdeti 1,1-es árfolyammal számolt érték."
+ },
+ {
+  "id": "w10-12",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Melyik devizakockázati kategória a külföldi leányvállalatok mérlegtételeinek és eredményének saját devizára való átszámításából ered?",
+  "options": [
+   "Átértékelési (translational) kockázat",
+   "Tranzakciós (transactional) kockázat",
+   "Közgazdasági (economic) kockázat",
+   "Elszámolási (settlement) kockázat"
+  ],
+  "correct": 0,
+  "explanation": "A tranzakciós kockázat a devizás bevétel/költség rögzítése és elszámolása közötti (és a devizás mérlegtételek átértékeléséből eredő) kockázat; a közgazdasági a devizaárfolyamra érzékeny jövedelmezőség (EBITDA, cash-flow) kockázata; az elszámolási kockázat hitelkockázati altípus (a bank teljesít, de nem kapja meg az ellenértéket). A leányvállalatok átszámítása az átértékelési kockázat (konszolidációban OCI-ba kerül; fedezése: net investment hedge)."
+ },
+ {
+  "id": "w10-13",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Mi az ERM (Enterprise Risk Management) lényege a COSO-definíció szerint?",
+  "options": [
+   "Kockázattípusonként elkülönített („siló”) kezelés, ahol minden részleg a saját kockázataira önálló limitet állít fel.",
+   "A piaci kockázatok derivatívákkal történő fedezése a vállalati treasury szintjén, a többi kockázattól elkülönítve.",
+   "A szabályozói tőkekövetelmény kiszámításának módszere nem pénzügyi vállalatok számára.",
+   "Holisztikus, a teljes szervezetre kiterjedő kockázatkezelés, a kockázatot a kockázati étvágyon belül tartva."
+  ],
+  "correct": 3,
+  "explanation": "Az ERM folyamat, amelyet az igazgatóság, a menedzsment és a munkatársak működtetnek, a stratégiaalkotásban és az egész szervezetben alkalmaznak, hogy azonosítsák a lehetséges eseményeket és a kockázatot a kockázati étvágyon belül tartsák („silók” helyett). Felülről (top-down) az étvágyból képeznek limiteket, alulról (bottom-up) mérik és aggregálják a kockázatokat – mindkettő kell."
+ },
+ {
+  "id": "w10-14",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 3,
+  "question": "Alapkezelő kockázati étvágya (Hull 24.1, handout): a vagyon \\(\\beta\\) hányada a piacon, \\(1-\\beta\\) kockázatmentesen; \\(R_M=11{,}92\\%\\), \\(\\sigma_M=17{,}63\\%\\), \\(R_F=3\\%\\), normális hozam. Mekkora \\(\\beta\\) mellett lesz a 90% valószínűséggel meghaladott hozam éppen \\(-20\\%\\)? (\\(N^{-1}(0{,}1)=-1{,}2816\\))",
+  "options": [
+   "1,46",
+   "1,68",
+   "1,15",
+   "−0,73"
+  ],
+  "correct": 1,
+  "explanation": "\\(\\beta=\\frac{R-R_F}{R_M-R_F+N^{-1}(1-p)\\,\\sigma_M}=\\frac{-0{,}20-0{,}03}{0{,}0892-1{,}2816\\cdot0{,}1763}=\\frac{-0{,}23}{-0{,}1367}=1{,}68\\): a vagyon 168%-a a piacon, 68% kockázatmentes hitelből. Az 1,46 a számlálóból kihagyja \\(R_F\\)-et; az 1,15 a 95%-os kvantilissel (\\(-1{,}645\\)) számol; a −0,73 előjelhibás (\\(+1{,}2816\\))."
+ },
+ {
+  "id": "w10-15",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Mi a devizacsere-ügylet (cross currency swap, CCS)?",
+  "options": [
+   "Egy azonnali és egy ellentétes irányú határidős devizaügylet együttese, kamatcsere nélkül.",
+   "Fix és változó kamatlábú kifizetések cseréje azonos devizában, a névértékek (tőke) cseréje nélkül.",
+   "Kamat- és devizacsere egyben: két eltérő devizájú és kamatozású kötvény cseréjének felel meg.",
+   "Opció, amely egy árfolyamszint felett vagy alatt véd, fix díj ellenében."
+  ],
+  "correct": 2,
+  "explanation": "A CCS legalább 3 swap együttese: pay fix/receive float EUR IRS + float–float bázisswap (pl. EURIBOR a SOFR ellen) + pay float/receive fix USD IRS. Az azonnali + ellentétes határidős ügylet az FX swap, az azonos devizájú fix–változó csere az IRS, a díj ellenében védő eszköz az opció."
+ },
+ {
+  "id": "w10-16",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 2,
+  "question": "GBP-alapú vállalat 1 M USD árbevételét 1,25 USD/GBP-n könyveli, és 2 hónapos határidőre 1,26-on eladja a dollárt. Teljesítéskor az árfolyam 1,21. Mi jellemzi a fedezett pozíció eredményét?",
+  "options": [
+   "A teljesítéskori 1,21-es árfolyam miatt kb. +26 ezer GBP árfolyamnyereség keletkezik, ez a teljes eredmény.",
+   "Csak a bekerülési (1,25) és a határidős (1,26) árfolyam eltérésétől függ, a teljesítéskoritól nem: kb. −6 ezer GBP.",
+   "A határidős ügylet minden árfolyamhatást kiolt, így az eredmény a teljesítéskor pontosan nulla.",
+   "A teljesítéskori (1,21) és a határidős (1,26) árfolyam különbségétől függ: a fedezett eredmény kb. −33 ezer GBP."
+  ],
+  "correct": 1,
+  "explanation": "A követelés 0,8 M GBP-ről \\(1/1{,}21=0{,}826\\) M GBP-re nő (+0,026 M), a fedezeti ügylet (1,26-os eladás, 1,21-es visszavétel) −0,033 M; összesen kb. −6,3 ezer GBP \\(=1/1{,}26-1/1{,}25\\) M GBP. A +26 ezer csak a fedezetlen követelés, a −33 ezer csak a fedezeti láb eredménye; nulla sem jön ki, mert a határidős árfolyam eltér a bekerülésitől."
+ },
+ {
+  "id": "w10-17",
+  "week": 10,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Melyik képlet a fedezett kamatparitás (HUF/EUR árfolyamra)?",
+  "options": [
+   "\\(F=S\\cdot\\frac{1+r_{\\mathrm{HUF}}}{1+r_{\\mathrm{EUR}}}\\)",
+   "\\(F=E(S)\\)",
+   "\\(E(S)=P_{\\mathrm{HUF}}/P_{\\mathrm{EUR}}\\)",
+   "\\(F=S\\cdot\\frac{1+r_{\\mathrm{EUR}}}{1+r_{\\mathrm{HUF}}}\\)"
+  ],
+  "correct": 0,
+  "explanation": "A határidős árfolyamot az azonnali árfolyam és a két deviza kamatának aránya határozza meg (arbitrázsmentesség). Az \\(F=E(S)\\) a fedezetlen kamatparitás, az \\(E(S)=P_{\\mathrm{HUF}}/P_{\\mathrm{EUR}}\\) az abszolút vásárlóerő-paritás (Big Mac-példa: 1620 Ft / 4,5 EUR = 360 HUF/EUR); a fordított tört a kamatok szerepét cseréli fel (HUF/EUR: 1 EUR ára forintban, a magasabb forintkamat a forward árfolyamot növeli)."
+ },
+ {
+  "id": "w11-01",
+  "week": 11,
+  "tetel": [],
+  "difficulty": 1,
+  "question": "Mit fed le a banki könyvi kamatlábkockázat (IRRBB)?",
+  "options": [
+   "A kereskedési könyv piaci értéken (MtM) értékelt tételeinek kamatkockázatát; 1. pilléres tőkével fedezik.",
+   "A banki könyv hitelkockázatát, amelyet az IRB-tőkefüggvény 99,9%-os szinten fedez.",
+   "Kizárólag az értékesíthető (AFS) értékpapírok OCI-n keresztüli tőkehatását a kereskedési könyvben.",
+   "A banki könyv elhatárolás alapú (accrual) eredményt termelő tételeinek kamatkockázatát; a 2. pillérben kezelik."
+  ],
+  "correct": 3,
+  "explanation": "Az IRRBB minden accrual P&L-t termelő eszközt és forrást lefed, a MtM-tételeket nem; a kamatváltozás az eredményre (NII) és a gazdasági értékre (EVE) is hat. A 2. pillér (felügyeleti felülvizsgálat, ICAAP) keretében kezelik. Az AFS-portfólió OCI-hatását az OCI DV01 méri; a hitelkockázat más kockázattípus."
+ },
+ {
+  "id": "w11-02",
+  "week": 11,
+  "tetel": [],
+  "difficulty": 2,
+  "question": "Melyik állítás hasonlítja össze helyesen a NII- és az EVE-mutatót?",
+  "options": [
+   "A NII a teljes élettartamra vett gazdasági (jelen)értékhatást, az EVE a rövid távú (1 év) számviteli eredményhatást méri.",
+   "A NII rövid távú (1 év) számviteli eredményhatást, az EVE a termékek teljes élettartamára vett gazdasági (jelen)értékhatást méri.",
+   "Mindkettő az 1 bp-os kamatváltozás piaci értékre gyakorolt hatását méri, csak eltérő könyvekre.",
+   "A NII a kereskedési könyvre, az EVE a banki könyvre vonatkozik, és mindkettőt naponta mérik."
+  ],
+  "correct": 1,
+  "explanation": "\\(\\mathrm{NII}=\\mathrm{NIR}_{\\text{sokk}}-\\mathrm{NIR}_{\\text{bázis}}\\) (1–2 év, accrual szemlélet); \\(\\mathrm{EVE}=PV(\\text{eszköz-CF})-PV(\\text{forrás-CF})\\), \\(\\Delta\\mathrm{EVE}=\\mathrm{EVE}_{\\text{sokk}}-\\mathrm{EVE}_{\\text{bázis}}\\) (teljes élettartam, durációfüggő). Mindkettőt havonta mérik, sztenderd sokkjuk \\(\\pm100\\) bp párhuzamos; az 1 bp-os hatás a DV01."
+ },
+ {
+  "id": "w11-03",
+  "week": 11,
+  "tetel": [],
+  "difficulty": 3,
+  "question": "1000 USD átlagos állományú befektetés, 6% éves hozam, 6 havonta árazódik át; a piaci kamat az időszak elején 100 bp-ot esik (lapos görbe). Mekkora a NII az 1 éves horizonton a \\(\\mathrm{NII}\\approx\\bar B\\cdot\\beta\\cdot\\Delta r\\) közelítéssel?",
+  "options": [
+   "−10 USD",
+   "−2,5 USD",
+   "−5 USD",
+   "+5 USD"
+  ],
+  "correct": 2,
+  "explanation": "A sokk csak az átárazás után, az 1 éves horizont felében hat, ezért \\(\\beta=50\\%\\): \\(\\mathrm{NII}=1000\\cdot0{,}5\\cdot(-1\\%)=-5\\). Részletesen: bázis \\(12\\cdot5=60\\), sokk \\(6\\cdot5+6\\cdot4{,}2\\approx55\\). A −10 a teljes évre ható sokkot (\\(\\beta=1\\)), a −2,5 csak negyedéves hatást feltételez; a +5 előjelhibás: kamatcsökkenéskor az eszköz kamatbevétele csökken."
+ },
+ {
+  "id": "w11-04",
+  "week": 11,
+  "tetel": [
+   4
+  ],
+  "difficulty": 3,
+  "question": "Mérleg: eszközök \\(A=1000\\), módosított duráció \\(D_A=1\\) év; források \\(L=800\\), \\(D_L=2\\) év. Mekkora a \\(\\Delta\\mathrm{EVE}\\) durációs közelítéssel, ha a kamat 100 bp-ot esik?",
+  "options": [
+   "+6",
+   "−2",
+   "+26",
+   "−6"
+  ],
+  "correct": 3,
+  "explanation": "\\(\\Delta\\mathrm{EVE}\\approx-(D_AA-D_LL)\\Delta y=-(1\\cdot1000-2\\cdot800)\\cdot(-0{,}01)=-6\\): az eszközök értéke 10-zel, a forrásoké 16-tal nő, az EVE 200-ról 194-re csökken. A +6 előjelhibás; a −2 a durációk különbségét a 200-as EVE-re alkalmazza; a +26 összeadja (és nem kivonja) az eszköz- és a forrásoldal hatását."
+ },
+ {
+  "id": "w11-05",
+  "week": 11,
+  "tetel": [],
+  "difficulty": 2,
+  "question": "Miért teremthet gazdasági értéket (EVE-t) a kamatemelés az előadás mérlegén?",
+  "options": [
+   "Mert a rövid átárazású hitelek pozitív gazdasági értéke kamatemeléskor erősen megnő, és ez a hatás dominálja a teljes mérleget.",
+   "Mert a menedzselt lejárat nélküli betétek (NMD) effektív durációja hosszú, így negatív gazdasági értékük erősen csökken.",
+   "Mert a menedzselt betétek bétája magas, így kamatuk azonnal követi a piacot, és a forrásoldal gazdasági értéke így nem változik.",
+   "Mert a kamatemelés meghosszabbítja a fix kamatozású eszközök durációját, így azok gazdasági értéke nő."
+  ],
+  "correct": 1,
+  "explanation": "Kamatemeléskor a rövid átárazású hitelek és a lekötött betétek EV-je csak kissé változik, a menedzselt NMD negatív EV-je viszont erősen csökken – a forrásoldal értékének csökkenése növeli az EVE-t. Minél alacsonyabb a béta, annál kevésbé hat a piaci kamat az ügyfélkamatra, annál hosszabb a forrás effektív durációja. Kamatemeléskor a fix eszközök értéke csökken, nem nő."
+ },
+ {
+  "id": "w11-06",
+  "week": 11,
+  "tetel": [
+   4
+  ],
+  "difficulty": 1,
+  "question": "Mi a DV01?",
+  "options": [
+   "A 100 bp-os párhuzamos sokk hatása a nettó kamatbevételre az 1 éves horizonton, soronként aggregálva.",
+   "Az 1 bp-os hozamváltozás hatása a piaci értékre, de az EVE-hez hasonlóan kizárólag a banki könyvre.",
+   "Az AFS-portfólió 1 bp-os értékváltozása, amely az eredménykimutatásban (P&L) jelenik meg.",
+   "Az 1 bp-os hozamváltozás értékhatása, \\((PV_{-1\\mathrm{bp}}-PV_{+1\\mathrm{bp}})/2\\); mindkét könyvre alkalmazzák."
+  ],
+  "correct": 3,
+  "explanation": "A DV01 pillanatnyi, 1 bp-os érzékenység; az EVE-vel ellentétben mindkét könyv termékeire alkalmazzák, a Markets Treasury ezzel méri a kezelt kockázatot. A 100 bp-os NII-hatás a NII mutató; az AFS-papírok 1 bp-os változása az OCI DV01, amely az egyéb átfogó jövedelemben (és így a CET1-tőkében) jelenik meg, nem a P&L-ben."
+ },
+ {
+  "id": "w11-07",
+  "week": 11,
+  "tetel": [],
+  "difficulty": 1,
+  "question": "Mit tartalmaz Bázel II 2. pillére?",
+  "options": [
+   "A minimális tőkekövetelményt hitel-, piaci és működési kockázatra (a kockázattal súlyozott eszközérték 8%-a).",
+   "Felügyeleti felülvizsgálatot: a bank saját eljárással (ICAAP) méri tőkemegfelelését, a felügyelet többlettőkét írhat elő.",
+   "A piaci fegyelmet: a kockázati kitettségre és a tőkemegfelelésre vonatkozó információk kötelező nyilvánosságra hozatalát.",
+   "A rendszerszinten jelentős bankok (G-SIB) többlet elsődleges alapvető (CET1) tőkekövetelményét."
+  ],
+  "correct": 1,
+  "explanation": "1. pillér: minimális tőkekövetelmény; 2. pillér: felügyeleti felülvizsgálat (ICAAP, korai beavatkozás, az 1. pillérben nem kezelt kockázatok – kiemelten a banki könyvi kamatlábkockázat, a hitel- és a működési kockázat; a stresszteszt eredményeit is itt vizsgálják); 3. pillér: piaci fegyelem. A G-SIB-pótlék Bázel III-as elem."
+ },
+ {
+  "id": "w11-08",
+  "week": 11,
+  "tetel": [],
+  "difficulty": 2,
+  "question": "Mi a forrás-transzferárazás (FTP) lényege?",
+  "options": [
+   "A kamatkockázatot piaci alapú transzferárakon az üzletágaktól a Treasuryhez helyezi át.",
+   "Az üzletágak maguk fedezik kamatkockázatukat kamatcsere-ügyletekkel, a Treasury csak nyilvántartja a pozíciókat.",
+   "A transzferár megegyezik az ügyfélkamattal, így a teljes kamatmarzs a Treasurynél képződik.",
+   "A hitelkockázatot transzferálja a Treasuryhez, a kamatkockázat viszont az üzletágaknál marad."
+  ],
+  "correct": 0,
+  "explanation": "A transzferár az a kamatláb, amelyen a Treasury finanszírozza az eszközt, illetve befekteti a forrást; így mindkét üzletág kamatkockázata semlegesítődik, és a fedezési profil a Treasuryhez kerül. Céljai: a valódi finanszírozási költség tükrözése, a kockázati elemek szétválasztása, üzletáganként helyes jövedelmezőség. A megfelelő transzferár piaci alapú (arm's length), nem az ügyfélkamat."
+ },
+ {
+  "id": "w11-09",
+  "week": 11,
+  "tetel": [
+   2
+  ],
+  "difficulty": 1,
+  "question": "Miben különbözik a stresszteszt a VaR-tól és az ES-től?",
+  "options": [
+   "Visszatekintő: csak a múltban megtörtént napokat ismétli, míg a VaR előretekintő szcenáriókra épül.",
+   "Valószínűségi mérték: a veszteségeloszlás 99,9%-os kvantilisét adja normál piaci körülmények között.",
+   "Előretekintő: extrém, de elképzelhető szcenáriókat vizsgál, a mintában elő nem fordultakat is.",
+   "Csak a normál piaci körülmények közötti veszteséget méri, az extrém mozgásokat kifejezetten kizárja."
+  ],
+  "correct": 2,
+  "explanation": "A VaR és az ES a múltbeli mozgásokból következtet (visszatekintő); a stresszteszt olyan nagy változásokat is vizsgál, amelyeket a referencia-időszak nem tartalmaz. Szcenáriói lehetnek egyedi változós, historikus, hipotetikus (menedzsment által generált) és fordított stresszteszt-szcenáriók; a stressz-szcenárióknak nincs objektív valószínűségük."
+ },
+ {
+  "id": "w11-10",
+  "week": 11,
+  "tetel": [
+   2
+  ],
+  "difficulty": 1,
+  "question": "Mi a fordított stresszteszt (reverse stress testing)?",
+  "options": [
+   "Azoknak a szcenárióknak a keresése, amelyek az intézmény bukásához (nagy veszteséghez) vezetnek.",
+   "A historikus stressz-szcenáriók időrendjének megfordításával számolt teljes portfólióveszteség.",
+   "A stresszelt VaR-ból visszaszámolt implicit volatilitás, amely mellett a szabályozói tőke éppen elfogy.",
+   "Annak vizsgálata, mekkora nyereség érhető el a legkedvezőbb, még elképzelhető szcenárióban."
+  ],
+  "correct": 0,
+  "explanation": "A szokásos stresszteszt a szcenárióból számol veszteséget, a fordított a veszteségből (bukásból) keres szcenáriót. Pl. négy opcióból álló portfólió (Hull 16.1): \\(S\\in[40;60]\\), \\(\\sigma\\in[10\\%;30\\%]\\) között a legnagyobb veszteség 289,4 ezer USD (\\(\\sigma=10\\%\\), \\(S=45{,}99\\)); mivel ez valószerűtlen, \\(\\sigma\\ge20\\%\\) korláttal 87,2 ezer USD. Az eredmény a stresszteszt-bizottság inputja."
+ },
+ {
+  "id": "w11-11",
+  "week": 11,
+  "tetel": [
+   2
+  ],
+  "difficulty": 2,
+  "question": "Mi a gyenge pontja annak, ha historikus szcenárióként mérsékelt piaci mozgásokat 3–5-szörösére nagyítunk?",
+  "options": [
+   "A skálázás a volatilitást csökkenti, ezért a szcenárió enyhébb lesz az eredetinél.",
+   "Stresszben a korrelációk megnőnek, a skálázás viszont a korrelációkat nem növeli.",
+   "A skálázott szcenárió valószínűsége nagyobb lesz az eredetinél, ezért az eredmény túlzó.",
+   "A skálázás a korrelációkat a négyzetükkel növeli, ez irreálisan erős együttmozgást ad."
+  ],
+  "correct": 1,
+  "explanation": "A valódi stresszidőszakokban az együttmozgás erősödik; egy nyugodt időszak mozgásainak felnagyítása megtartja annak (alacsony) korrelációit, így alulbecsülheti a veszteséget. Ezért ismétlik inkább a tényleges extrém napokat, időszakokat (1987. október 19., 2008. szeptember 15., 2020. március) az összes piaci változóra és a volatilitásokra együtt."
+ },
+ {
+  "id": "w11-12",
+  "week": 11,
+  "tetel": [
+   2
+  ],
+  "difficulty": 2,
+  "question": "Hogyan építi be a stressz-szcenáriókat a VaR-ba Berkowitz módszere?",
+  "options": [
+   "A stressz-szcenáriókat a historikusakkal azonos \\(1/n\\) súllyal adjuk a mintához, és a szokásos historikus VaR-t számoljuk.",
+   "A legnagyobb stresszveszteséget a historikus VaR-hoz adjuk hozzá, külön, a VaR fölötti tőkepufferként.",
+   "A stressz-szcenárióknak objektív, a historikusaknak szubjektív valószínűséget adunk, és a VaR-t csak a stresszekből számoljuk.",
+   "A stressz-szcenáriók együtt \\(p\\), a historikusak egyenként \\((1-p)/n_v\\) valószínűséget kapnak, és ebből adódik a VaR."
+  ],
+  "correct": 3,
+  "explanation": "Az \\(\\alpha\\) szintű VaR az első veszteség, amelynél a kumulált valószínűség meghaladja \\(1-\\alpha\\)-t; az ES a legrosszabb \\(1-\\alpha\\) valószínűségtömeg valószínűséggel súlyozott átlaga. Hull-példa: 500 historikus szcenárió, a stressz-szcenáriók összvalószínűsége 1% → historikus súly \\(0{,}99/500=0{,}00198\\). A historikus valószínűségek objektívek, a stressz-szcenárióké szubjektívek."
+ },
+ {
+  "id": "w11-13",
+  "week": 11,
+  "tetel": [
+   1,
+   2
+  ],
+  "difficulty": 3,
+  "question": "Szcenárióelemzés a valós világban: \\(S_0=30\\), \\(\\mu=8\\%\\), \\(\\sigma=25\\%\\), lognormális árfolyam, \\(T=1\\) év. Mekkora az árfolyam 5%-os percentilise? (\\(N^{-1}(0{,}05)=-1{,}645\\))",
+  "options": [
+   "20,88",
+   "21,54",
+   "20,06",
+   "47,52"
+  ],
+  "correct": 0,
+  "explanation": "\\(V=S_0\\exp[(\\mu-\\sigma^2/2)T+N^{-1}(q)\\,\\sigma\\sqrt T]=30\\exp(0{,}08-0{,}03125-1{,}645\\cdot0{,}25)=30e^{-0{,}3625}=20{,}88\\). A 21,54 a \\(-\\sigma^2/2\\) tag elhagyásával, a 20,06 normális (nem lognormális) árfolyammal, a 47,52 a 95%-os (felső) percentilissel adódik. Szcenárióelemzésnél a valós \\(\\mu\\)-t használjuk, és nem diszkontálunk."
+ },
+ {
+  "id": "w11-14",
+  "week": 11,
+  "tetel": [
+   2
+  ],
+  "difficulty": 2,
+  "question": "Mi a stresszelt VaR (sVaR) a Bázel II.5 szabályozásban?",
+  "options": [
+   "Historikus szimulációs VaR a bank aktuális portfóliójára különösen kedvezőtlen 250 napos stresszidőszak adataiból.",
+   "A VaR és a stressztesztek veszteségének valószínűséggel súlyozott átlaga, a Berkowitz-módszer szerint.",
+   "Monte-Carlo VaR stresszelt korrelációkkal és volatilitásokkal, a legutóbbi 250 kereskedési nap adataiból.",
+   "Előretekintő, hipotetikus szcenáriókból számolt VaR, amely a stressztesztet helyettesíti."
+  ],
+  "correct": 0,
+  "explanation": "A tőkekövetelmény \\(\\max(\\mathrm{VaR}_{t-1},m_c\\mathrm{VaR}_{\\text{átl}})+\\max(\\mathrm{sVaR}_{t-1},m_s\\mathrm{sVaR}_{\\text{átl}})\\) (10 napos, 99%-os mértékek, 60 napos átlagok, \\(m_c,m_s\\ge3\\)), ami legalább megduplázza a korábbi követelményt. Az sVaR múltbeli (stresszidőszaki) adatokra épül, ezért az előretekintő stressztesztet nem helyettesíti."
+ },
+ {
+  "id": "w11-15",
+  "week": 11,
+  "tetel": [
+   2
+  ],
+  "difficulty": 1,
+  "question": "Melyik világban végezzük az értékelést, és melyikben a szcenárióelemzést (Hull 10. fejezet)?",
+  "options": [
+   "Értékelés: valós világ (várható hozam és diszkontráta \\(\\mu\\)); szcenárióelemzés: kockázatsemleges világ (\\(r\\)), diszkontálás nélkül.",
+   "Mindkettőt a valós világban, mert csak ott ismerjük a tényleges várható hozamokat és valószínűségeket.",
+   "Értékelés: kockázatsemleges világ (várható hozam és diszkontráta \\(r\\)); szcenárióelemzés: valós világ (\\(\\mu\\)), diszkontálás nélkül.",
+   "Mindkettőt a kockázatsemleges világban, mert a volatilitás a két világban azonos, így a világ megválasztása közömbös."
+  ],
+  "correct": 2,
+  "explanation": "Az értékelés az átlagos kimenetre fókuszál (a várható CF jelenértéke kockázatsemlegesen); a szcenárióelemzés azt kérdezi, mennyire járhatunk rosszul, ezért valós valószínűségekkel dolgozik. Girsanov: a világok közötti váltáskor a várható növekedési ráták változnak, a volatilitások nem – a két világ ettől még nem ugyanaz. Gyakran mindkettő kell: a valós világban generáljuk a szcenáriót, és kockázatsemlegesen értékeljük benne a derivatívákat."
+ },
+ {
+  "id": "w11-16",
+  "week": 11,
+  "tetel": [],
+  "difficulty": 2,
+  "question": "Mit ér el a Treasury hosszú lejáratú AFS-kötvények vásárlásával az IRRBB kezelésében?",
+  "options": [
+   "Növeli az eszközoldal bétáját és csökkenti a durációját, így a rövid lejáratú betétek kockázatát fedezi.",
+   "Csak az eredményt (P&L) befolyásolja MtM-elszámoláson keresztül, a nettó kamatbevételre nincs hatása.",
+   "Csökkenti az eszközoldal bétáját (NII-fedezet) és növeli az eszközoldal durációját (EVE-fedezet).",
+   "Eredményvolatilitást okoz, mert a kötvények valósérték-változása FVPNL szerint az eredménybe kerül."
+  ],
+  "correct": 2,
+  "explanation": "Az AFS-kötvény stabil (fix) kamatbevételt ad – ez az alacsony bétájú (lassan átárazódó) betétek NII-kockázatát fedezi –, hosszú durációja pedig a hosszú effektív durációjú betétek EVE-kockázatát. Elszámolása FVOCI: az amortizált és a piaci ár különbsége az OCI-ba kerül. Az FVPNL (MtM) elszámolás és az ebből eredő eredményvolatilitás a kamatderivatívákra (IRS) jellemző."
+ },
+ {
+  "id": "w12-01",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 1,
+  "question": "Melyik állítás igaz a rendszerkockázatra?",
+  "options": [
+   "A pénzügyi rendszer összeomlásának kockázata, amely a szereplők kölcsönös függőségéből ered.",
+   "A nem diverzifikálható piaci (szisztematikus) kockázat másik neve, amely a bétával mérhető.",
+   "Egy egyedi intézmény csődkockázata, amely a rendszer károsítása nélkül elszigetelhető.",
+   "A VaR-hoz hasonló, egyértelmű mérőszámmal (rendszerszintű VaR-ral) mérhető kockázat."
+  ],
+  "correct": 0,
+  "explanation": "Forrása az összekapcsoltság: egy intézmény csődje továbbgyűrűző csődsorozatot (cascading failure) indíthat el (Hull: „hullámhatás”). Nem azonos a szisztematikus kockázattal, bár gyakran tévesen így nevezik; az elszigetelhető egyedi kockázat épp az ellentéte; és nincs VaR-szerű egyértelmű mérőszáma – hálózati mutatókkal ragadjuk meg."
+ },
+ {
+  "id": "w12-02",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 2,
+  "question": "Mi a különbség a rendszerkockázat szűk és széles értelmezése között (De Bandt és Hartmann, 2000)?",
+  "options": [
+   "Szűk: egy kiterjedt sokk szimultán hatása sok intézményre; széles: ezen felül az események egymásutánisága révén terjedő sokk is.",
+   "Szűk: csak egyetlen intézmény csődje számít rendszereseménynek; széles: bármely jelentős piaci árfolyamesés, csőd nélkül is.",
+   "Szűk: a sokk egymást követő események sorozatán át terjed; széles: ezen felül egy kiterjedt sokk szimultán hatása is.",
+   "Szűk: csak a bankokra vonatkozik; széles: a nem bank pénzügyi intézményekre és a piacokra is."
+  ],
+  "correct": 2,
+  "explanation": "Szűk értelemben a lényeg az egymást követő események sorozata (fertőzés), amelyet egyedi vagy korlátozott szisztematikus sokk is kiválthat; széles értelemben az is rendszerkockázat, ha súlyos, kiterjedt szisztematikus sokk egyszerre hat sok intézményre és piacra (krízis). A csoportosító táblázatban a szűk értelmezés az első sor, a széles mindkét sor."
+ },
+ {
+  "id": "w12-03",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 2,
+  "question": "Mit nevezünk krízist eredményező fertőzésnek a De Bandt–Hartmann-féle csoportosításban?",
+  "options": [
+   "Ha a gazdaság szűk szféráját érintő kezdeti sokk hatására csak egyetlen intézmény jut csődbe.",
+   "Ha a gazdaság számos szféráját érintő szisztematikus sokk okozza számos intézmény csődjét.",
+   "Ha a kezdeti sokk gyenge, és nem következik be sem csőd, sem krach.",
+   "Ha a gazdaság szűk szféráját érintő kezdeti sokk hatására számos intézmény jut csődbe."
+  ],
+  "correct": 3,
+  "explanation": "Szűk sokk + egy intézmény csődje: fertőzés (egyedi rendszeresemény); szűk sokk + számos csőd: krízist eredményező fertőzés; széles szisztematikus sokk + számos csőd: krízis. A rendszerkockázat annak a kockázata, hogy erős esemény (csőd, krach) következik be – a gyenge kezdeti sokk nem rendszeresemény."
+ },
+ {
+  "id": "w12-04",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 1,
+  "question": "Hogyan mérhető a rendszerkockázat a tananyag szerint?",
+  "options": [
+   "A rendszer bankjainak egyedi VaR-jait összeadva, ami a rendszer teljes kockázatát közvetlenül adja.",
+   "Az egyfaktoros Vasicek-modell WCDR-jával, a rendszer bankjait egyetlen nagy hitelportfólió adósainak tekintve.",
+   "Nincs VaR-szerű egyértelmű mérőszám; hálózati mutatókkal, koncentrációs mutatókkal és SIFI-azonosítással.",
+   "Kizárólag a bankok tőkemegfelelési mutatóinak (CAR) mérlegfőösszeggel súlyozott átlagával."
+  ],
+  "correct": 2,
+  "explanation": "A kockázat megragadását a rendszer hálózatelméleti leírása segíti: statikus elemzés (sűrűség, központi szereplők, blokkok és összekötőik), dinamikus elemzés (szerepcserék, a sűrűség napi változása), koncentráció (HHI, \\(CR_k\\)), valamint SIFI-azonosítás (centralitás, indikátorok, stresszteszt, mag-periféria modell). Az egyedi kockázati mértékek a fertőzést nem ragadják meg."
+ },
+ {
+  "id": "w12-05",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 3,
+  "question": "A szemináriumi 7 bankos irányítatlan hálózatban 9 él van. Mekkora a hálózat sűrűsége?",
+  "options": [
+   "0,21",
+   "0,43",
+   "0,86",
+   "0,18"
+  ],
+  "correct": 1,
+  "explanation": "Irányítatlan esetben a lehetséges kapcsolatok száma \\(n(n-1)/2=21\\), így a sűrűség \\(2m/[n(n-1)]=18/42=0{,}43\\). A 0,21 az irányított képlet (\\(m/[n(n-1)]\\)); a 0,86 kétszer számolja az éleket (\\(2m\\) osztva 21-gyel); a 0,18 az \\(m/n^2\\), amely a főátlót is lehetséges kapcsolatnak tekinti."
+ },
+ {
+  "id": "w12-06",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 3,
+  "question": "A 7 bankos hálózat élei: \\(ab, ac, bc, bd, be, cd, ce, df, eg\\). Mekkora a \\(b\\) csúcs klaszterezettségi együtthatója?",
+  "options": [
+   "0,75",
+   "0,50",
+   "0,25",
+   "0,43"
+  ],
+  "correct": 1,
+  "explanation": "\\(b\\) szomszédai \\(a, c, d, e\\) (\\(k_b=4\\)); közöttük 3 él van (\\(ac, cd, ce\\)) a \\(k_b(k_b-1)/2=6\\) lehetségesből: \\(C_b=3/6=0{,}5\\). A 0,75 a \\(k_b\\)-vel osztott, a 0,25 a felezés nélküli \\(k_b(k_b-1)=12\\)-vel osztott érték, a 0,43 a teljes hálózat sűrűsége."
+ },
+ {
+  "id": "w12-07",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 2,
+  "question": "Melyik párosítás helyes a hálózattípusok jellemzőire (Markose et al., 2009)?",
+  "options": [
+   "Erdős–Rényi véletlen hálózat: alacsony klaszterezettség, kis átlagos úthossz, exponenciális/Gauss-fokszámeloszlás.",
+   "Szabályos hálózat: alacsony klaszterezettség, kis átlagos úthossz, hatványszerű fokszámeloszlás.",
+   "Kis világ hálózat: alacsony klaszterezettség, nagy átlagos úthossz, Gauss-fokszámeloszlás.",
+   "Erdős–Rényi véletlen hálózat: magas klaszterezettség, nagy átlagos úthossz, hatványszerű (vastag szélű) fokszámeloszlás."
+  ],
+  "correct": 0,
+  "explanation": "A táblázat szerint: szabályos hálózat – magas klaszterezettség, nagy úthossz, azonos (rögzített) fokszám; Erdős–Rényi – alacsony klaszterezettség, kis úthossz, exponenciális/Gauss-fokszámeloszlás; skálafüggetlen – hatványszerű (vastag szélű) fokszámeloszlás; kis világ – magas klaszterezettség, alacsony úthossz, hatványszerű fokszámeloszlás. A hibás párosítások ezeket keverik össze."
+ },
+ {
+  "id": "w12-08",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 1,
+  "question": "Melyek a BCBS (2011) indikátoralapú G-SIB-azonosításának mutatócsoportjai?",
+  "options": [
+   "Méret, helyettesíthetőség, összekapcsoltság, határokon átnyúló tevékenység, komplexitás",
+   "Méret, tőkeáttétel, likviditási fedezet, jövedelmezőség, külső hitelminősítés",
+   "Nemteljesítési valószínűség, veszteségráta, kitettség, futamidő, korreláció",
+   "Fokszám, közelségi centralitás, köztesség, klaszterezettség, átlagos úthossz"
+  ],
+  "correct": 0,
+  "explanation": "Az indikátoralapú megközelítés (indicator-based approach) öt mutatócsoportja: méret, helyettesíthetőség, összekapcsoltság, határokon átnyúló tevékenység, komplexitás. A hálózati (centralitási) mutatók külön azonosítási eszközt jelentenek; a PD/LGD/EAD az IRB paraméterei. A G-SIB-ek többlet CET1-tőkéje a kockázattal súlyozott eszközök 1–3,5%-a."
+ },
+ {
+  "id": "w12-09",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 1,
+  "question": "Milyen az ideális mag-periféria szomszédsági mátrix (a magbeli csúcsok elöl)?",
+  "options": [
+   "A mag–mag blokk csupa 0, a periféria–periféria blokk csupa 1; a mag–periféria blokk modellfüggő.",
+   "Minden blokk csupa 1, csak a főátló 0: a mag és a periféria csak a fokszámban különbözik.",
+   "A mag–periféria blokkok csupa 1, a mag–mag és a periféria–periféria blokk csupa 0.",
+   "A mag–mag blokk csupa 1, a periféria–periféria blokk csupa 0; a mag–periféria blokk modellfüggő."
+  ],
+  "correct": 3,
+  "explanation": "\\(\\Delta=\\begin{pmatrix}\\mathbf 1&\\ast\\\\\\ast&\\mathbf 0\\end{pmatrix}\\): a mag tagjai mind kapcsolatban állnak egymással, a periféria tagjai egymással nem; a \\(\\ast\\) blokk lehet csupa 1, vagy nem vizsgált (a periféria a magon keresztül kapcsolódik a rendszerhez). Az utolsó változat páros (bipartite) szerkezet lenne, nem mag-periféria."
+ },
+ {
+  "id": "w12-10",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 2,
+  "question": "Miért mindig az \\(s\\) legnagyobb fokszámú csúcs alkotja a legjobb \\(s\\) elemű magot a diszkrét szimmetrikus modellben?",
+  "options": [
+   "Mert a hibaszám csak a meglévő periféria–periféria élektől függ, a hiányzó mag–mag élek nem számítanak hibának.",
+   "Mert a magba csak olyan csúcs kerülhet, amely a hálózat összes többi csúcsával közvetlen kapcsolatban áll.",
+   "Mert fokszám szerint rendezve a \\(Z_s\\) sorozat monoton csökken, így minden csúcsot a magba kell venni.",
+   "Mert \\(Z=m+s(s-1)/2-\\sum_{i\\in M}k_i\\): adott \\(s\\)-nél \\(Z\\) annál kisebb, minél nagyobb a magbeli fokszámok összege."
+  ],
+  "correct": 3,
+  "explanation": "Mivel \\(\\sum_{i\\in M}k_i=2e_{MM}+e_{MP}\\), a hibaszám \\(Z=[s(s-1)/2-e_{MM}]+e_{PP}=m+s(s-1)/2-\\sum_{i\\in M}k_i\\). Adott \\(s\\)-nél ezért a legnagyobb fokszám-összegű, vagyis az \\(s\\) legnagyobb fokszámú csúcs a legjobb mag (gyors kettéosztási algoritmus, Lip, 2013) – nem kell mind a \\(2^n\\) felosztást végignézni. A hiányzó M–M élek is hibák; a mag tagjainak nem kell mindenkihez kapcsolódniuk; a \\(Z_s\\) sorozat előbb csökken, majd nő."
+ },
+ {
+  "id": "w12-11",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 3,
+  "question": "A 7 bankos hálózat (\\(m=9\\)) fokszámai: \\(b,c\\): 4; \\(d,e\\): 3; \\(a\\): 2; \\(f,g\\): 1. A diszkrét szimmetrikus modellben \\(Z_0=m\\) és \\(Z_s=Z_{s-1}+(s-1)-k_{(s)}\\). Mekkora a minimális hibaszám, és mi a mag?",
+  "options": [
+   "\\(Z=1\\); a mag \\(\\{b,c,d\\}\\) vagy \\(\\{b,c,d,e\\}\\)",
+   "\\(Z=2\\); a mag \\(\\{b,c\\}\\)",
+   "\\(Z=4\\); a mag \\(\\{b,c\\}\\) vagy \\(\\{b,c,d\\}\\)",
+   "\\(Z=3\\); a mag \\(\\{a,b,c,d,e\\}\\), a periféria \\(\\{f,g\\}\\)"
+  ],
+  "correct": 0,
+  "explanation": "Fokszám szerint rendezve: \\(Z_0,\\dots,Z_7\\): 9; 5; 2; 1; 1; 3; 7; 12. A minimum \\(Z=1\\) \\(s=3\\)-nál és \\(s=4\\)-nél: \\(\\{b,c,d\\}\\) (a mag teljes, az egyetlen hiba a periféria \\(eg\\) éle) vagy \\(\\{b,c,d,e\\}\\) (a hiányzó \\(de\\) mag–mag él a hiba). Ellenőrzés: \\(Z=m+s(s-1)/2-\\sum_{i\\in M}k_i=9+3-11=1\\). A \\(Z=2\\) az \\(s=2\\)-nél megállva, a \\(Z=4\\) az \\((s-1)\\) helyett \\(s\\)-sel számolt rekurzióból adódik; a \\(Z=3\\) az \\(s=5\\)-ös felosztás, ami nem minimális."
+ },
+ {
+  "id": "w12-12",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 1,
+  "question": "Mi a magsági mutató (coreness) a folytonos szimmetrikus mag-periféria modellben, és hogyan kalibráljuk?",
+  "options": [
+   "\\(c_i\\in\\{0,1\\}\\) jelzőváltozó; a hiányzó mag–mag és a meglévő periféria–periféria kapcsolatok együttes számát (a hibaszámot) minimalizáljuk.",
+   "\\(0\\le c_i\\le1\\) mutató, ideális kapcsolat \\(\\delta_{ij}=c_ic_j\\); a \\(c_i\\)-ket a \\(\\sum_{i\\neq j}(a_{ij}-c_ic_j)^2\\) minimalizálásával kapjuk.",
+   "\\(c_i=k_i/(n-1)\\), azaz a normált fokszám; külön kalibrációra nincs szükség, közvetlenül számolható.",
+   "\\(0\\le c_i\\le1\\) mutató, ideális kapcsolat \\(\\delta_{ij}=c_i+c_j\\); a \\(c_i\\)-ket az eltérések abszolút értékének összegét minimalizálva kapjuk."
+  ],
+  "correct": 1,
+  "explanation": "A magsági mutató azt méri, mennyire tartozik a csúcs a maghoz (1: tiszta mag, 0: tiszta periféria); két magas magságú csúcs között erős, mag és periféria között közepes, két perifériás között gyenge kapcsolat várható. Kalibráció legkisebb négyzetekkel (a szemináriumon Excel Solverrel, \\(0\\le c_i\\le1\\) korláttal; a főátló kimarad). A \\(\\{0,1\\}\\) változat a diszkrét modell; a normált fokszám a fokszám-centralitás."
+ },
+ {
+  "id": "w12-13",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 2,
+  "question": "A 7 bankos példában a folytonos modell magsági mutatói: \\(c_b=c_c=1\\); \\(c_d=c_e=0{,}73\\); \\(c_a=0{,}63\\); \\(c_f=c_g=0{,}21\\). Mi a folytonos modell előnye a diszkrét modellel szemben?",
+  "options": [
+   "Rangsort ad, köztes pozíciókkal: a diszkrét modellben kérdéses \\(e\\) besorolása, itt \\(c_e=0{,}73\\).",
+   "Mindig kisebb magot ad, mert a magsági mutatók összege a modellben legfeljebb 1 lehet.",
+   "Más sorrendet ad, mint a fokszám: a legnagyobb \\(c_i\\) értékek a legkisebb fokszámú csúcsokhoz tartoznak.",
+   "Pontosan nulla eltérés-négyzetösszeget ér el, mert a \\(c_i\\)-k folytonosan változhatnak."
+  ],
+  "correct": 0,
+  "explanation": "A diszkrét modell éles kettéosztást kényszerít, és a példában két optimális mag van (\\(\\{b,c,d\\}\\) és \\(\\{b,c,d,e\\}\\)); a folytonos modell finomabb képet ad. A \\(c_i\\)-k sorrendje itt a fokszámokét követi, a diszkrét mag a magas \\(c_i\\)-jű csúcsokból áll. Az eltérés-négyzetösszeg 5,93, nem nulla; a \\(c_i\\)-k összegére nincs korlát (csak \\(0\\le c_i\\le1\\))."
+ },
+ {
+  "id": "w12-14",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 2,
+  "question": "A folytonos aszimmetrikus modell a 7 bankos irányított példában \\(d\\)-re és \\(e\\)-re \\(c^{\\text{ki}}=0{,}94\\), ill. \\(0{,}85\\), és \\(c^{\\text{be}}=0\\) értéket ad. Mit jelent ez?",
+  "options": [
+   "A felvételi oldalon a maghoz tartoznak (a magtól vesznek fel), a kihelyezési oldalon perifériások.",
+   "A kihelyezési oldalon a maghoz tartoznak (a magnak hiteleznek), a felvételi oldalon perifériások.",
+   "Mindkét oldalon a mag tagjai, mert a szimmetrikus modellben is magas a magsági mutatójuk.",
+   "Mindkét oldalon perifériások, mert a \\(c^{\\text{be}}=0\\) a teljes magsági mutatót nullává teszi."
+  ],
+  "correct": 1,
+  "explanation": "Az aszimmetrikus modellben \\(\\delta_{ij}=c_i^{\\text{ki}}c_j^{\\text{be}}\\) (sor: hitelnyújtó, oszlop: felvevő), így szétválik a hitelezői (likviditásnyújtói) és a forrásfelvevői mag. \\(d\\) a \\(b\\)-nek, \\(c\\)-nek és \\(f\\)-nek, \\(e\\) a \\(b\\)-nek és \\(c\\)-nek hitelez, de \\(d\\) csak \\(f\\)-től, \\(e\\) csak \\(g\\)-től vesz fel. Egy bank lehet az egyik oldalon központi, a másikon perifériás – ezt a szimmetrikus modell összemossa."
+ },
+ {
+  "id": "w12-15",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 2,
+  "question": "A magyar fedezetlen bankközi forintpiac hitelfelvevői oldalán (2005. december 20., 50 bank) a szemináriumi megoldás szerint \\(\\mathrm{HHI}\\approx383\\), \\(CR_1=11{,}4\\%\\), \\(CR_5=31{,}0\\%\\). Hogyan értelmezhető a HHI?",
+  "options": [
+   "Erősen koncentrált piacot jelez: a legnagyobb hitelfelvevő a teljes felvett állomány 38,3%-át viszi.",
+   "Tökéletesen egyenletes eloszlást jelez, mert 50 bank esetén a HHI elméleti minimuma éppen 383.",
+   "Kb. \\(10\\,000/383\\approx26\\) egyforma hitelfelvevőnek felel meg: a piac nem erősen koncentrált.",
+   "Azt jelenti, hogy az öt legnagyobb hitelfelvevő részesedése a piacon együttesen 38,3%."
+  ],
+  "correct": 2,
+  "explanation": "\\(\\mathrm{HHI}=\\sum_j(100\\,s_j)^2\\); maximuma 10 000 (egyetlen hitelfelvevő), \\(n\\) egyforma banknál \\(10\\,000/n\\) – 50 banknál 200, ez a minimum. A 383 így kb. 26 egyforma szereplőnek felel meg. A HHI nem részesedés: a legnagyobb felvevő aránya \\(CR_1=11{,}4\\%\\), az öt legnagyobbé \\(CR_5=31{,}0\\%\\)."
+ },
+ {
+  "id": "w12-16",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 1,
+  "question": "Irányított bankközi hálózatban (\\(a_{ij}=1\\), ha \\(i\\) hitelez \\(j\\)-nek) mit mér egy bank kifoka?",
+  "options": [
+   "Hány partnertől vesz fel hitelt: \\(\\sum_j a_{ji}\\).",
+   "Az általa nyújtott hitelek teljes összegét forintban.",
+   "A többi banktól mért legrövidebb úthosszainak átlagát.",
+   "Hány partnernek nyújt hitelt: \\(\\sum_j a_{ij}\\)."
+  ],
+  "correct": 3,
+  "explanation": "Irányított hálózatban a kifok a sor szerinti összeg (hány partnernek hitelez), a befok az oszlop szerinti (hány partnertől vesz fel). A nyújtott összeg a súlyozott hálózat jellemzője (\\(w_{ij}\\)), nem a bináris foké; az úthossz-átlag a közelségi centralitás alapja."
+ },
+ {
+  "id": "w12-17",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 1,
+  "question": "Mit mér a köztességi (betweenness) centralitás?",
+  "options": [
+   "A csúcs és a többi csúcs közötti legrövidebb úthosszak összegének reciprokát, \\(n-1\\)-gyel szorozva.",
+   "A csúcs közvetlen kapcsolatainak számát, a lehetséges kapcsolatok számával normálva.",
+   "A más pontpárok közötti legrövidebb utak azon hányadát, amely az adott csúcson halad át.",
+   "Azt, hogy a csúcs szomszédai milyen mértékben állnak egymással is kapcsolatban."
+  ],
+  "correct": 2,
+  "explanation": "A köztesség a „közvetítő” szerepet méri: akin sok legrövidebb út halad át, az köti össze a hálózat részeit. Az \\((n-1)/\\sum_jd(i,j)\\) a közelségi (closeness) centralitás, a normált fokszám a fokszám-centralitás, a szomszédok összekötöttsége a klaszterezettség."
+ },
+ {
+  "id": "w12-18",
+  "week": 12,
+  "tetel": [
+   14
+  ],
+  "difficulty": 1,
+  "question": "Mit számol hibának a szemináriumi diszkrét szimmetrikus mag-periféria modell?",
+  "options": [
+   "A meglévő mag–mag kapcsolatokat és a hiányzó periféria–periféria kapcsolatokat.",
+   "A hiányzó mag–mag kapcsolatokat és a meglévő periféria–periféria kapcsolatokat; a mag–periféria blokkot nem vizsgálja.",
+   "Minden meglévő mag–periféria kapcsolatot, mert ideálisan a perifériás bankok egyáltalán nem kapcsolódnak a mag bankjaihoz.",
+   "A hiányzó mag–periféria kapcsolatokat, mert ideálisan minden perifériás bank minden egyes magbankhoz közvetlenül kapcsolódik."
+  ],
+  "correct": 1,
+  "explanation": "Az ideális mintázat: mag–mag blokk teljes, periféria–periféria blokk üres. Hiba tehát a hiányzó M–M él (\\(1-a_{ij}\\)) és a meglévő P–P él (\\(a_{ij}\\)): \\(Z(M)=\\sum_{i<j;\\,i,j\\in M}(1-a_{ij})+\\sum_{i<j;\\,i,j\\in P}a_{ij}\\). A mag–periféria blokk kezelése modellfüggő (csupa 1 vagy nem vizsgált); a szemináriumi megoldás nem vizsgálja."
+ }
+]

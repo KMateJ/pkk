@@ -1,0 +1,122 @@
+<article id="w09" data-num="9" data-date="2026.11.17." data-title="Hitelkockázati VaR (CreditMetrics), partnerkockázat, CVA/DVA" data-lecture="Illés Ferenc – Credit value at risk" data-seminar="partnerkockázat, CVA, DVA">
+<p class="lead">A hitelkockázati VaR modelljei (Vasicek, Credit Risk Plus, CreditMetrics), az átmenetmátrix és a CreditMetrics-számítás számpéldával; a partnerkockázat (nettósítás, biztosíték, kitettségprofil), a CVA és DVA, valamint a rossz és jó irányú kockázat.</p>
+<section id="w09-s1"><h2>Hitelkockázati kockáztatott érték (credit VaR)</h2>
+<div class="def">
+<p class="bt">Definíció: hitelkockázati VaR</p>
+<p>Az a hitelezési veszteség, amelyet adott \(T\) időhorizonton adott \(X\) megbízhatósági szinten nem lépünk túl. Egyes modellek csak a nemteljesítésből (csőd, default) eredő veszteséget mérik, mások a <em>leminősítésből</em> és a hitelfelár-változásból eredő értékvesztést is.</p>
+</div>
+<ul>
+<li><strong>Horizont:</strong> a nem kereskedési célú (banki könyvi) tételekre jellemzően 1 év (piaci kockázatnál 1 vagy 10 nap). Bázeli szabályozói tőke: 1 év, 99,9%; a gazdasági tőkéhez a bank más megbízhatósági szintet is választhat.</li>
+<li><strong>Valószínűségi mérték:</strong> a VaR szcenárióelemzés, ezért a kimenetek valószínűsége <em>valós</em> (real-world) PD; a horizontbeli átértékeléshez viszont <em>kockázatsemleges</em> (piaci felárakból becsült) PD kell. A valós PD kisebb a kockázatsemlegesnél.</li>
+<li><strong>Hitelkorreláció:</strong> a csődök nem függetlenek (recesszióban szinte minden adós PD-je nő), stresszben a korreláció nő, így a portfólió kockázata is. Korreláció nélkül a veszteségeloszlás közel szimmetrikus, korrelációval erősen jobbra ferde.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr><th></th><th>Vasicek-modell</th><th><strong>Credit Risk Plus</strong> (CSFP, 1997)</th><th><strong>CreditMetrics</strong> (JPMorgan, 1997)</th></tr>
+</thead>
+<tbody>
+<tr><td>Veszteség forrása</td><td>csak csőd</td><td>csak csőd</td><td>csőd <em>és</em> leminősítés (átértékelés)</td></tr>
+<tr><td>Veszteség elismerése</td><td>csődkor</td><td>csődkor (aktuáriusi szemlélet)</td><td>minden horizonton, az átértékeléskor</td></tr>
+<tr><td>Korreláció</td><td>egyfaktoros Gauss-kopula, \(\rho\)</td><td>a közös csődráta bizonytalansága</td><td>Gauss-kopula a migrációkra</td></tr>
+<tr><td>Számítás</td><td>zárt képlet (WCDR)</td><td>Poisson / negatív binomiális, MC</td><td>átmenetmátrix + MC szimuláció</td></tr>
+</tbody>
+</table></div>
+<p><strong>Vasicek:</strong> \(\mathrm{WCDR}(T,X)=N\!\left(\frac{N^{-1}(\mathrm{PD})+\sqrt{\rho}\,N^{-1}(X)}{\sqrt{1-\rho}}\right)\) a csődráta \(X\)-percentilise; nagy, granulált portfólió \(X\)-percentilis vesztesége (Gordy) \(\sum_i \mathrm{WCDR}_i\cdot\mathrm{EAD}_i\cdot\mathrm{LGD}_i\); \(T=1\) év, \(X=99{,}9\%\) mellett ez az IRB-tőke alapja. \(\rho\approx\) az eszköz- (közelítőleg a részvény-) hozamok átlagos korrelációja. Hátránya: kevés farokkorreláció. <strong>Credit Risk Plus:</strong> \(n\) hitel, átlagos PD \(=q\): \(P(m\text{ csőd})\approx e^{-qn}(qn)^m/m!\) (Poisson). Ha a várható csődszám (\(qn\)) gamma-eloszlású (\(\mu\), \(\sigma\)), az eloszlás negatív binomiális: \(P(m)=p^m(1-p)^{\alpha}\frac{\Gamma(m+\alpha)}{\Gamma(m+1)\Gamma(\alpha)}\), \(\alpha=\mu^2/\sigma^2\), \(p=\sigma^2/(\mu+\sigma^2)\). A csődráta bizonytalansága hozza a korrelációt (\(\mu=4\): a 99,9%-os percentilis \(\sigma=0\)-nál 11, \(\sigma=10\)-nél 98 csőd).</p>
+</section>
+<section id="w09-s2"><h2>Minősítések és átmenetmátrix</h2>
+<p>A hitelminősítés a kibocsátó (értékpapír, vállalat, ország) fizetési képességét és hajlandóságát (PD) jellemzi; vonatkozhat rövid és hosszú lejáratra. Fő ügynökségek: Moody's, S&amp;P, Fitch. Befektetési kategória: AAA/Aaa – BBB/Baa; spekulatív (<em>bóvli</em>): BB/Ba és alatta; D = csőd. A bank belső minősítési skálája is használható.</p>
+<div class="def">
+<p class="bt">Átmenetmátrix (rating transition matrix)</p>
+<p>\(M=[m_{ij}]\), ahol \(m_{ij}\) annak valószínűsége, hogy a periódus elején \(i\) minősítésű adós a periódus végén \(j\) minősítésű (i. sor \(j\). oszlop). \(m_{ij}\ge 0\), minden sor összege 1; a csőd <em>elnyelő állapot</em> (utolsó sor: \(0,\dots,0,1\)). Historikus gyakoriságokból becsülik (pl. S&amp;P 1981–2020, 1 év: A\(\to\)A 92,61%, A\(\to\)AA 1,67%, A\(\to\)BBB 5,23%, A\(\to\)D 0,05%).</p>
+<ul>
+<li><strong>Több periódus:</strong> ha az egymást követő periódusok migrációi függetlenek (időben állandó \(M\), Markov-lánc), az \(n\) éves mátrix \(M^{(n)}=M^n\) (2 év: \(M\cdot M\); 5 év: \(M^5\)).</li>
+<li><strong>Tört periódus:</strong> \(M^{(t)}=M^t\), pl. fél év \(\sqrt{M}\), egy hónap \(M^{1/12}\), 1,5 év \(M^{1{,}5}\). Számítás sajátérték-felbontással: \(M=H\Lambda H^{-1}\Rightarrow M^t=H\Lambda^t H^{-1}\) (\(\Lambda\): a sajátértékek diagonális mátrixa, \(H\): a sajátvektorok), vagy binomiális sorral: \(M^t=\big(I+(M-I)\big)^t=\sum_{k\ge0}\binom{t}{k}(M-I)^k\) (konvergens, ha minden \(m_{ii}\gt 0{,}5\)). Az eredményt ellenőrizni kell (nemnegatív elemek, sorösszeg 1), mert tört hatványnál kis negatív elemek előfordulhatnak.</li>
+</ul>
+</div>
+<ul>
+<li><strong>A függetlenség korlátja:</strong> rating-momentum – a nemrég leminősített adós nagyobb eséllyel minősül le ismét; a hatványozott mátrix ezért alulbecsli a nagy leminősítések és a csőd gyakoriságát a jó kategóriákban.</li>
+<li><strong>Állandó kockázati szint</strong> (constant level of risk) vs. <em>vásárlás és tartás</em>: ha havonta visszaállítjuk a portfóliót (pl. csak BBB), a havi mátrix 12 független ismétlése adja a kimeneteket. BBB csőd: \(0{,}0017\) (tartás) vs. \(12\cdot0{,}0001\cdot0{,}9999^{11}\approx0{,}0012\); a VaR és az ES jellemzően kisebb.</li>
+<li><strong>Számpélda</strong> (a 3.2. pont mátrixa, B minősítésű adós, A/B/C/D valószínűségek): 0,5 év (\(\sqrt{M}\)): 0,057 / 0,830 / 0,062 / 0,051; 1 év: 0,10 / 0,70 / 0,10 / 0,10; 1,5 év (\(M^{1{,}5}\)): 0,132 / 0,599 / 0,122 / 0,147; 2 év (\(M^2\)): 0,155 / 0,520 / 0,133 / 0,192. A 2 éves PD \(19{,}2\%\lt 2\cdot10\%\), mert az első évben csődbe mentek kiesnek: a második évben csak a túlélő 90% hordoz csődkockázatot; a féléves PD \(5{,}07\%\gt 10\%/2\). A sajátérték-felbontás és a binomiális sor ugyanazt adja, és \(\sqrt{M}\cdot\sqrt{M}=M\).</li>
+</ul>
+</section>
+<section id="w09-s3"><h2>CreditMetrics módszertan</h2>
+<p>A csődön túl a <em>leminősítésből</em> eredő értékvesztést is méri: minden lehetséges év végi minősítésben újraértékeli a pozíciót.</p>
+<ol>
+<li><strong>Mai érték:</strong> a pénzáramlások jelenértéke a kockázatmentes hozamgörbe + a jelenlegi (\(i\)) minősítés felára mellett: \(P_0=\sum_t CF_t/(1+r_t+s_i)^t\).</li>
+<li><strong>Kimenetek:</strong> a horizont (1 év) végi minősítések és valószínűségeik az átmenetmátrix \(i\). sorából.</li>
+<li><strong>Átértékelés minden \(j\) minősítésre:</strong> \(V_1(j)=CF_1+\sum_{t\ge2}CF_t/(1+f_{1,t}+s_j)^{t-1}\), ahol \(f_{1,t}\) az 1 év múlva induló határidős (forward) hozam, \(s_j\) az új minősítés felára (feltevés: a mai felárgörbék maradnak, vagy egy felárindexből szimulált görbék). Csőd esetén \(V_1=\) megtérülés (\(R\cdot\) kitettség; a szemináriumi feladatban 0).</li>
+<li><strong>Portfólió:</strong> a kötvények kimeneteinek kombinációi. Függetlenség esetén az együttes valószínűség a sorok szorzata (\(p_{jk}=m_{i j}\,m_{i' k}\), diadikus szorzat); korrelált migrációnál Gauss-kopula + Monte-Carlo szimuláció.</li>
+<li><strong>Eloszlás és VaR:</strong> a kimeneteket érték szerint sorba rendezzük, a valószínűségeket kumuláljuk; a kritikus érték az a kimenet, ahol a kumulált valószínűség először meghaladja \(1-\alpha\)-t. \(\mathrm{VaR}_\alpha=P_0-V_\text{krit}\) (a mai értékhez mérve).</li>
+</ol>
+<p>Sok partner esetén minden szimulációs futásban az összes partner év végi minősítését szimuláljuk; nem csőd \(\to\) átértékelés, csőd \(\to\) veszteség \(=\mathrm{EAD}\cdot(1-R)\) (\(R\) empirikus eloszlásból). Derivatíváknál (ha az 1. évben nincs csőd) a veszteség \(\sum_{i\ge j}(1-R)(q_i^*-q_i)v_i\), ahol \(q_i^*\) az új felárgörbéből adódó PD (javulásnál negatív). Kereskedési könyvben ugyanez rövidebb (pl. 10 napos) mátrixszal és minősítésenként szimulált felárváltozással. Hull 19.1. példája (2 éves zérókupon BB kötvény, ár 907,03; 1 hónap alatt csőd 0,1% [érték 400], B-be 0,8%, marad BB 98,5%, BBB-be 0,6%, minősítésenként 3 lehetséges felár): 99,9% feletti szinten VaR \(=507{,}03\), 99,633% és 99,9% között 44,17, 99%-on csak 2,92 – diszkrét eloszlásnál a VaR ugrásszerűen változik a megbízhatósági szinttel.</p>
+<h3>Korrelált migráció: Gauss-kopula és küszöbértékek</h3>
+<p>Minden adóshoz egy standard normális \(x\) (látens eszközhozam) tartozik; a küszöbök a mátrix sorának kumulált valószínűségeiből jönnek, a legjobb minősítéstől a csőd felé: \(z_k=N^{-1}\big(\sum_{l\le k}m_{il}\big)\). Ha \(x\lt z_1\): legjobb kategória; \(z_{k-1}\lt x\lt z_k\): \(k\)-adik kategória; \(x\) a legfelső küszöb felett: csőd. Az \(x\)-ek korrelációja = a részvényhozamok korrelációja (az eszközhozamok közelítése). Két adósra Cholesky-felbontással (képletgyűjtemény): \(u_1,u_2\sim N(0,1)\) függetlenek,</p>
+<p>\[ x_1=u_1,\qquad x_2=\rho\,u_1+\sqrt{1-\rho^2}\,u_2 \qquad(\text{több adósra } x=Lu,\ \Sigma=LL^\top). \]</p>
+<p>Ekvivalens alak: \(U=N(x)\) egyenletes eloszlású, a küszöbök ekkor maguk a kumulált valószínűségek a \([0,1]\) intervallumon. Nagyobb \(\rho\) mellett gyakoribb az együttes leminősülés és csőd, vastagabb a bal farok.</p>
+<figure><img src="fig/w09-creditmetrics.svg" alt="A számpélda portfólióértékének eloszlása 1 év múlva a kritikus értékkel és a VaR-ral" loading="lazy"><figcaption>1. ábra. A 3.2. számpélda portfólióértékének eloszlása 1 év múlva (független migrációk), a 90%-os kritikus érték és a VaR.</figcaption></figure>
+<figure><img src="fig/w09-kitettseg.svg" alt="Kamatswap és devizaforward stilizált kitettségprofilja" loading="lazy"><figcaption>2. ábra. Stilizált kitettségprofilok (saját szimuláció, 100 névérték): 5 éves par kamatswap (\(\sigma_r=1\%\)) és 5 éves at-the-money devizaforward (\(\sigma=10\%\)). Eltérő tengelyskálák!</figcaption></figure>
+<h3>Számpélda (8. handout, Hitelkockázati VaR feladat)</h3>
+<p>Portfólió: „B” minősítésű 4 éves annuitás (évi 1000) + „C” minősítésű 5 éves kötvény (\(k=20\%\), NÉ \(=1000\)); kockázatmentes hozam 10% (vízszintes), felár A/B/C: 1/5/12%; csődnél az érték 0. Átmenet-valószínűségek A/B/C/D-be: A-ból 0,80 / 0,15 / 0,03 / 0,02; B-ből 0,10 / 0,70 / 0,10 / 0,10; C-ből 0,05 / 0,15 / 0,60 / 0,20 (D elnyelő). \(P_0=2854{,}98+942{,}73=3797{,}71\). Év végi érték (az 1. évi pénzáramlással): annuitás A/B/C/D: 3443,7 / 3283,2 / 3042,2 / 0; kötvény: 1479,2 / 1342,8 / 1150,1 / 0. Független esetben 16 kimenet (jelölés: (annuitás, kötvény) új minősítése); a legvalószínűbb (B, C): \(0{,}7\cdot0{,}6=0{,}42\). Alsó farok (érték [valószínűség]): (D,D) 0 [0,02], (D,C) 1150 [0,06], (D,B) 1343 [0,015], (D,A) 1479 [0,005] – itt a kumulált valószínűség <em>pontosan</em> 10%, így a 10%-ot először meghaladó kimenet a kritikus: (C,D) \(=3042{,}24\) [kum. 0,12], \(\mathrm{VaR}_{90\%}=3797{,}71-3042{,}24=755{,}46\) (1. ábra). Korrelált változat küszöbei a B-ből: A, ha \(x\lt N^{-1}(0{,}1)=-1{,}28\); marad B, ha \(-1{,}28\lt x\lt N^{-1}(0{,}8)=0{,}84\); C, ha \(0{,}84\lt x\lt 1{,}28\); csőd, ha \(x\gt N^{-1}(0{,}9)=1{,}28\).</p>
+</section>
+<section id="w09-s4"><h2>Partnerkockázat</h2>
+<p><strong>Partnerkockázat</strong> (counterparty credit risk): annak potenciális vesztesége, hogy az adott (tipikusan derivatív) ügylet partnere nem teljesíti szerződéses kötelezettségét az ügylet lezárása (a pénzáramlások végleges elszámolása) előtt (MNB-definíció, 7. előadás).</p>
+<ul>
+<li><strong>Központi (CCP) vs. bilaterális elszámolás:</strong> az OTC ügyletek központi elszámolóházon (CCP) keresztül vagy bilaterálisan köthetők. A válság utáni szabályozás szerint a pénzügyi intézmények közötti <em>sztenderdizált</em> derivatívákat CCP-n keresztül kell elszámolni (feltétel a sztenderdizálhatóság és egy összeghatár); a CCP kezdeti és változó letétet (initial / variation margin) szed. Bilaterális marad a nem sztenderd ügylet (intézmények között ehhez sok biztosíték kell), a nem rendszerszinten fontos ügyfelekkel (pl. nem pénzügyi végfelhasználókkal) kötött és a szabály előtti ügylet – a partnerkockázat ezekből ered.</li>
+<li><strong>Miért nehezebb, mint a hitelnél?</strong> Egy 10 millió $-os hitel kitettsége végig \(\approx\)10 millió; egy swap jövőbeli értéke (így a kitettség) a piaci változóktól függ, napról napra változik. Ha az ügylet <em>mindig kötelezettség</em> (eladott opció): nincs kitettség; <em>mindig eszköz</em> (vett opció): mindig van; <em>mindkettő lehet</em> (forward, kamatswap): csak pozitív értéknél van.</li>
+<li><strong>Nettósítás</strong> (netting, ISDA keretszerződés): csőd esetén az összes ügylet egyetlen ügyletnek számít (a partner nem választhatja ki, mit teljesít). Kitettség nettósítás nélkül \(\sum_i\max(V_i,0)\) („opciók portfóliója”), nettósítással \(\max(\sum_i V_i,0)\) („opció a portfólióra”), ami sosem nagyobb. Pl. \(+24\), \(-17\), \(+8\) M$: 32 helyett 15 M$.</li>
+<li><strong>Biztosíték</strong> (collateral): a feltételeket az ISDA keretszerződés CSA-melléklete (credit support annex) rögzíti (küszöb, haircut a nem készpénz biztosítékra). Kitettség: \(E=\max(V-C,0)\), \(C\) a partner által nyújtott biztosíték (\(C\lt 0\): mi nyújtottunk; a túlzott saját biztosíték is kitettség). <em>Cure period</em> (margin period of risk), tipikusan 10 nap: a csődkor rendelkezésre álló biztosíték a 10 nappal korábbi értéket tükrözi. <em>Leminősítési trigger</em>: leminősüléskor több biztosíték kérhető vagy az ügylet megszüntethető; sok trigger egyszerre likviditási csődhöz vezethet (AIG, 2008).</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr><th></th><th>Központi elszámolás (CCP)</th><th>Bilaterális elszámolás</th></tr>
+</thead>
+<tbody>
+<tr><td>Partner</td><td>a CCP mindkét félnek partnere lesz</td><td>közvetlenül a két fél</td></tr>
+<tr><td>Ügyletek</td><td>sztenderdizált derivatívák (pénzügyi intézmények között kötelező)</td><td>nem sztenderd ügyletek, nem rendszerszintű ügyfelek, régi ügyletek</td></tr>
+<tr><td>Biztosíték</td><td>kezdeti és változó letét (napi elszámolás)</td><td>a CSA szerint; nem pénzügyi végfelhasználóval gyakran nincs</td></tr>
+<tr><td>Nettósítás</td><td>a CCP-nél lévő pozíciók között</td><td>csak az adott partnerrel (ISDA keretszerződés)</td></tr>
+<tr><td>Partnerkockázat</td><td>nagyrészt megszűnik, a CCP-nél koncentrálódik</td><td>megmarad \(\to\) CVA, DVA, CVA-kockázat</td></tr>
+<tr><td>Költség</td><td>a letét finanszírozása (MVA, FVA)</td><td>CVA, tőkekövetelmény (KVA)</td></tr>
+</tbody>
+</table></div>
+<p><strong>Szabályozói kitettség</strong> (CRR2, 5. hét): SA-CCR szerint \(\mathrm{EAD}=1{,}4\cdot(\mathrm{RC}+\mathrm{PFE})\), ahol a pótlási költség \(\mathrm{RC}=\max\{\mathrm{CMV}-\mathrm{VM}-\mathrm{NICA};\ \mathrm{TH}+\mathrm{MTA}-\mathrm{NICA};\ 0\}\) (CMV: aktuális piaci érték, VM: változó letét, NICA: nettó független biztosíték, TH: küszöb, MTA: minimális átutalási összeg), a lehetséges jövőbeli hitelkockázat \(\mathrm{PFE}=m\cdot\mathrm{AddOn}^{agg}\) (\(m=1\) pozitív, \(0\lt m\lt 1\) negatív pótlási költségnél). Kisebb intézmények egyszerűsített SA-CCR-t vagy az eredeti kitettség szerinti módszert választhatják; a CVA-ra külön tőkekövetelmény vonatkozik.</p>
+<p><strong>Kitettségprofil</strong> (2. ábra). Várható kitettség: \(\mathrm{EE}(t)=E[\max(V_t-C_t,0)]\); <strong>csúcskitettség</strong> (peak exposure): a szimulált kitettségek magas percentilise (pl. 97,5%: 10 000 futásból a 250. legnagyobb); maximuma a maximális csúcskitettség. A csúcskitettség szcenárióelemzés, ezért elvben valós mérték szerint kell szimulálni, a CVA-hoz kockázatsemlegesen. <em>Kamatswap:</em> 0-ról indul, nő, majd csökken (a futamidő végén már kevés csere van hátra) – „púpos” profil. <em>Devizaswap, devizaforward:</em> folyamatosan nő (a végén tőkecsere, az árfolyam bizonytalansága \(\sqrt{t}\)-vel nő), így a partnerkockázat jóval nagyobb; a \(q_i\) ugyanaz, de a \(v_i\) átlagosan nagyobb.</p>
+</section>
+<section id="w09-s5"><h2>CVA és DVA</h2>
+<div class="def">
+<p class="bt">CVA (credit value adjustment): a partner csődjéből eredő várható veszteség jelenértéke</p>
+<p>\[ \mathrm{CVA}=\sum_{i=1}^{n}(1-R)\,q_i\,v_i \]</p>
+<p>\(T\): a partnerrel fennálló leghosszabb ügylet lejárata; \([0,T]\) felosztva \(n\) intervallumra (\(t_{i-1},t_i\)), \(t_0=0\); \(q_i\): a partner <em>kockázatsemleges</em> csődvalószínűsége az \(i\). intervallumban; \(v_i\): a várható nettó kitettség (nettósítás és biztosíték után) jelenértéke az intervallum <em>közepén</em>, csőd feltétele mellett; \(R\): megtérülési ráta (recovery rate, fedezetlen hitelezőként). Feltevés: a kitettség <em>független</em> a csődvalószínűségtől. A \(q_i\) a felárakból: átlagos hazárdráta \(\lambda_i=s_i/(1-R)\), \(q_i=e^{-\lambda_{i-1}t_{i-1}}-e^{-\lambda_i t_i}\). A \(v_i\) Monte-Carlo szimulációval (kockázatsemleges világ).</p>
+</div>
+<p><em>Hazárdráta CDS-felárakból</em> (handout 3. feladat): 3/5/10 éves felár 50/60/100 bp, \(R=60\%\) \(\Rightarrow\) átlagos hazárdráta \(0{,}5/0{,}4=1{,}25\%\), \(1{,}5\%\), \(2{,}5\%\); a 4–5. év hazárdrátája \((5\cdot1{,}5-3\cdot1{,}25)/2=1{,}875\%\), a 6–10. éveké \((10\cdot2{,}5-5\cdot1{,}5)/5=3{,}5\%\).</p>
+<ul>
+<li>A CVA csökkenti a derivatívák mérlegértékét; a CVA növekedése az időszak eredményét rontja. Nettósítás miatt a CVA nem számolható ügyletenként, csak partnerenként (nettósítási halmazonként).</li>
+<li><strong>Mindig pozitív értékű egyedi ügylet</strong> (vett opció, kifizetés csak lejáratkor, nincs biztosíték): \(v_i=f_0\), így \(\mathrm{CVA}=(1-R)f_0\sum q_i\), \(f_0^*=f_0\big[1-(1-R)\sum q_i\big]\). Ugyanez igaz a partner azonos rangú zérókupon-kötvényére, ezért \(f_0^*=f_0\,e^{-(y^*-y)T}\) (\(y^*-y\): a partner zérókötvényének hozamfelára). Példa: 2 éves OTC opciót ad el egy vállalat, csődmentes ára 3 $, a vállalat felára 1,5%: \(3e^{-0{,}015\cdot2}=2{,}91\) $.</li>
+<li><strong>Forward</strong> (vétel \(K\) áron \(T\)-kor, mai forward ár \(F_0\), a forward ár volatilitása \(\sigma\)): a \(t\)-beli kitettség \(e^{-r(T-t)}\max(F_t-K,0)\), azaz határidős árra szóló opció, így \[ v_i=e^{-rT}\big[F_0N(d_{1,i})-KN(d_{2,i})\big],\qquad d_{1,i},d_{2,i}=\frac{\ln(F_0/K)\pm\sigma^2t_i/2}{\sigma\sqrt{t_i}}. \] <em>Arany-példa</em> (handout 1. feladat): \(K=1500\), \(F_0=1600\), \(r=5\%\), \(\sigma=20\%\), \(T=2\), csőd az évek közepén, \(q_1=2\%\), \(q_2=3\%\), \(R=30\%\): \(v_1=132{,}38\), \(v_2=186{,}65\), \(\mathrm{CVA}=0{,}7(0{,}02\cdot132{,}38+0{,}03\cdot186{,}65)=5{,}77\) $/uncia; csődmentes érték \((1600-1500)e^{-0{,}1}=90{,}48\), korrigált érték \(84{,}71\) $/uncia (1 millió unciára millió $). Vételi opciónál (mindig eszköz) \(v_i=c_0=207{,}03\) minden \(i\)-re, így \(\mathrm{CVA}=0{,}7\cdot0{,}05\cdot c_0\approx7{,}25\), a korrigált érték \(\approx199{,}8\) – ezt közelíti a handout által kért MC-szimuláció (a szemináriumi megoldás egy futása: \(\mathrm{CVA}\approx7{,}03\), \(c^*\approx200\)).</li>
+<li><strong>DVA</strong> (debit value adjustment): a CVA tükörképe, a <em>partner</em> várható vesztesége a <em>mi</em> csődünkből, ami nekünk „nyereség” (a derivatíva zéróösszegű). Ugyanazzal a képlettel: \(q_i\) a bank saját PD-je, \(v_i\) a partner kitettsége a bankkal szemben, \(R\) a partner megtérülése. Mérlegérték: \(f_{nd}-\mathrm{CVA}+\mathrm{DVA}\) (\(f_{nd}\): csődmentes érték). Az arany-példában a partner kitettsége a bankkal szemben put-jellegű: \(v_i^{\mathrm{DVA}}=e^{-rT}\big[KN(-d_{2,i})-F_0N(-d_{1,i})\big]=41{,}90\) és \(96{,}16\); a bank PD-je évi 1%, \(R=40\%\) (handout gyakorló feladat) \(\Rightarrow\mathrm{DVA}=0{,}6(0{,}01\cdot41{,}90+0{,}01\cdot96{,}16)=0{,}83\), az érték \(90{,}48-5{,}77+0{,}83=85{,}54\) $/uncia. Paradoxon: ha a bank saját felára nő, a DVA nő és nyereséget mutat; a szabályozó ezt kiszűri az elsődleges alapvető tőkéből.</li>
+<li><strong>CVA-kockázat:</strong> a CVA maga is (a partnerrel kötött összes ügylet nettó értékére szóló, bármely egyedi ügyletnél összetettebb) derivatíva, ezért fedezik (delta, gamma, vega). Két forrása: a partner felárának változása (\(q_i\); erre piaci kockázati tőkekövetelmény van, delta–gamma közelítéssel) és a \(v_i\)-t mozgató piaci változók. <strong>Új ügylet</strong> hatása: \(\sum(1-R)q_i\Delta v_i\) – a meglévőkkel pozitívan korrelált ügylet növeli, ellentétes (nettósítható) ügylet csökkenti a CVA-t. Egyéb xVA-k: FVA (változó letét finanszírozása), MVA (kezdeti letét finanszírozása), KVA (tőkeköltség).</li>
+</ul>
+</section>
+<section id="w09-s6"><h2>Rossz és jó irányú kockázat (wrong-way / right-way risk)</h2>
+<div class="def">
+<p class="bt">Definíció</p>
+<p><strong>Rossz irányú kockázat</strong>: a kitettség nagysága <em>pozitívan</em> korrelál a partner csődvalószínűségével (akkor nő a kitettség, amikor a partner csődje valószínűbb). <strong>Jó irányú kockázat</strong>: a kitettség <em>negatívan</em> korrelál a csődvalószínűséggel. A CVA-képlet függetlenségi feltevése ilyenkor sérül: rossz irányú kockázatnál alul-, jó irányúnál felülbecsli a CVA-t.</p>
+</div>
+<ul>
+<li><em>Rossz irányú, példák:</em> (1) a partner hitelvédelmet (CDS) ad el nekünk – ha a referenciaegység felára nő, nő a védelem értéke, de a felárak korreláltsága miatt a védelem eladójának PD-je is nő; (2) a partner sok hasonló spekulatív ügyletet köt (méretéhez képest nagyot) – ha a piac ellene mozdul, egyszerre nő a kitettségünk és romlik a helyzete.</li>
+<li><em>Jó irányú, példák:</em> (1) a partner hitelvédelmet vesz tőlünk; (2) a partner fedezeti céllal köt – ha az ügylet ellene mozdul, a fedezett alapkitettsége nyer, így PD-je inkább csökken (kivétel a likviditási gond: nem tud biztosítékot nyújtani).</li>
+<li><em>Kezelés:</em> alfa-szorzó a \(v_i\)-re (így a CVA-ra): szabályozói \(\alpha=1{,}4\); saját modellel \(\alpha\ge1{,}2\) (padló); a bankok becslései 1,07–1,10. Modellezés: a hazárdráta a megfigyelhető piaci változók függvénye (Hull–White, 2012).</li>
+</ul>
+<div class="key">
+<p class="bt">Lényeg</p>
+<ul>
+<li>Credit VaR: jellemzően 1 év (Bázel: 99,9%); valós PD a szcenáriókhoz, kockázatsemleges az átértékeléshez; a hitelkorreláció jobbra ferde veszteségeloszlást ad. A Vasicek-modell és a Credit Risk Plus csak csődöt, a CreditMetrics leminősítést is mér.</li>
+<li>Átmenetmátrix: sorösszeg 1, csőd elnyelő; \(n\) év: \(M^n\), tört periódus: \(M^t=H\Lambda^tH^{-1}\) (feltevés: Markov-tulajdonság, amelyet a rating-momentum sért).</li>
+<li>CreditMetrics: átértékelés minden minősítésben (forward görbe + felár) \(\to\) diszkrét értékeloszlás \(\to\) \(\mathrm{VaR}=P_0-V_\text{krit}\); korreláció: Gauss-kopula, küszöbök \(N^{-1}\)(kumulált valószínűség), Cholesky.</li>
+<li>Partnerkockázat: kitettség \(\max(V-C,0)\), nettósítással \(\max(\sum V_i,0)\le\sum\max(V_i,0)\); CCP-nél nagyrészt megszűnik.</li>
+<li>\(\mathrm{CVA}=\sum(1-R)q_iv_i\) (kockázatsemleges \(q_i\), intervallumközép, kitettség és PD függetlensége); DVA a tükörképe; érték \(=f_{nd}-\mathrm{CVA}+\mathrm{DVA}\). Rossz irányú kockázatnál a CVA alulbecsült \(\to\) alfa-szorzó (1,4; saját modellel \(\ge1{,}2\)).</li>
+</ul>
+</div>
+</section>
+<p class="src">Források: Illés Ferenc előadásának diái nem álltak rendelkezésre. Felhasznált anyagok: 8. handout (Credit VaR, rating alapú megközelítés); szemináriumi CreditMetrics R- és Excel-megoldás, CVA Excel-megoldás; Partnerkockázat, CVA/DVA handout; PKK 7. előadás (2026.11.03., a partnerkockázat definíciója); Radnai M. előadása (2026.10.13., partnerkockázati módszerek, SA-CCR); Hull: 18. (xVAs), 19. (Credit Value at Risk) és 25. fejezet (nettósítás); Képletgyűjtemény; 2. házi feladat (átmenetmátrix); PKK mintazh 3. kérdés.</p>
+</article>

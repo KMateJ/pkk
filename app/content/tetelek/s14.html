@@ -1,0 +1,181 @@
+<section id="s14" data-title="Rendszerkockázat, mag-periféria" data-weeks="12. hét">
+<h2>14. tétel: Rendszerkockázat, mag-periféria</h2>
+<p class="lead">Rendszerkockázat bemutatása, mérési lehetőségek. Mag-periféria modellek, modell kalibráció, magsági mutató definíciója, számítási lehetőségei. Hálózatelméleti alapfogalmak.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>A rendszerkockázat definíciói (általános, Hull, De Bandt–Hartmann szűk és széles értelmezés), a fertőzés fogalma.</li>
+<li>Mérési lehetőségek: nincs VaR-szerű mérőszám; hálózati leírás (statikus, dinamikus), koncentráció (HHI, \(CR_k\)), SIFI-azonosítás, stresszteszt.</li>
+<li>Hálózatelméleti alapfogalmak: gráf, szomszédsági mátrix, fokszám, sűrűség, klaszterezettség, úthossz, centralitás, hálózattípusok.</li>
+<li>Mag-periféria szerkezet: ideális mátrix, modellváltozatok, a kalibráció elve.</li>
+<li>Diszkrét szimmetrikus modell: hibaszám \(Z=m+s(s-1)/2-\sum k_i\), a legjobb mag a legnagyobb fokszámú csúcsok, iteráció; 7 bankos példa.</li>
+<li>Magsági mutató: folytonos szimmetrikus modell, \(0\le c_i\le1\), legkisebb négyzetek (Solver).</li>
+<li>Folytonos aszimmetrikus modell: kihelyezési és felvételi magság.</li>
+<li>Alkalmazás: a magyar fedezetlen bankközi forintpiac (kitettségi mátrix, koncentráció).</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a rendszerkockázat? Ismertesse a definíciókat, a szűk és széles értelmezést és a fertőzés fogalmát!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Egy teljes pénzügyi rendszer vagy piac összeomlásának kockázata, szemben egy egyedi intézmény vagy rendszerelem kockázatával, amely a rendszer károsítása nélkül elszigetelhető. Forrása az elemek közötti kapcsolatok és kölcsönös függőségek: egy intézmény (vagy intézménycsoport) csődje továbbgyűrűző csődsorozatot (cascading failure) indíthat el. Nem azonos a szisztematikus (nem diverzifikálható piaci) kockázattal.</p>
+<ul>
+<li><strong>Hull:</strong> egy intézmény nemteljesítése „hullámhatást” vált ki, amely más intézmények csődjéhez vezet (az A bank csődje a vele sok OTC-ügyletben álló B-t, B csődje C-t sodorja bajba) – ezért mentettek ki 2007–2008-ban sok nagy intézményt. Bagehot (1873): pánikban egy csőd sok továbbit szül, az elsődleges csődöt kell megállítani.</li>
+<li><strong>De Bandt–Hartmann (2000), szűk értelmezés:</strong> egy, a gazdaság szűk szféráját érintő (egyedi vagy korlátozott szisztematikus) sokk az események egymásutánisága révén hat kedvezőtlenül egy vagy számos intézményre vagy piacra. <strong>Széles értelmezés:</strong> ezen felül egy súlyos, kiterjedt sokk egyidejű (szimultán) hatása is számos intézményre és piacra.</li>
+<li><strong>Csoportosítás:</strong> a rendszerkockázat annak kockázata, hogy <em>erős</em> esemény (csőd, krach) következik be. Szűk szférát érintő sokk + egy intézmény csődje: fertőzés; szűk sokk + számos csőd: krízist eredményező fertőzés; számos szférát érintő szisztematikus sokk + számos csőd: krízis.</li>
+<li><strong>Fertőzés (dominóhatás):</strong> ha a kezdeti sokk hatására egyetlen intézmény jut csődbe, egyedi rendszereseményről, ha számos, krízist eredményező fertőzésről beszélünk. Csatornái (Hull alapján): közvetlen kitettségek (bankközi hitel, OTC-partnerkockázat), közös kitettségek és hasonló stratégiák, likviditási és finanszírozási csatorna, bizalomvesztés.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen lehetőségek vannak a rendszerkockázat mérésére? Hogyan azonosíthatók a rendszerszinten jelentős intézmények?</summary>
+<div class="a">
+<p>Nincs olyan egyértelmű mérőszám, mint a VaR vagy a várható veszteség; a kockázat megragadását a rendszer <strong>hálózatelméleti leírása</strong> segíti: a piac szerkezetéből indulunk ki, és a rendszerkockázattal összefüggő hálózati mutatókat számolunk (csúcs: bank, él: bankközi kitettség).</p>
+<ul>
+<li><strong>Statikus (leíró) elemzés:</strong> milyen sűrű a háló; vannak-e központi szereplők, akikkel sokan kapcsolatban vannak; vannak-e blokkok, és összeköti-e őket valaki, vagy szétesik a háló.</li>
+<li><strong>Dinamikus elemzés:</strong> vannak-e szerepcserék; hogyan változik napról napra a kapcsolatok sűrűsége és szorossága.</li>
+<li><strong>Koncentráció:</strong> HHI és koncentrációs arányszámok (\(CR_k\)) a hitelfelvevői (vagy hitelezői) oldalon.</li>
+<li><strong>SIFI-azonosítás</strong> (Bázel III: a rendszer stabilitása szempontjából kritikus intézményekre magasabb tőke; SIFI, G-SIB, D-SIB, TBTF): (1) centralitási mutatók; (2) ezekből képzett, indikátoralapú index – BCBS (2011) öt mutatója: méret, helyettesíthetőség, összekapcsoltság, határokon átnyúló tevékenység, komplexitás; (3) stresszteszt; (4) mag-periféria modell. A G-SIB-ek többlet CET1-tőkéje a kockázattal súlyozott eszközök 1%, 1,5%, 2%, 2,5% vagy 3,5%-a.</li>
+<li><strong>Adatok:</strong> a bankok kötelező napi, partnerenkénti jelentései a bankközi ügyletekről (összeg, kezdő- és zárónap, kamatláb, típus) → egy adott napi kitettségi mátrix: hitelező × adós, azaz irányított, súlyozott hálózat.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Ismertesse a hálózatelméleti alapfogalmakat, és számolja ki őket egy kis hálózaton!</summary>
+<div class="a">
+<ul>
+<li><strong>Gráf:</strong> \(n\) csúcs (node) és \(m\) él (edge). <em>Irányított</em> hálózatban \(i\to j\) (\(i\) hitelez \(j\)-nek) mást jelent, mint \(j\to i\); <em>súlyozott</em> hálózatban az élhez érték (kitettség) tartozik, binárisban csak a kapcsolat léte számít.</li>
+<li><strong>Szomszédsági mátrix:</strong> \(a_{ij}=1\), ha van \(i\to j\) él, különben 0 (súlyozott esetben \(w_{ij}\)); irányítatlan hálózatnál szimmetrikus, a főátló 0.</li>
+<li><strong>Fokszám:</strong> \(k_i=\sum_ja_{ij}\); irányított esetben kifok \(\sum_ja_{ij}\) (hány partnernek hitelez) és befok \(\sum_ja_{ji}\) (hány partnertől vesz fel); irányítatlan hálózatban \(\sum_ik_i=2m\). <strong>Fokszámeloszlás:</strong> a fokszámok eloszlása.</li>
+<li><strong>Sűrűség:</strong> a létező és a lehetséges kapcsolatok aránya: \(2m/[n(n-1)]\) (irányítatlan), \(m/[n(n-1)]\) (irányított).</li>
+<li><strong>Klaszterezettség</strong> (R-ben transitivity): \(C_i=e_i/[k_i(k_i-1)/2]\), \(e_i\): \(i\) szomszédai közötti élek száma; a hálózatra a csúcsonkénti értékek átlaga.</li>
+<li><strong>Úthossz:</strong> két csúcs távolsága a köztük lévő legrövidebb út éleinek száma; a hálózatot a legrövidebb utak átlaga jellemzi.</li>
+<li><strong>Centralitás:</strong> fokszám; közelség \((n-1)/\sum_jd(i,j)\); köztesség (a más pontpárok közötti legrövidebb utak \(i\)-n áthaladó hányada); sajátvektor (\(x_i=\lambda_1^{-1}\sum_ja_{ij}x_j\): központi, akinek központi szomszédai vannak).</li>
+<li><strong>Hálózattípusok</strong> (Markose és tsai., 2009): szabályos – magas klaszterezettség, nagy átlagos úthossz; egyszerű véletlen (Erdős–Rényi) – alacsony klaszterezettség, kis úthossz, exponenciális/Gauss-fokszámeloszlás; skálafüggetlen – hatványszerű (vastag szélű) fokszámeloszlás; kis világ – magas klaszterezettség, alacsony úthossz, hatványszerű fokszámeloszlás.</li>
+</ul>
+<p><strong>Példa – a szemináriumi 7 bankos (\(a\)–\(g\)) irányítatlan hálózat</strong>, élek: \(ab, ac, bc, bd, be, cd, ce, df, eg\) (\(m=9\)). Fokszámok: \(b,c\): 4; \(d,e\): 3; \(a\): 2; \(f,g\): 1 (összeg \(18=2m\)). Sűrűség \(2\cdot9/(7\cdot6)=0{,}43\). \(b\) klaszterezettsége: szomszédai \(a,c,d,e\), köztük 3 él (\(ac, cd, ce\)) a 6 lehetségesből, \(C_b=0{,}5\). \(f\) és \(g\) távolsága 4 (\(f\)–\(d\)–\(b\)–\(e\)–\(g\)).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a mag-periféria szerkezet? Írja fel az ideális mintázatot, és ismertesse a modellváltozatokat!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A hálózat csúcsai két részre oszthatók: a <strong>magra</strong> (core), ahol a hálózat nagyon sűrű, és a <strong>perifériára</strong>, ahol nagyon ritka. Rendszerkockázati jelentősége: elkülöníti a rendszer szempontjából legfontosabb szereplőket a kevésbé fontosaktól.</p>
+<p>A magbelieket előre rendezve az ideális szomszédsági mátrix:</p>
+<p>\[ \Delta=\begin{pmatrix}\Delta_{MM}&amp;\Delta_{MP}\\ \Delta_{PM}&amp;\Delta_{PP}\end{pmatrix}=\begin{pmatrix}\mathbf 1&amp;\ast\\ \ast&amp;\mathbf 0\end{pmatrix} \]</p>
+<ul>
+<li>A mag–mag blokk teljes (mindenki mindenkivel kapcsolatban), a periféria–periféria blokk üres; a mag–periféria blokk kezelése modellfüggő (csupa 1, vagy nem vizsgált – a periféria a magon keresztül kapcsolódik; a szemináriumi megoldás nem vizsgálja).</li>
+<li><strong>Kalibráció elve:</strong> azt a felosztást, illetve paramétervektort keressük, amelynél a megfigyelt \(A\) a legkevésbé tér el az ideális \(\Delta\)-tól: hibaszám vagy négyzetes eltérés minimalizálása, vagy (Borgatti–Everett, 2000) az \(A\) és \(\Delta\) elemei közötti korreláció maximalizálása.</li>
+<li><strong>Változatok:</strong> (1) diszkrét szimmetrikus – minden csúcs mag vagy periféria (\(c_i\in\{0,1\}\)); (2) folytonos szimmetrikus – magsági mutató \(0\le c_i\le1\); (3) folytonos aszimmetrikus – irányított hálózatban külön kihelyezési és felvételi magság.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan kalibrálható a diszkrét szimmetrikus modell? Vezesse le a hibaszám képletét, és mutassa meg, miért a legnagyobb fokszámú csúcsok alkotják a magot!</summary>
+<div class="a">
+<p>Hiba = hiányzó mag–mag kapcsolat + meglévő periféria–periféria kapcsolat (\(M\): mag, \(s=|M|\); \(P\): periféria):</p>
+<p>\[ Z(M)=\sum_{i\lt j;\ i,j\in M}(1-a_{ij})+\sum_{i\lt j;\ i,j\in P}a_{ij} . \]</p>
+<ol>
+<li>Jelölje \(e_{MM}\), \(e_{MP}\), \(e_{PP}\) a mag–mag, mag–periféria és periféria–periféria élek számát: \(m=e_{MM}+e_{MP}+e_{PP}\).</li>
+<li>Hiányzó mag–mag élek: \(s(s-1)/2-e_{MM}\); meglévő P–P élek: \(e_{PP}=m-e_{MM}-e_{MP}\).</li>
+<li>A magbeli fokszámok összege minden M–M élt kétszer, minden M–P élt egyszer számol: \(\sum_{i\in M}k_i=2e_{MM}+e_{MP}\).</li>
+<li>Összeadva:
+\[ Z=m+\frac{s(s-1)}{2}-\sum_{i\in M}k_i . \]</li>
+</ol>
+<ul>
+<li><strong>Következmény:</strong> adott \(s\) mellett \(Z\) csak a magbeli fokszámok összegétől függ, ezért a legjobb \(s\) elemű mag mindig az \(s\) legnagyobb fokszámú csúcs (gyors kettéosztási algoritmus, Lip, 2013) – nem kell mind a \(2^n\) felosztást végignézni.</li>
+<li><strong>Iteráció:</strong> fokszám szerint csökkenő sorrend, \(Z_0=m\) (üres mag: minden él P–P hiba), majd
+\[ Z_s=Z_{s-1}+(s-1)-k_{(s)} , \]
+mert az \(s\)-edik csúcs \(s-1\) új mag–mag párt hoz (lehetséges hiba), minden éle pedig egy hibát megszüntet (vagy kitölt egy mag–mag párt, vagy kivesz egy élt a P–P hibák közül). Egy csúcs bevétele akkor javít, ha \(k_{(s)}\gt s-1\); a mag a minimális \(Z_s\)-hez tartozó felosztás.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: Illesszen diszkrét szimmetrikus mag-periféria modellt a szemináriumi 7 bankos hálózatra (\(m=9\))!</summary>
+<div class="a">
+<p>Adott a fenti hálózat; fokszámok csökkenő sorrendben: \(b\) 4, \(c\) 4, \(d\) 3, \(e\) 3, \(a\) 2, \(f\) 1, \(g\) 1.</p>
+<div class="scroll"><table>
+<thead><tr><th>\(s\)</th><th>Maghoz adott csúcs</th><th>\(k_{(s)}\)</th><th>\(Z_s=Z_{s-1}+(s-1)-k_{(s)}\)</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>–</td><td>–</td><td>9</td></tr>
+<tr><td>1</td><td>b</td><td>4</td><td>9 + 0 − 4 = 5</td></tr>
+<tr><td>2</td><td>c</td><td>4</td><td>5 + 1 − 4 = 2</td></tr>
+<tr><td>3</td><td>d</td><td>3</td><td>2 + 2 − 3 = 1</td></tr>
+<tr><td>4</td><td>e</td><td>3</td><td>1 + 3 − 3 = 1</td></tr>
+<tr><td>5</td><td>a</td><td>2</td><td>1 + 4 − 2 = 3</td></tr>
+<tr><td>6</td><td>f</td><td>1</td><td>3 + 5 − 1 = 7</td></tr>
+<tr><td>7</td><td>g</td><td>1</td><td>7 + 6 − 1 = 12</td></tr>
+</tbody>
+</table></div>
+<p>Ellenőrzés a zárt képlettel: \(s=3\): \(9+3-(4+4+3)=1\). A \(\{b,c,d\}\) magnál a mag teljes (\(bc, bd, cd\) mind létezik), az egyetlen hiba a periféria \(eg\) éle; \(\{b,c,d,e\}\)-nél a hiányzó \(de\) mag–mag él a hiba.</p>
+<p class="def"><strong>Eredmény.</strong> Minimális hibaszám \(Z=1\): a mag \(\{b,c,d\}\) vagy \(\{b,c,d,e\}\) (döntetlen), a periféria a többi bank.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a magsági mutató (coreness)? Hogyan számítható a folytonos szimmetrikus modellben?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A magsági mutató \(0\le c_i\le1\) azt méri, mennyire tartozik az \(i\). csúcs a maghoz (1: tiszta mag, 0: tiszta periféria). Az ideális kapcsolati mintázat \(\delta_{ij}=c_i\,c_j\): két magas magságú csúcs között erős, mag és periféria között közepes, két perifériás között gyenge (vagy semmilyen) kapcsolat várható.</p>
+<ul>
+<li><strong>Kalibráció (legkisebb négyzetek):</strong>
+\[ \min_{0\le c_1,\dots,c_n\le1}\ \sum_{i\ne j}\big(a_{ij}-c_i\,c_j\big)^2 \]
+(a főátló kimarad). Excel Solverrel: döntési változók a \(c_i\)-k, korlát \(0\le c_i\le1\), célfüggvény az eltérés-négyzetösszeg. Nemlineáris feladat, ezért érdemes több kezdőértékből indítani.</li>
+<li><strong>Alternatíva:</strong> az \(A\) és a \(\Delta=[c_ic_j]\) mátrix elemei közötti korreláció maximalizálása (Borgatti–Everett); súlyozott hálózatnál \(a_{ij}\) helyett (normált) kitettségekkel.</li>
+<li><strong>Szemináriumi eredmény (7 bank):</strong> \(c_b=c_c=1\); \(c_d=c_e=0{,}73\); \(c_a=0{,}63\); \(c_f=c_g=0{,}21\); eltérés-négyzetösszeg 5,93. A sorrend a fokszámokét követi; a diszkrét mag a magas \(c_i\)-jű csúcsokból áll.</li>
+<li><strong>Előny a diszkrét modellel szemben:</strong> rangsort és köztes pozíciókat is ad, nem kényszerít éles kettéosztást, és nincs döntetlen (a diszkrét modellben \(e\) besorolása kérdéses volt, itt \(c_e=0{,}73\)).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a folytonos aszimmetrikus mag-periféria modellt! Mit mutat a szemináriumi példa?</summary>
+<div class="a">
+<p>Irányított hálózatra (\(a_{ij}=1\), ha \(i\) hitelt nyújt \(j\)-nek; sor: nyújtó, oszlop: felvevő) minden bank két mutatót kap: kihelyezési magságot \(c_i^{\mathrm{ki}}\) és felvételi magságot \(c_j^{\mathrm{be}}\), mindkettőt \([0,1]\)-ben:</p>
+<p>\[ \delta_{ij}=c_i^{\mathrm{ki}}\,c_j^{\mathrm{be}},\qquad \min\ \sum_{i\ne j}\big(a_{ij}-c_i^{\mathrm{ki}}c_j^{\mathrm{be}}\big)^2 . \]</p>
+<ul>
+<li>A két mutató szétválasztja a hitelezési (likviditásnyújtói) és a forrásfelvételi oldal magját: egy bank lehet az egyik oldalon központi, a másikon perifériás.</li>
+<li><strong>Szemináriumi irányított hálózat</strong> (13 él): \(a,b,c\) kölcsönösen hiteleznek egymásnak; \(d\) hitelez \(b\)-nek, \(c\)-nek és \(f\)-nek; \(e\) hitelez \(b\)-nek és \(c\)-nek; \(f\) hitelez \(d\)-nek; \(g\) hitelez \(e\)-nek.</li>
+<li><strong>Eredmény:</strong> \(c^{\mathrm{ki}}\): \(b,c\) 1; \(a\) 0,98; \(d\) 0,94; \(e\) 0,85; \(f,g\) 0. \(c^{\mathrm{be}}\): \(b,c\) 1; \(a\) 0,55; \(f\) 0,21; \(d,e,g\) 0. Eltérés-négyzetösszeg 3,75.</li>
+<li><strong>Értelmezés:</strong> \(d\) és \(e\) a magnak hitelez (kihelyezési oldalon mag), de csak perifériás banktól vesz fel (felvételi oldalon periféria); \(f\) és \(g\) csak a felvételi oldalon perifériás bankoknak hitelez, ezért kihelyezési magságuk 0.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: Mennyire volt koncentrált a magyar fedezetlen bankközi forintpiac a hitelfelvevői oldalon 2005. december 20-án?</summary>
+<div class="a">
+<p>Adott: a bankok ügyletszintű jelentései (jelentő bank = hitelező, partnerbank, összeg, kezdő- és zárónap).</p>
+<ol>
+<li><strong>Szűrés:</strong> az adott napon fennálló ügyletek: kezdőnap ≤ 2005.12.20. &lt; zárónap (a szemináriumi megoldásban 7529 ügylet, összesen kb. 12,9 Mrd Ft).</li>
+<li><strong>Kitettségi mátrix:</strong> kimutatással (pivot) hitelező × adós állomány – irányított, súlyozott hálózat.</li>
+<li><strong>Részesedések:</strong> \(s_j\) = a \(j\) bank felvett állománya / a teljes felvett állomány (50 bank).</li>
+<li><strong>Mutatók:</strong>
+\[ \mathrm{HHI}=\sum_j(100\,s_j)^2,\qquad CR_k=\sum_{j=1}^{k}s_{(j)} \]
+(\(s_{(j)}\): a \(j\)-edik legnagyobb részesedés; a HHI maximuma 10 000, ha egyetlen hitelfelvevő van, \(n\) egyforma banknál \(10\,000/n\)).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(\mathrm{HHI}\approx383\), \(CR_1=11{,}4\%\), \(CR_3=24{,}0\%\), \(CR_5=31{,}0\%\). Ez kb. \(10\,000/383\approx26\) egyforma méretű hitelfelvevőnek felel meg (50 egyforma banknál 200 lenne): a felvevői oldal nem erősen koncentrált, de nem is egyenletes – a legnagyobb felvevő 11,4%-ot, az öt legnagyobb közel egyharmadot visz.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Miben különbözik a rendszerkockázat a szisztematikus kockázattól?</strong> A szisztematikus kockázat a nem diverzifikálható piaci kockázat; a rendszerkockázat a rendszer összeomlásának kockázata, amelyet a szereplők összekapcsoltsága (fertőzés) okoz vagy erősít fel.</li>
+<li><strong>Mit jelent a TBTF, a G-SIB és a D-SIB?</strong> Too big to fail: baj esetén ki kell menteni; globálisan, ill. hazai szinten rendszerszinten jelentős bank. A G-SIB-eket a Bázeli Bizottság pontozásos módszerrel jelöli ki (a listát az FSB évente közzéteszi), a D-SIB-eket a nemzeti felügyeletek.</li>
+<li><strong>Miért a legnagyobb fokszámúak alkotják a diszkrét magot?</strong> Mert adott magméretnél a hibaszám \(m+s(s-1)/2-\sum_{i\in M}k_i\) csak a magbeli fokszámok összegétől függ.</li>
+<li><strong>Mi a diszkrét modell gyengéje?</strong> Éles kettéosztást kényszerít, lehet döntetlen (a példában két optimális mag), és a mag–periféria blokk kezelése modellfüggő.</li>
+<li><strong>Miért kell aszimmetrikus modell a bankközi piacra?</strong> A hitelezés irányított kapcsolat: a likviditásnyújtók és a forrásfelvevők szerepe eltérhet, a szimmetrikus modell ezt összemossa.</li>
+<li><strong>Hogyan függ össze a centralitás és a mag?</strong> A magbeliek jellemzően magas fokszámú, központi szereplők; a centralitási mutatók és a mag-periféria modell egyaránt a SIFI-k azonosításának eszközei.</li>
+<li><strong>Miért nem elég egyetlen nap hálózata?</strong> A dinamikus elemzés mutatja meg a szerepcseréket és a sűrűség napi változását (pl. válság előtt és után).</li>
+</ul>
+</div>
+</details>
+</section>

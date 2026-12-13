@@ -1,0 +1,158 @@
+<section id="s7" data-title="Piaci tőke: derivatívák" data-weeks="4–5. hét">
+<h2>7. tétel: Piaci tőke: derivatívák</h2>
+<p class="lead">A piaci kockázatok tőkekövetelményének számítása derivatív ügyletekre.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>Milyen tőkeelemek kapcsolódnak egy derivatívához: az alaptermék pozíciókockázata, opciós (nem-delta) kockázat, partnerkockázat, CVA.</li>
+<li>A sztenderd módszer fő elve: lebontás alaptermék-pozíciókra, nettósítás, súlyozás.</li>
+<li>Határidős ügylet = alaptermék + ellentétes fiktív zérókötvény (replikáció); deviza-forward és kamatcsere lebontása.</li>
+<li>Opciók: delta-egyenértékes pozíció; a gamma- és vegakövetelmény levezetése a Taylor-sorból; csak a nettó negatív gamma számít.</li>
+<li>Belső modell (teljes újraértékelés) és FRTB: delta, vega, görbület, DRC, RRAO.</li>
+<li>Partnerkockázat: Bázel I (aktuális kitettség + pótlék), a CRR2 módszerei, SA-CCR.</li>
+<li>Feladatok: MOL-határidős + MOL-call (Δ = 0,381, vegakövetelmény); az előadás SA-CCR-példája.</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen tőkekövetelmény-elemek kapcsolódnak egy derivatív ügylethez a kereskedési könyvben? Mi a sztenderd módszer fő elve?</summary>
+<div class="a">
+<p class="def"><strong>Fő elv.</strong> A derivatívának nincs saját kockázati súlya: a pozíciót alaptermék-pozíciókra bontjuk, ezeket a bank többi pozíciójával együtt nettósítjuk, és az alaptermék eszközosztályának szabályai szerint súlyozzuk (részvény, kamat, deviza, áru). A követelmények eszközosztályonként összeadódnak.</p>
+<ul>
+<li><strong>Pozíciókockázat:</strong> a lebontott alaptermék-pozíciók általános és (részvény-, kötvény-alaptermék esetén) egyedi kockázata; a határidős ügylet fiktív kötvénye általános kamatkockázatot hordoz.</li>
+<li><strong>Opciós kockázat:</strong> a delta-egyenértékkel le nem fedett gamma- és vegakockázat.</li>
+<li><strong>Partnerkockázat:</strong> OTC ügyleteknél (forward, swap, OTC opció) a partner a végső elszámolás előtt nem teljesít – CCR-módszerek (pl. SA-CCR); késedelmes teljesítésnél elszámolási kockázat.</li>
+<li><strong>CVA-tőkekövetelmény:</strong> a partner hitelfelárának változásából eredő CVA-változás (értékcsökkenés) kockázata.</li>
+<li><strong>Módszerek:</strong> sztenderd (a fenti lebontással) vagy engedéllyel belső modell az általános pozíciókockázatra, amelyben az opciókat a VaR-modell teljes újraértékeléssel kezeli; a többi elemre (pl. partnerkockázat) sztenderd módszer.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan bontjuk alaptermék-pozíciókra a határidős ügyleteket és a swapokat? Mutassa meg a replikációt!</summary>
+<div class="a">
+<p>A \(K\) kötési (határidős) árú long forward lejáratkori kifizetése két pozícióval állítható elő:</p>
+<p>\[ S_T-K=\underbrace{S_T}_{\text{long alaptermék}}\ \underbrace{-\,K}_{\text{short zérókötvény}}\qquad\Rightarrow\qquad f_0=S_0-K\,e^{-rT} \]</p>
+<ul>
+<li><strong>Long határidős</strong> = long alaptermék + short (fiktív) zérókötvény \(K\) névértékkel, a határidős ügylet lejáratáig; <strong>short határidős</strong> = short alaptermék + long fiktív kötvény. Az alaptermék-láb a részvény- (deviza-, áru-) kockázatba, a fiktív kötvény a lejárata szerinti sávba/zónába, az általános kamatkockázatba kerül.</li>
+<li><strong>Alaptermék-egyenérték:</strong> \(F=S\,e^{r(T-t)}\) miatt \(\partial F/\partial S=F/S\), így \(n\) darabra szóló határidős ügylet \(n\cdot F/S\) darab alapterméknek felel meg (értéke \(n\cdot F\)).</li>
+<li><strong>Deviza-forward</strong> (előadás): 1000 EUR határidős eladása HUF-ért 405-ön, lejárat 2024.12.31. → −1000 EUR/HUF devizapozíció, továbbá +405 000 Ft és −1000 EUR pénzáram 2024.12.31-én (forint-, illetve eurókamat-kockázat).</li>
+<li><strong>Kamatláb-csereügylet:</strong> két ellentétes kötvénypozíció; a fix kamatot kapó fél long fix kamatozású kötvény + short változó kamatozású kötvény (ez utóbbi a következő kamatfixálásig tartó kötvényként kezelhető).</li>
+<li><strong>Opció:</strong> delta-egyenértékes alaptermék-pozíció (lásd a következő kérdést); <strong>kötvény:</strong> pénzáramaira bontva.</li>
+</ul>
+<p class="note">Tipp: a fiktív kötvény miatt egy teljesen fedezett részvénypozíció (long részvény + short határidős) után is marad kamatkockázati követelmény, a részvénykockázat viszont nettósítás után eltűnik.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan kezeli a sztenderd módszer az opciókat? Vezesse le a delta-, gamma- és vegakövetelményt!</summary>
+<div class="a">
+<p>Az opció értékváltozásának Taylor-közelítése a BSM-modell „görög betűivel”:</p>
+<p>\[ \Delta V\approx \Delta\cdot\Delta S+\tfrac12\,\Gamma\,(\Delta S)^2+\nu\cdot\Delta\sigma \]</p>
+<ul>
+<li><strong>Delta:</strong> az \(N\) darabra szóló opció \(\Delta\cdot N\) darab alapterméknek felel meg (\(\Delta=N(d_1)\) call, \(N(d_1)-1\) put esetén). Ez a pozíció a többi alaptermék-pozícióval nettósítva kap általános és egyedi követelményt. A BSM-replikáció készpénzlába nem kerül be: az opcióknak a sztenderd módszerben nincs kamatkockázati követelménye.</li>
+<li><strong>Gamma:</strong> a felügyeleti sokk az alaptermék kockázati súlya, \(\Delta S=w\cdot S\) (részvénynél \(w=8\%\)); a delta-hatáson felüli másodrendű tag:
+\[ \text{gammahatás}=\tfrac12\,\Gamma\,(w\,S)^2\cdot N \]
+alaptermékenként összegezve; csak a <em>nettó negatív</em> gammahatás abszolút értéke után kell tőke (kiírt opciók). Pozitív gammánál a nagy elmozdulás a delta-közelítéshez képest nyereséget hoz, ezért vett opcióra nincs gammakövetelmény.</li>
+<li><strong>Vega:</strong> a volatilitás 25%-os relatív elmozdulása, \(\Delta\sigma=0{,}25\,\sigma\); követelmény \(|\nu|\cdot 0{,}25\,\sigma\cdot N\) (\(\nu\): az opció vegája egységnyi volatilitásváltozásra, \(\sigma\): implikált volatilitás).</li>
+<li><strong>Feltevések, korlátok:</strong> lokális, a mai görögökkel számolt közelítés; nagy elmozdulásnál, illetve egzotikus opciónál pontatlan. A „delta-plusz” logika a delta-normál VaR-hoz hasonló, a gamma- és vegatag a nemlinearitás és a volatilitáskockázat durva pótléka.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan jelennek meg a derivatívák a belső modellben és az FRTB-ben?</summary>
+<div class="a">
+<ul>
+<li><strong>Belső modell (VaR):</strong> a derivatív pozíció a portfólió VaR-modelljének része; nemlineáris termékre teljes újraértékelés (historikus szimuláció, Monte Carlo) vagy legalább delta-gamma közelítés kell. A delta-normál közelítés a nulla deltájú, negatív gammájú pozíciót (pl. a Barings short terpeszét) kockázatmentesnek mutatná.</li>
+<li><strong>FRTB – delta:</strong> érzékenység \(S_k=\big(V(x_k+\delta)-V(x_k)\big)/\delta\), súlyozott érzékenység \(WS_k=RW_k\,S_k\), kosáron belül és kosarak között korrelációkkal aggregálva.</li>
+<li><strong>FRTB – vega:</strong> ugyanígy, az implikált volatilitásra vett érzékenységgel.</li>
+<li><strong>FRTB – görbület (curvature):</strong> a faktort \(\pm RW_k\)-val eltolva a delta-hatáson felüli veszteség (Hull):
+\[ \mathrm{CVR}_k=\max\Big\{RW_k S_k-\big[V(x_k^{+})-V(x_k)\big];\ -RW_k S_k-\big[V(x_k^{-})-V(x_k)\big];\ 0\Big\} \]
+\(x_k^{\pm}\): a felfelé, illetve lefelé sokkolt faktor. Long opciónál (pozitív gamma) 0, short opciónál pozitív – ez a régi gammakövetelmény megfelelője.</li>
+<li><strong>DRC:</strong> részvény- és kötvény-alapterméknél a derivatíva is csődkori kitettséget (JTD) ad (pl. long call → long, short határidős → short JTD).</li>
+<li><strong>RRAO:</strong> a delta–vega–görbület által nem kezelt kockázatokra (pl. egzotikus opció): névérték × 1%.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan számítjuk a derivatívák partnerkockázati kitettségét és tőkekövetelményét? Mutassa be az SA-CCR-t!</summary>
+<div class="a">
+<p class="def"><strong>Partnerkockázat:</strong> a (jellemzően OTC derivatív) ügylet partnere a pénzáramlások végleges elszámolása előtt nem teljesít; a veszteség a csődkori pozitív piaci érték pótlásának költsége. Tőkekövetelmény: \(K=\mathrm{EAD}\cdot\text{a partner kockázati súlya}\cdot 8\%\).</p>
+<ul>
+<li><strong>Bázel I (aktuális kitettség módszere):</strong> \(\max(V,0)+a\cdot L\), ahol \(V\) a mai piaci érték, \(L\) a névérték, \(a\) a típustól és futamidőtől függő pótlék (Hull: pl. kamatláb-ügylet 1–5 év 0,5%, deviza 1–5 év 5%, részvény 1 év alatt 6%). Nettósítással: \(\max(\sum_i V_i,0)+(0{,}4+0{,}6\cdot\mathrm{NRR})\sum_i a_iL_i\), NRR: a nettósított és a nettósítás nélküli aktuális kitettség aránya.</li>
+<li><strong>CRR:</strong> eredeti kitettség (névérték × felügyeleti szorzó; kereskedési könyvet vezető intézmény nem választhatja), piaci árazás szerinti (pótlási költség + lehetséges jövőbeli kitettség), sztenderd módszer. <strong>CRR2:</strong> eredeti kitettség (kis intézmény), egyszerűsített SA-CCR (közepes intézmény), SA-CCR – mindháromban \(\mathrm{EAD}=1{,}4\cdot(\mathrm{RC}+\mathrm{PFE})\).</li>
+</ul>
+<p>\[ \mathrm{RC}=\max\{\mathrm{CMV}-\mathrm{VM}-\mathrm{NICA};\ \mathrm{TH}+\mathrm{MTA}-\mathrm{NICA};\ 0\},\qquad \mathrm{PFE}=m\cdot\mathrm{AddOn}^{\mathrm{agg}} \]</p>
+<p>CMV: aktuális piaci érték; VM: változó letét; NICA: nettó független fedezet; TH: küszöb; MTA: minimális átadási összeg; \(m=1\) pozitív, \(0\lt m\lt 1\) negatív pótlási költségnél. Az add-on lépései: névérték → (lejárat) korrigált névérték → (delta) effektív névérték → (korreláció) aggregálás a fedezeti halmazon belül → (volatilitás) add-on. Devizára (fedezeti halmaz = devizapár):</p>
+<p>\[ \mathrm{AddOn}_j=\varepsilon_j\cdot SF_{FX}\cdot\Big|\sum_{l\in FH_j}\delta_l\cdot\mathrm{AdjNot}_l\cdot MF_l\Big|,\qquad SF_{FX}=4\%,\qquad MF=\sqrt{\min\big(\max(M,10/252),1\big)} \]</p>
+<p>\(\delta\): felügyeleti delta (forwardnál ±1, opciónál Black–Scholes 15%-os felügyeleti volatilitással); \(M\): hátralévő futamidő években; \(\varepsilon_j=1\) (volatilitás/korreláció alaptermék: 5, árkülönbözet: 0,5).</p>
+<p><strong>Miért adja az SA-CCR szinte mindig a legkisebb kitettséget?</strong> A pótlási költségben elismeri a fedezetet és a letétet, a jövőbeli kitettséget is teljes körűen nettósítja, és a negatív pótlási költség csökkenti a PFE-t.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: 45 short MOL-határidős (2250 részvény) és 1000 db long európai MOL-call (K = 1800) – lebontás, delta-egyenérték, gamma- és vegakövetelmény</summary>
+<div class="a">
+<p><strong>Adatok</strong> (5. szeminárium, 2. feladat; értékelési nap 2020.10.14.): határidős lejárat 2020.12.18. (0,18 év), kötéskori ár 1664, aktuális elszámolóár 1674, azonnali árfolyam 1670 Ft; call lejárata 2021.03.21. (\(T-t=158/360=0{,}439\) év), díja 74 Ft/részvény (implikált \(\sigma=27{,}80\%\)), \(r=\ln(1{,}0054)=0{,}54\%\).</p>
+<ol>
+<li><strong>Határidős lebontása:</strong> részvénypozíció \(-2250\cdot 1674/1670=-2255{,}4\) db, értéke \(-2250\cdot 1674=-3\,766\,500\) Ft; long fiktív kötvény \(2250\cdot 1664=3\,744\,000\) Ft, lejárat 2020.12.18. A kettő összege \(-22\,500\) Ft = \((1664-1674)\cdot 2250\), a határidős pozíció mai értéke.</li>
+<li><strong>Call delta-egyenértéke:</strong> \(d_1=-0{,}302\), \(\Delta=N(d_1)=0{,}381\) → 381,3 db MOL (636 783 Ft); a replikáció készpénzlába \(-1000\cdot K e^{-rT}N(d_2)=-562\,784\) Ft (\(d_2=-0{,}486\)); a kettő összege 74 000 Ft = az opció értéke.</li>
+<li><strong>Nettó MOL-pozíció:</strong> \(-2255{,}4+381{,}3=-1874{,}1\) db = −3 129 717 Ft. Általános kockázat 8% → 250 377 Ft; egyedi kockázat a bruttó pozíció 8%-a – egyetlen kibocsátónál ez is 250 377 Ft (saját számítás, a szemináriumi Excel ezt nem részletezi).</li>
+<li><strong>Kamatkockázat:</strong> a 3 744 000 Ft-os fiktív kötvény az általános kamatkockázatba kerül (1. zóna, 0,18 év); az opció készpénzlábának nincs kamatkockázati követelménye.</li>
+<li><strong>Gamma:</strong> \(\Gamma=0{,}00124\gt 0\) (vett opció) → gammakövetelmény nincs.</li>
+<li><strong>Vega:</strong> \(\nu=4{,}218\) Ft részvényenként 1 százalékpontos volatilitásváltozásra; a 25%-os relatív sokk \(0{,}25\cdot 27{,}80=6{,}95\) százalékpont → \(1000\cdot 4{,}218\cdot 6{,}95\approx 29\,319\) Ft.</li>
+<li><strong>FRTB-ben:</strong> delta = a MOL-árfolyamra vett érzékenység (határidős + opció delta), vega = az opció implikált volatilitásra vett érzékenysége, görbület: a long call és a lineáris határidős ügylet miatt 0; DRC: részvény-JTD (short határidős: short, long call: long); RRAO nem kell (plain vanilla).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> A határidős ügylet −2255,4 db MOL + 3,744 M Ft fiktív kötvény; a call delta-egyenértéke 381,3 db (Δ = 0,381); gammakövetelmény 0, vegakövetelmény kb. 29 319 Ft; a nettó −3,13 M Ft-os MOL-pozíció általános és egyedi követelménye együtt kb. 0,50 M Ft (saját számítás).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: SA-CCR szerinti kitettség egy partnerrel kötött hat devizaügyletre (előadási példa)</summary>
+<div class="a">
+<p><strong>Adatok</strong> (Radnai-előadás): 4 EUR/HUF és 2 USD/HUF ügylet (forwardok és opciók) nettósítási és letéti megállapodással; a piaci értékek összege \(\mathrm{CMV}=18\,321\,704\) Ft, \(\mathrm{VM}=0\), \(\mathrm{NICA}=1\,295\,800\) Ft; minden ügyletnél \(MF=0{,}2988\).</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Ügylet</th><th>Halmaz</th><th>CMV (Ft)</th><th>Korrigált névérték</th><th>Felügyeleti δ</th><th>Kockázati pozíció</th></tr></thead>
+<tbody>
+<tr><td>FWD96634</td><td>EUR/HUF</td><td>80 285</td><td>17 449 500</td><td>−1</td><td>−5 214 035</td></tr>
+<tr><td>FWD95794</td><td>EUR/HUF</td><td>−408 642</td><td>17 449 500</td><td>1</td><td>5 214 035</td></tr>
+<tr><td>FWD96118</td><td>EUR/HUF</td><td>18 782 321</td><td>348 990 000</td><td>1</td><td>104 280 707</td></tr>
+<tr><td>FXO56105</td><td>EUR/HUF</td><td>745 982</td><td>76 777 800</td><td>−0,44208</td><td>−10 142 164</td></tr>
+<tr><td>FWD94866</td><td>USD/HUF</td><td>−1 056 422</td><td>52 380 722</td><td>−1</td><td>−15 651 734</td></tr>
+<tr><td>FXO56279</td><td>USD/HUF</td><td>178 179</td><td>23 659 637</td><td>−0,54497</td><td>−3 852 774</td></tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li><strong>Pótlási költség:</strong> \(\mathrm{CMV}-\mathrm{VM}-\mathrm{NICA}=17\,025\,904\); a második tag (TH + MTA − NICA) 1 295 800, kisebb → \(\mathrm{RC}=17\,025\,904\) Ft. (Nettósítás nélkül a pozitív értékű ügyletek összege, 19 786 768 Ft lenne.)</li>
+<li><strong>Kockázati pozíció</strong> = korrigált névérték · δ · MF, pl. \(348\,990\,000\cdot 1\cdot 0{,}2988=104\,280\,707\).</li>
+<li><strong>Add-on halmazonként:</strong> EUR/HUF effektív névérték 94 138 543 × 4% = 3 765 542; USD/HUF \(|-19\,504\,508|\) × 4% = 780 180; összesen \(\mathrm{AddOn}^{\mathrm{agg}}=4\,545\,722\) Ft.</li>
+<li><strong>PFE:</strong> a pótlási költség pozitív, így \(m=1\), \(\mathrm{PFE}=4\,545\,722\) Ft.</li>
+<li><strong>Kitettség:</strong> \(\mathrm{EAD}=1{,}4\cdot(17\,025\,904+4\,545\,722)\approx 30\,200\,274\) Ft.</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> SA-CCR szerint EAD = 30,2 M Ft; ugyanerre eredeti kitettség szerint 55,7 M Ft, egyszerűsített SA-CCR szerint 45,2 M Ft, a régi CRR piaci árazás szerinti módszerrel (1,4-es szorzó nélkül) 24,97 M Ft. A kockázati súlyokkal súlyozott kitettségérték (RWE) SA-CCR szerint 28,4 M Ft, ennek 8%-a, kb. 2,27 M Ft a tőkekövetelmény (saját számítás).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Miért kell a határidős ügyletnél fiktív kötvényt is felvenni?</strong> Mert a határidős ügylet replikációja alaptermék + zérókötvény: a határidős ár a kamatlábtól is függ, ezt a kamatkockázat a fiktív kötvényen keresztül méri.</li>
+<li><strong>Mennyi lenne a gammakövetelmény, ha a MOL-callt kiírtuk volna?</strong> \(\tfrac12\cdot 0{,}00124\cdot(0{,}08\cdot 1670)^2\cdot 1000\approx 11\,060\) Ft (saját számítás); a delta-egyenérték −381,3 db lenne.</li>
+<li><strong>Miért csak a negatív gamma után kell tőke?</strong> A pozitív gamma (vett opció) mindkét irányú nagy elmozdulásnál a delta-közelítésnél kedvezőbb eredményt ad; a negatív gamma bármely irányú nagy mozgásnál többletveszteséget okoz.</li>
+<li><strong>Mi a különbség a piaci kockázati és a partnerkockázati tőke között egy derivatívánál?</strong> A piaci az ügylet értékének változását fedezi az alaptermék, kamat, volatilitás mozgása miatt; a partnerkockázati a partner nemteljesítése miatti veszteséget (kitettség: pozitív piaci érték + jövőbeli kitettség); a CVA-követelmény a partner hitelfelárának változását.</li>
+<li><strong>Mi az 1,4-es szorzó az SA-CCR-ben?</strong> Az alfa-szorzó: a felügyeleti óvatossági tényező a kitettségben, mindhárom CRR2-módszerben szerepel.</li>
+<li><strong>Miért kisebb a partnerkockázat tőzsdei határidős ügyletnél?</strong> A tőzsdei ügyletet központi szerződő fél (CCP) számolja el napi változó letéttel és kezdeti letéttel, így a bilaterális partnerkockázat nagyrészt megszűnik.</li>
+<li><strong>Hogyan hat a nettósítás a Bázel I kitettségre?</strong> Hull példájában (három ügylet, \(V\) = −60, 70, 55; pótlékok 5, 75, 30): nettósítás nélkül 125 + 110 = 235, nettósítással \(\mathrm{NRR}=65/125=0{,}52\), kitettség \(65+(0{,}4+0{,}6\cdot 0{,}52)\cdot 110=143{,}32\).</li>
+<li><strong>Miért nincs az opcióknak kamatkockázati követelménye?</strong> Az előadás szerint a sztenderd módszer az opciót csak a delta-egyenértékes alaptermék-pozícióval és a gamma-, vegakövetelménnyel kezeli; a replikáció készpénzlábát nem veszi fel.</li>
+</ul>
+</div>
+</details>
+</section>

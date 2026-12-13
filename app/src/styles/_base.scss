@@ -1,0 +1,129 @@
+@use 'tokens' as *;
+
+:root {
+  color-scheme: dark;
+  --accent: #{$accent};
+  --accent-ink: #{$accent-ink};
+  font-family: $font-sans;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: $text;
+  background: $bg;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(1100px 480px at 85% -12%, rgba(106, 174, 245, 0.07), transparent 60%),
+    $bg;
+  background-attachment: fixed;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: $accent;
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.icon {
+  flex: none;
+  display: block;
+}
+
+.num {
+  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.muted {
+  color: $text-3;
+}
+
+::selection {
+  background: $accent;
+  color: $accent-ink;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+kbd {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.55;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 50;
+  padding: $s2 $s3;
+  background: $accent;
+  color: $accent-ink;
+  border-radius: $r-sm;
+
+  &:focus {
+    left: 8px;
+  }
+}
+
+.loading {
+  color: $text-3;
+  padding: $s5 0;
+}
+
+.empty {
+  color: $text-3;
+  padding: $s4;
+  border: 1px dashed $line-strong;
+  border-radius: $r;
+  margin-top: $s3;
+}
+
+.hint {
+  color: $text-3;
+  font-size: 0.9rem;
+  margin-top: $s3;
+  max-width: 66ch;
+}
+
+.saved {
+  display: flex;
+  align-items: center;
+  gap: $s2;
+  color: $ok;
+  font-size: 0.92rem;
+}

@@ -1,15 +1,19 @@
-# Csak a saját összefoglalók, forrásaik és a weboldal kerül verziókezelésbe.
+# Csak a saját összefoglalók, forrásaik és a webalkalmazás kerül verziókezelésbe.
 # Az eredeti tananyag (diák, Hull-fejezetek, Excelek, házi feladatok) nem.
 /*
 !/.gitignore
 !/README.md
 !/summaries/
 !/summaries_src/
+!/app/
 !/docs/
 
 # build- és segédfájlok
-summaries_src/web/node_modules/
-summaries_src/web/dist/
+node_modules/
+app/src/generated/
+app/public/pdf/
+app/briefs/
+*.tsbuildinfo
 summaries_src/**/*.aux
 summaries_src/**/*.log
 summaries_src/**/*.out
@@ -21,3 +25,6 @@ summaries_src/**/*.xdv
 summaries_src/w*/w*.pdf
 summaries_src/**/*BRIEF*.md
 __pycache__/
+
+# a korábbi statikus oldal helyi maradványai
+summaries_src/web/

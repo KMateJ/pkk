@@ -1,0 +1,553 @@
+@use 'tokens' as *;
+
+// ---------- gombok ----------
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $s2;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: $r;
+  border: 1px solid transparent;
+  font-weight: 560;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .num {
+    font-weight: 400;
+    opacity: 0.8;
+  }
+}
+
+.btn-primary {
+  background: $accent;
+  color: $accent-ink;
+
+  &:hover:not(:disabled) {
+    background: #85bdf7;
+  }
+}
+
+.btn-secondary {
+  background: $surface-2;
+  border-color: $line-strong;
+  color: $text;
+
+  &:hover:not(:disabled) {
+    background: $surface-3;
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: $line;
+  color: $text-2;
+
+  &:hover:not(:disabled) {
+    background: $surface-2;
+    color: $text;
+  }
+}
+
+.btn-done {
+  background: rgba(79, 196, 143, 0.1);
+  border-color: rgba(79, 196, 143, 0.45);
+  color: $ok;
+}
+
+.btn-danger {
+  background: $bad;
+  color: #1c0b0e;
+}
+
+.btn-sm {
+  min-height: 34px;
+  padding: 6px 11px;
+  font-size: 0.86rem;
+}
+
+.btn-block {
+  width: 100%;
+  min-height: 50px;
+  box-shadow: 0 8px 24px rgba(8, 12, 18, 0.45);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: $r;
+  border: 1px solid transparent;
+  background: transparent;
+  color: $text-3;
+  cursor: pointer;
+
+  &:hover {
+    color: $bad;
+    border-color: $line;
+  }
+}
+
+// ---------- szegmentált választó ----------
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $r;
+
+  button {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: $r-sm;
+    background: transparent;
+    color: $text-2;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover:not(:disabled):not(.on) {
+      background: $surface-2;
+      color: $text;
+    }
+
+    &.on {
+      background: $surface-3;
+      color: $text;
+      box-shadow: inset 0 0 0 1px $line-strong;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  .seg-meta {
+    font-size: 0.78rem;
+    color: $text-3;
+  }
+}
+
+// ---------- listaválasztó ----------
+
+.choice-list {
+  @include card;
+  display: grid;
+  margin-top: $s2;
+  overflow: hidden;
+
+  @include wide {
+    &:not(.check) {
+      grid-template-columns: 1fr 1fr;
+
+      button:nth-child(odd) {
+        border-right: 1px solid $line;
+      }
+    }
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: $s3;
+    padding: 11px $s4;
+    border: 0;
+    border-bottom: 1px solid $line;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: $text-2;
+    font-size: 0.93rem;
+    min-height: 46px;
+
+    &:hover:not(:disabled) {
+      background: $surface-2;
+      color: $text;
+    }
+
+    &.on {
+      color: $text;
+      background: $accent-soft;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  .cl-mark {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid $line-strong;
+  }
+
+  button.on .cl-mark {
+    border: 5px solid $accent;
+  }
+
+  .cl-box {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid $line-strong;
+    color: $accent-ink;
+  }
+
+  button.on .cl-box {
+    background: $accent;
+    border-color: $accent;
+  }
+
+  .cl-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cl-desc {
+    display: block;
+    color: $text-3;
+    font-size: 0.84rem;
+    margin-top: 2px;
+  }
+
+  .cl-meta {
+    color: $text-3;
+    font-size: 0.82rem;
+  }
+}
+
+// ---------- kapcsoló ----------
+
+.toggle-row {
+  display: grid;
+  gap: $s3;
+  margin-top: $s4;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: $s3;
+  cursor: pointer;
+  color: $text-2;
+  font-size: 0.93rem;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .toggle-track {
+    flex: none;
+    width: 38px;
+    height: 22px;
+    border-radius: 11px;
+    background: $surface-3;
+    border: 1px solid $line-strong;
+    position: relative;
+    transition: background-color 0.15s;
+  }
+
+  .toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $text-3;
+    transition:
+      transform 0.15s,
+      background-color 0.15s;
+  }
+
+  input:checked + .toggle-track {
+    background: $accent;
+    border-color: $accent;
+
+    .toggle-thumb {
+      transform: translateX(16px);
+      background: $accent-ink;
+    }
+  }
+
+  input:focus-visible + .toggle-track {
+    @include focus-ring;
+  }
+}
+
+// ---------- önértékelő gombok ----------
+
+.grade-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $s2;
+
+  .grade {
+    @include grade-colors;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $s2;
+    min-height: 46px;
+    padding: 8px 10px;
+    border-radius: $r;
+    border: 1px solid $line-strong;
+    border-top: 3px solid var(--g);
+    background: $surface-2;
+    color: $text;
+    font-weight: 560;
+    font-size: 0.93rem;
+    cursor: pointer;
+
+    &:hover {
+      background: $surface-3;
+    }
+
+    &.on {
+      background: color-mix(in srgb, var(--g) 16%, #{$surface-2});
+      border-color: var(--g);
+    }
+  }
+}
+
+.sticky-actions .grade-buttons .grade {
+  min-height: 50px;
+  box-shadow: 0 8px 24px rgba(8, 12, 18, 0.45);
+}
+
+// ---------- párbeszédablak ----------
+
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: $s5;
+  border-radius: $r-lg;
+  border: 1px solid $line-strong;
+  background: $surface;
+  color: $text;
+
+  &::backdrop {
+    background: rgba(6, 10, 14, 0.6);
+  }
+
+  h2 {
+    font-size: 1.15rem;
+    margin-bottom: $s3;
+  }
+
+  .dialog-body {
+    color: $text-2;
+  }
+
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $s2;
+    margin-top: $s5;
+  }
+}
+
+// ---------- összesítő sáv ----------
+
+.stat-strip {
+  @include card;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 $s5;
+  overflow: hidden;
+
+  &.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  > div {
+    padding: $s3 $s4;
+    border-right: 1px solid $line;
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+
+  dt {
+    font-family: $font-mono;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-3;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+
+    &.ok {
+      color: $ok;
+    }
+
+    &.warn {
+      color: $warn;
+    }
+
+    &.bad {
+      color: $bad;
+    }
+  }
+
+  @include phone {
+    grid-template-columns: 1fr 1fr;
+
+    > div:nth-child(2) {
+      border-right: 0;
+    }
+
+    > div:nth-child(-n + 2) {
+      border-bottom: 1px solid $line;
+    }
+
+    &.three {
+      grid-template-columns: repeat(3, 1fr);
+
+      > div {
+        border-bottom: 0;
+        border-right: 1px solid $line;
+      }
+    }
+  }
+}
+
+// ---------- haladás sávok ----------
+
+.stack-bar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: $surface-3;
+
+  &.tall {
+    height: 14px;
+  }
+
+  span {
+    @include grade-colors;
+    background: var(--g);
+  }
+}
+
+.hp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px $s4;
+  margin-top: $s2;
+  font-size: 0.8rem;
+  color: $text-2;
+
+  .lg {
+    @include grade-colors;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    &::before {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--g);
+    }
+  }
+}
+
+.tr-grade {
+  @include grade-colors;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: $text-2;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--g, #{$line-strong});
+  }
+}
+
+.progress {
+  height: 3px;
+  background: $surface-3;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: $s3 0 $s5;
+
+  div {
+    height: 100%;
+    background: $accent;
+    transition: width 0.25s;
+  }
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: $s3;
+  padding: 10px $s4;
+  color: $text;
+  border-bottom: 1px solid $line;
+  font-size: 0.93rem;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  .icon {
+    color: $text-3;
+  }
+
+  &:hover {
+    background: $surface-2;
+
+    .icon {
+      color: $accent;
+    }
+  }
+}

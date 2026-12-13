@@ -1,0 +1,163 @@
+<section id="s9" data-title="Hitelkockázat, CDS" data-weeks="7. hét">
+<h2>9. tétel: Hitelkockázat, CDS</h2>
+<p class="lead">A hitelkockázat fogalma, mérése, az aktuáriusi szemlélet ismertetése. CDS bemutatása, árazása. Feltételes és feltétel nélküli csődvalószínűség, túlélési valószínűség.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>Fogalmak: hitelkockázat és csődkockázat, altípusok, default; kockázati tényezők (PD, LGD, EAD, diszkontráta), EL és UL.</li>
+<li>Mérés: a PD forrásai (historikus adatok, felárak, strukturális modellek), valós és kockázatsemleges PD.</li>
+<li>Feltétel nélküli és feltételes PD, túlélési valószínűség, intenzitás – levezetés, példák.</li>
+<li>Aktuáriusi szemlélet: kockázatos kötvény árazása, felár ≈ PD · LGD, \(\bar\lambda\approx s/(1-R)\), zérókupon-képlet.</li>
+<li>CDS: szereplők, fogalmak, elszámolás, kapcsolat a kötvényhozam-felárral.</li>
+<li>CDS árazása: díjláb = védelmi láb, feltevések, táblázatos számítás.</li>
+<li>Feladatok: egyperiódusos kockázatos kötvény (85,96 / 84,26), ötéves CDS (\(s\approx 1{,}24\%\)).</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a hitelkockázat? Miben különbözik a csődkockázattól, és mik a kockázati tényezői?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A hitelkockázat a szerződéses partnerek nem (vagy nem a szerződési feltételek szerinti) teljesítéséből eredő, a jövedelmezőséget és a tőkehelyzetet érintő veszteségek veszélye (MNB). A <em>csődkockázat</em> (default risk) szűkebb: annak valószínűsége, hogy az adós nem tudja teljesen megfizetni tartozását. A hitelkockázat ennél tágabb: az adós piac által érzékelt csődvalószínűségének menet közbeni változását is tartalmazza, amely a minősítést, a felárat és így az eszköz értékét is megváltoztatja.</p>
+<ul>
+<li><strong>Altípusok</strong> (MNB 14/2021.): hitelezési kockázat; partnerkockázat (a jellemzően derivatív ügylet partnere a végső elszámolás előtt nem teljesít); kibocsátói kockázat (a hitelminőség romlása miatti értékcsökkenés is); elszámolási kockázat (a bank teljesít, de nem kapja meg az ellenértéket).</li>
+<li><strong>Default:</strong> értékpapírnál, derivatívánál a fizetés elmarad a határidőben (pl. 30 napos türelmi idő után); hitelszerződésnél a bázeli definíció szerint lazább (pl. 90 napos késedelem).</li>
+<li><strong>Négy tényező:</strong> PD, LGD \((=1-R)\), EAD és a diszkontráta (a veszteség jelenértékéhez), valamint köztük a korrelációs struktúra.</li>
+</ul>
+<p>\[ \mathrm{EL}=\mathrm{PD}\cdot\mathrm{LGD}\cdot\mathrm{EAD} \]</p>
+<p>Az EL-t a bank az árazásba (kamatfelár) építi és céltartalékkal fedezi; a tőke a nem várt veszteséget (UL) fedezi. A megtérülés a szenioritástól függ (Moody's 1983–2021: első zálogjogú kötvény 54,6%, fedezetlen elsőbbségi 38,0%, junior alárendelt 22,3%), és negatívan korrelál a csődrátával.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan mérjük a hitelkockázatot? Milyen forrásokból becsülhető a PD, és mi a különbség a valós és a kockázatsemleges PD között?</summary>
+<div class="a">
+<p><strong>Mérőszámok:</strong> EL; UL és hitelkockázati VaR (pl. az IRB 1 éves, 99,9%-os VaR-ja, CreditMetrics); szabályozói tőke sztenderd vagy IRB módszerrel. Mindegyikhez PD kell, amelynek három forrása van:</p>
+<ol>
+<li><strong>Historikus adatok:</strong> a hitelminősítők kumulatív csődráta-táblái (S&amp;P 1981–2020: BBB 0,16% 1 éven, 0,43% 2 éven belül) → <em>valós világbeli</em> PD. Jó minősítésnél az éves PD az idővel nő, rossznál csökken (CCC/C: 28,30; 10,03; 5,09; 2,94% az 1–4. évre).</li>
+<li><strong>Kamatfelárak</strong> (kötvényhozam-felár, CDS-spread; aktuáriusi szemlélet) → <em>kockázatsemleges</em> PD.</li>
+<li><strong>Strukturális modellek</strong> (Merton, KMV): részvényárakból, opcióárazással.</li>
+</ol>
+<p><strong>Valós vs. kockázatsemleges PD.</strong> A felárakból kapott PD jóval nagyobb, és a különbség a minősítés romlásával nő. Okai: (1) a vállalati kötvények illikvidek; (2) a kereskedők szubjektív PD-je magasabb lehet; (3) <em>legfontosabb</em>: a kötvények nem függetlenül mennek csődbe, a csődráták évről évre ingadoznak – ez nem diverzifikálható szisztematikus kockázat, amiért kockázati prémium jár; (4) a kötvényhozamok ferdék, korlátos felértékkel, így az egyedi kockázat is nehezen diverzifikálható.</p>
+<p><strong>Használat:</strong> kockázatsemleges PD a hiteltermékek árazásához és a csődköltség jelenértékéhez; valós PD a hitel-VaR-hoz és a forgatókönyv-elemzéshez.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a feltételes és a feltétel nélküli csődvalószínűség, a túlélési valószínűség és az intenzitás? Vezesse le a túlélési függvényt!</summary>
+<div class="a">
+<p>\(Q(t)\): kumulatív csődvalószínűség \(t\)-ig; \(V(t)=1-Q(t)\): túlélési valószínűség. A \((t_1,t_2]\) időszakra:</p>
+<p>\[ \underbrace{Q(t_2)-Q(t_1)=V(t_1)-V(t_2)}_{\text{feltétel nélküli PD}},\qquad \underbrace{\frac{Q(t_2)-Q(t_1)}{V(t_1)}=1-\frac{V(t_2)}{V(t_1)}}_{\text{feltételes PD}} \]</p>
+<p>A feltétel nélküli PD a 0. időpontból nézve adja a csőd valószínűségét az adott időszakban; a feltételes PD azt is feltételezi, hogy \(t_1\)-ig nem volt csőd (feltételes = feltétel nélküli / túlélés).</p>
+<p><strong>Intenzitás</strong> (hazard rate, default intensity) \(\lambda(t)\): \(\lambda(t)\,\Delta t\) a \((t,t+\Delta t]\) időszakbeli csőd valószínűsége, feltéve, hogy \(t\)-ig nem volt csőd. Levezetés:</p>
+<p>\[ V(t)-V(t+\Delta t)=\lambda(t)\,\Delta t\,V(t)\ \Rightarrow\ \frac{dV(t)}{dt}=-\lambda(t)\,V(t)\ \Rightarrow\ V(t)=e^{-\int_0^t\lambda(\tau)\,d\tau}=e^{-\bar\lambda(t)\,t},\qquad Q(t)=1-e^{-\bar\lambda(t)\,t} \]</p>
+<p>\(\bar\lambda(t)\): az átlagos intenzitás 0 és \(t\) között. Diszkrét esetben, évi állandó \(p\) feltételes PD-vel: \(V(n)=(1-p)^n\), az \(n\)-edik év feltétel nélküli PD-je \(q_n=p\,(1-p)^{n-1}\).</p>
+<ul>
+<li><strong>Példa (S&amp;P, CCC/C):</strong> kumulatív PD 2 évre 38,33%, 3 évre 43,42%; a 3. év feltétel nélküli PD-je 5,09%, a 2. év végéig a túlélés 61,67%, így a 3. év feltételes PD-je 5,09 / 61,67 = 8,25%.</li>
+<li><strong>Példa (\(\lambda=1{,}5\%\) állandó):</strong> \(Q(3)=1-e^{-0{,}045}=4{,}40\%\), \(Q(4)=1-e^{-0{,}06}=5{,}82\%\); a 4. év feltétel nélküli PD-je 1,42%, feltételes PD-je 1,42 / 95,60 = 1,49%.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi az aktuáriusi szemlélet? Hogyan árazunk kockázatos kötvényt, és hogyan becsülünk PD-t a felárból?</summary>
+<div class="a">
+<p class="def"><strong>Aktuáriusi szemlélet.</strong> A csődvalószínűséget a kockázatos kötvények hozamgörbéiből (a kockázatmentes hozam fölötti felárból) vagy a CDS-díjból vezeti le (pl. Hull–White-modell): a felár a várható csődveszteség „biztosítási díja”, amely a PD, az LGD, az EAD, a diszkontráta és a köztük lévő korreláció eredője.</p>
+<p><strong>Kockázatos kötvény árazása:</strong> (a) a kockázatsemleges PD becslése, (b) a várható kifizetés kiszámítása, (c) diszkontálás a kockázatmentes hozammal.</p>
+<p>\[ \mathrm{PV}(\text{hitelveszteség})=\mathrm{PV}(\mathrm{PD}\cdot\mathrm{LGD}\cdot\mathrm{EAD})=B^{*}-B=\text{a hitelbiztosítás (CDS) elméleti díja} \]</p>
+<ul>
+<li><strong>Felár és intenzitás:</strong> \(\Delta t\) alatt a várható veszteség a névérték \(\lambda\,\Delta t\,(1-R)\)-szerese, ezt a felár fizeti meg: \(s\,\Delta t=\lambda\,\Delta t\,(1-R)\), így \(\bar\lambda(T)\approx\dfrac{s(T)}{1-R}\) – ez egyben az átlagos éves PD becslése. 1 éves CDS-re \(\mathrm{PD}=s/\mathrm{LGD}\).</li>
+<li><strong>Zérókupon</strong> (megtérülés lejáratkor, a névérték \(R\)-szerese): \(B=B^{*}\big[(1-Q)+Q\,R\big]=B^{*}\big[1-Q\,(1-R)\big]\). \(B=100\,e^{-yT}\), \(B^{*}=100\,e^{-rT}\) behelyettesítésével:
+\[ Q=\frac{1-e^{-(y-r)T}}{1-R} \]
+Pl. \(y=5{,}5\%\), \(r=5\%\), \(T=5\), \(R=0\): \(Q=2{,}47\%\) (5 évre); \(R=40\%\)-nál 4,12%.</li>
+<li><strong>Lejárati szerkezet</strong> (bootstrap): 3, 5, 10 éves CDS-felár 50, 60, 100 bp, \(R=60\%\) → \(\bar\lambda\) = 1,25%, 1,5%, 2,5%; a 3–5. év között \((5\cdot 1{,}5-3\cdot 1{,}25)/2=1{,}875\%\).</li>
+<li><strong>Pontosabb számítás</strong> (Hull): 5 éves, 6%-os féléves kuponú kötvény, \(y=7\%\), \(r=5\%\): \(B^{*}-B=104{,}09-95{,}34=8{,}75\). Évi \(Q\) feltétel nélküli PD, csőd az évek közepén, \(R=40\): \(\sum_t Q\,(B_t^{*}-40)\,e^{-rt}=288{,}48\,Q=8{,}75\) → \(Q=3{,}03\%\).</li>
+</ul>
+<p class="note">Tipp: a felárból kapott PD kockázatsemleges; a felár elvileg folytonos kamatozással értendő.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a CDS-t: szereplők, fogalmak, elszámolás, kapcsolat a kötvényhozammal!</summary>
+<div class="a">
+<p class="def"><strong>CDS</strong> (credit default swap): egy meghatározott adós (referenciaegység) csődkockázata ellen védelmet nyújtó megállapodás. A <em>védelem vevője</em> a lejáratig vagy a hiteleseményig rendszeres díjat fizet (CDS-spread: évi díj a névérték százalékában, jellemzően negyedévente utólag); a <em>védelem eladója</em> hitelesemény esetén \(N\cdot(1-R)\) összeget fizet.</p>
+<ul>
+<li><strong>Fogalmak:</strong> referenciaegység (reference entity); hitelesemény (credit event: fizetés elmaradása, adósság-átstrukturálás, csőd); névérték; legolcsóbban szállítható kötvény (cheapest-to-deliver: több azonos szenioritású kötvény szállítható, a vevő a legolcsóbbat választja); megtérülési ráta (a kötvény csőd utáni értéke a névérték százalékában). Csődkor a vevő még megfizeti az időarányos díjat.</li>
+<li><strong>Elszámolás:</strong> fizikai (a vevő névértéken eladhatja a referenciaegység kötvényeit) vagy egyre inkább pénzbeli (aukció határozza meg a CTD-kötvény értékét).</li>
+<li><strong>Szerepe:</strong> a hitelkockázat a piaci kockázathoz hasonlóan kereskedhető, harmadik félre átruházható, diverzifikálható; indexek: CDX NA IG, iTraxx Europe (125 befektetési kategóriájú cég, egyenlő súllyal; egy csőd után a díj 1/125-dal csökken).</li>
+<li><strong>CDS és kötvényhozam:</strong> \(n\) éves par vállalati kötvény + \(n\) éves CDS-védelem ≈ kockázatmentes kötvény, ezért CDS-spread ≈ kötvényhozam − kockázatmentes hozam. Pl. 6%-os kötvény + 100 bp CDS ≈ 5%; ha a kockázatmentes hozam 4,5%, kötvényvétel + védelemvásárlás, ha 5,5%, kötvény short + védelemeladás az arbitrázs. A CDS–kötvény bázis (a két felár különbsége) likviditás, partnerkockázat, CTD-opció stb. miatt nem nulla.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan árazzuk a CDS-t? Milyen feltevésekre épül a számítás?</summary>
+<div class="a">
+<p><strong>Elv:</strong> a díjláb (a vevő fizetései) várható jelenértéke egyenlő a védelmi láb (az eladó kifizetése) várható jelenértékével, kockázatsemleges PD-kkel és kockázatmentes diszkontálással. A spread az az \(s\), amely mellett a CDS értéke a kötéskor nulla.</p>
+<p><strong>Feltevések</strong> (szeminárium, Hull K függelék): névérték 1; díjfizetés évente, az év végén; csőd csak az év közepén; csődkor a vevő fél évi időarányos díjat fizet; állandó \(R\); vízszintes kockázatmentes (log)hozamgörbe \(r\)-nél.</p>
+<p>\[ s\cdot\Big[\underbrace{\sum_{i=1}^{n}V(t_i)\,e^{-rt_i}}_{\text{díjfizetések}}+\underbrace{\sum_{i=1}^{n}q_i\cdot\tfrac12\,e^{-r(t_i-0{,}5)}}_{\text{időarányos díj csődkor}}\Big]=\underbrace{\sum_{i=1}^{n}q_i\,(1-R)\,e^{-r(t_i-0{,}5)}}_{\text{várható csődkifizetés}} \]</p>
+<p>\(q_i=V(t_{i-1})-V(t_i)\): az \(i\)-edik év feltétel nélküli PD-je; \(V(t_i)\): túlélési valószínűség az \(i\)-edik év végéig – a díj csak túlélés esetén esedékes, ezért ezzel súlyozzuk; \(t_i-0{,}5\): a csőd időpontja. Ellenőrzés: \(s\approx\bar\lambda\,(1-R)\).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: 1 éves zérókupon-kötvény (névérték 100), r = 10%, PD = 5%, LGD = 100%, hasonló kockázatú befektetések elvárt hozama 12% – árak, hozamok, kockázatsemleges PD, a hitelbiztosítás díja</summary>
+<div class="a">
+<p><strong>Adatok</strong> (7. szeminárium, 1. feladat; folytonos hozamok).</p>
+<ol>
+<li><strong>Kockázatmentes kötvény:</strong> \(B^{*}=100\,e^{-0{,}10}=90{,}48\).</li>
+<li><strong>Diverzifikálható csődkockázat</strong> (hitelbéta = 0, elvárt hozam = \(r\)): várható kifizetés \(0{,}95\cdot 100+0{,}05\cdot 0=95\); \(B=95\,e^{-0{,}10}=85{,}96\). Jegyzett (ígért) hozam: \(\ln(100/85{,}96)=15{,}13\%\) – csak csőd nélkül teljesül; várható hozam \(\ln(95/85{,}96)=10\%\).</li>
+<li><strong>Nem diverzifikálható csődkockázat</strong> (hitelbéta &gt; 0): \(B=95\,e^{-0{,}12}=84{,}26\); hozamgörbepont \(\ln(100/84{,}26)=17{,}13\%\), várható hozam 12%.</li>
+<li><strong>Kockázatsemleges PD</strong> a c) árból: \(100\,(1-q)\,e^{-0{,}10}=84{,}26\ \Rightarrow\ q=1-84{,}26\,e^{0{,}10}/100=6{,}88\%\gt 5\%\).</li>
+<li><strong>Hitelbiztosítás</strong> legfeljebb \(B^{*}-B\): 90,48 − 85,96 = 4,52 (diverzifikálható), illetve 90,48 − 84,26 = 6,23 (nem diverzifikálható eset).</li>
+<li><strong>Kapcsolódó (2. feladat):</strong> 1 éves CDS, 400 bp díj a periódus végén, \(R=25\%\): \(\mathrm{PD}=0{,}04/0{,}75=5{,}33\%\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> Árak: 90,48 / 85,96 / 84,26; hozamgörbepont 15,1%, illetve 17,1%; kockázatsemleges PD 6,88% a valós 5% helyett – kockázatmentes, tehát alacsonyabb hozammal diszkontálva csak nagyobb PD adja ugyanazt a piaci árat. A CDS elméleti díja 4,52, illetve 6,23.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: 5 éves CDS árazása – évi 2% feltételes PD, r = 5%, R = 40%, éves díjfizetés az év végén, csőd az év közepén</summary>
+<div class="a">
+<p><strong>Adatok</strong> (7. szeminárium, 3. feladat; Hull K függelék), névérték 1.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Év</th><th>Feltétel nélküli \(q_i\)</th><th>Túlélés \(V(t_i)\)</th><th>Díj PV (× s)</th><th>Időarányos díj PV (× s)</th><th>Csődkifizetés PV</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0,0200</td><td>0,9800</td><td>0,9322</td><td>0,0098</td><td>0,0117</td></tr>
+<tr><td>2</td><td>0,0196</td><td>0,9604</td><td>0,8690</td><td>0,0091</td><td>0,0109</td></tr>
+<tr><td>3</td><td>0,0192</td><td>0,9412</td><td>0,8101</td><td>0,0085</td><td>0,0102</td></tr>
+<tr><td>4</td><td>0,0188</td><td>0,9224</td><td>0,7552</td><td>0,0079</td><td>0,0095</td></tr>
+<tr><td>5</td><td>0,0184</td><td>0,9039</td><td>0,7040</td><td>0,0074</td><td>0,0088</td></tr>
+<tr><td>Σ</td><td></td><td></td><td>4,0704</td><td>0,0426</td><td>0,0511</td></tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li><strong>PD-k:</strong> \(V(t_i)=0{,}98^{\,i}\); \(q_i=0{,}02\cdot V(t_{i-1})\) (pl. \(q_2=0{,}02\cdot 0{,}98=0{,}0196\)). Ellenőrzés: \(\sum q_i+V(5)=1\).</li>
+<li><strong>Díjfizetések:</strong> \(V(t_i)\,e^{-0{,}05\,t_i}\), pl. 1. év \(0{,}98\cdot 0{,}9512=0{,}9322\).</li>
+<li><strong>Időarányos díj csődkor:</strong> \(q_i\cdot 0{,}5\cdot e^{-0{,}05(t_i-0{,}5)}\), pl. \(0{,}02\cdot 0{,}5\cdot 0{,}9753=0{,}0098\).</li>
+<li><strong>Csődkifizetés:</strong> \(q_i\cdot(1-0{,}4)\cdot e^{-0{,}05(t_i-0{,}5)}\), pl. \(0{,}02\cdot 0{,}6\cdot 0{,}9753=0{,}0117\).</li>
+<li><strong>Spread:</strong> \(s\cdot(4{,}0704+0{,}0426)=0{,}0511\Rightarrow s=1{,}24\%\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(s\approx 1{,}24\%\) (124 bp) évente a névértékre. Ellenőrzés: \(s/(1-R)=1{,}24\%/0{,}6=2{,}07\%\approx\) a 2%-os éves feltételes PD (intenzitás).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Milyen pénzáramok vannak egy CDS-ben csőd esetén?</strong> 8. handout gyakorló feladata: 10 éves, 300 M$ névértékű CDS, 60 bp féléves díjfizetéssel, csőd 4 év 2 hónap után, \(R=40\%\): a vevő félévente 0,9 M$-t fizet (0,5–4,0 év, 8 alkalommal), csődkor 2 havi időarányos díjat, 0,3 M$-t; az eladó pénzbeli elszámolással 300 · 0,6 = 180 M$-t fizet; utána nincs több díj.</li>
+<li><strong>Mi a különbség a feltételes PD és az intenzitás között?</strong> Az intenzitás a pillanatnyi (egységnyi időre vetített) feltételes PD; véges időszakra a feltételes PD \(1-e^{-\int\lambda}\), kis \(\lambda\)-nál közel \(\lambda\cdot\Delta t\).</li>
+<li><strong>Miért nagyobb a kockázatsemleges PD a valósnál?</strong> Főként a nem diverzifikálható (szisztematikus) csődkockázat prémiuma miatt, továbbá az illikviditás és a ferde hozameloszlás miatt; a piaci ár mögött magasabb diszkontráta áll, amit a kockázatsemleges világ nagyobb PD-vel ad vissza.</li>
+<li><strong>Miért nem pontosan egyenlő a CDS-spread a kötvényfelárral?</strong> CDS–kötvény bázis: likviditás, a védelem eladójának partnerkockázata, CTD-opció; a CDS-ből implikált kockázatmentes kamat az államkötvényhozamnál magasabb (kb. AA-s hitelfelvételi kamat).</li>
+<li><strong>Mennyit érhet a hitelbiztosítás?</strong> Legfeljebb a kockázatmentes és a kockázatos kötvény árának különbségét (\(B^{*}-B\)); a valóságban ettől likviditás és partnerkockázat miatt eltérhet.</li>
+<li><strong>Hogyan függ össze a CDS-spread és az intenzitás?</strong> \(s\approx\bar\lambda\,(1-R)\); pl. 400 bp és \(R=25\%\) mellett \(\bar\lambda\approx 5{,}33\%\).</li>
+<li><strong>Mire használjuk a túlélési valószínűségeket a CDS-árazásban?</strong> A díj csak addig jár, amíg nincs csőd, ezért a díjfizetéseket a túlélési valószínűséggel, a csődkifizetést és az időarányos díjat a feltétel nélküli PD-vel súlyozzuk.</li>
+</ul>
+</div>
+</details>
+</section>

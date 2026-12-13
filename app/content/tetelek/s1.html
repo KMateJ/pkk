@@ -1,0 +1,185 @@
+<section id="s1" data-title="GBM, Cholesky, bootstrap" data-weeks="1–2., 10. hét">
+<h2>1. tétel: Kockázat, GBM, Cholesky, bootstrap</h2>
+<p class="lead">Kockázat vs. bizonytalanság. Árfolyam és hozam, mint sztochasztikus folyamat. Több kockázati faktor, Cholesky dekompozíció, korrelált változók modellezése, bootstrap.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>Kockázat és bizonytalanság (knighti megkülönböztetés); a kockázatmérés mindig egy feltételezett vagy becsült eloszlásra épül.</li>
+<li>Hozamfogalmak: effektív hozam és loghozam, additivitásuk.</li>
+<li>Az árfolyam mint sztochasztikus folyamat: Wiener-folyamat, geometriai Brown-mozgás (GBM), az Itô-lemmából a loghozam normális, az árfolyam lognormális eloszlása; momentumok, kvantilis.</li>
+<li>A modell feltevései, időbeli aggregáció (\(\mu T\), \(\sigma\sqrt{T}\)), korlátok (vastag farok, autokorreláció).</li>
+<li>Több kockázati faktor: együttes eloszlás, kovarianciamátrix; mikor elég az analitikus képlet, mikor kell szimuláció.</li>
+<li>Korrelált normális változók előállítása Cholesky-felbontással (2 és \(n\) változó), a Monte Carlo-szimuláció lépései.</li>
+<li>Bootstrap: eloszlásfeltevés nélküli szimuláció egész napok (hónapok) visszatevéses húzásával; a VaR konfidenciaintervalluma.</li>
+<li>Szemináriumi alkalmazások: GBM-kvantilis, CFaR-szimuláció Cholesky-val, EaR bootstrap-pel.</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a különbség a kockázat és a bizonytalanság között? Mi következik ebből a kockázatmérésre?</summary>
+<div class="a">
+<p class="def"><strong>Kockázat:</strong> ismert valószínűségeloszlással rendelkező véletlen jövőbeli esemény. <strong>Bizonytalanság:</strong> a lehetséges kimenetek valószínűségeloszlása nem ismert (knighti megkülönböztetés), ezért közvetlenül nem számszerűsíthető.</p>
+<ul>
+<li>Kockázati mértéket (szórás, VaR, ES) csak eloszlásra lehet számolni: a kockázati mérték a veszteség mint valószínűségi változó eloszlását jellemző mérőszám.</li>
+<li>A gyakorlatban az eloszlást „ismertnek tekintjük”: (a) eloszlástípust feltételezünk (pl. normális loghozam) és paramétereit a múltból becsüljük – analitikus és Monte Carlo-módszer; (b) a múltbeli adatok empirikus eloszlását használjuk – historikus módszer, bootstrap.</li>
+<li>A bizonytalanság modellkockázatként marad meg: rossz eloszlástípus (vastag farok), paraméterbecslési hiba, a múlt nem ismétlődik (strukturális törés, válság).</li>
+<li>Ezért szerepel a VaR definíciójában a „normál piaci körülmények” kitétel, és ezért egészíti ki a mérést stresszteszt és stresszelt VaR.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be az árfolyamot mint sztochasztikus folyamatot! Vezesse le a loghozam eloszlását a geometriai Brown-mozgásból!</summary>
+<div class="a">
+<p><strong>Hozamok.</strong> Effektív hozam \(r_t=S_t/S_{t-1}-1\), loghozam \(y_t=\ln(S_t/S_{t-1})=\ln(1+r_t)\). A loghozam időben additív (\(\ln(S_T/S_0)=\sum_t y_t\)), az effektív hozam portfólión belül (súlyozott átlag); kis hozamokra \(r\approx y\).</p>
+<p><strong>Wiener-folyamat:</strong> \(\Delta w=\varepsilon\sqrt{\Delta t}\), \(\varepsilon\sim N(0,1)\), független növekményekkel, így \(E(\Delta w)=0\), \(\mathrm{Var}(\Delta w)=\Delta t\). <strong>GBM:</strong></p>
+<p>\[ dS=\mu S\,dt+\sigma S\,dw \]</p>
+<p>\(\mu\): várható hozam (évi, folytonos), \(\sigma\): volatilitás (évi). Az árfolyam relatív változása normális, a sodródás és a szórás az árfolyammal arányos.</p>
+<p><strong>Levezetés (Itô-lemma).</strong> Ha \(G=G(S,t)\), akkor</p>
+<p>\[ dG=\left(\frac{\partial G}{\partial S}\mu S+\frac{\partial G}{\partial t}+\frac12\frac{\partial^2 G}{\partial S^2}\sigma^2S^2\right)dt+\frac{\partial G}{\partial S}\sigma S\,dw . \]</p>
+<p>\(Y=\ln S\) esetén \(\partial Y/\partial S=1/S\), \(\partial^2 Y/\partial S^2=-1/S^2\), \(\partial Y/\partial t=0\), ezért</p>
+<p>\[ dY=\left(\mu-\frac{\sigma^2}{2}\right)dt+\sigma\,dw,\qquad \Delta Y=\left(\mu-\frac{\sigma^2}{2}\right)\Delta t+\sigma\,\Delta w . \]</p>
+<p>A jobb oldal állandó együtthatós, ezért a \(t\) időtávú loghozam normális:</p>
+<p>\[ y=\ln\frac{S_t}{S_0}\sim N\!\left(\left(\mu-\tfrac12\sigma^2\right)t;\ \sigma\sqrt{t}\right),\qquad S_t=S_0e^{y},\qquad E(S_t)=S_0e^{\mu t},\qquad \sigma(S_t)=S_0e^{\mu t}\sqrt{e^{\sigma^2t}-1} \]</p>
+<p>(\(N(m;s)\)-ben a második paraméter a szórás.) Az árfolyam lognormális, nem lehet negatív. \(E(S_t)\) a lognormális várható értékéből jön: \(E(e^y)=e^{m+s^2/2}=e^{\mu t}\). A \(-\sigma^2/2\) tag miatt a loghozam várható értéke kisebb \(\mu\)-nél (az árfolyam mediánja \(S_0e^{(\mu-\sigma^2/2)t}\) a várható érték alatt van).</p>
+<p><strong>Kvantilis:</strong> az exponenciális függvény monoton, ezért \(S_t\) \((1-\alpha)\)-kvantilise \(S^*=S_0\exp\left[(\mu-\sigma^2/2)t+N^{-1}(1-\alpha)\,\sigma\sqrt{t}\right]\); ez a részvény- és az egzakt opció-VaR alapja.</p>
+<p class="note">Tipp: a képletgyűjtemény a \(dS\), \(dY\), \(\Delta Y\) alakot adja; a levezetésnél azt kell megmutatni, honnan jön a \(-\sigma^2/2\) tag (a másodrendű Itô-tag).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen feltevésekre épül a modell? Hogyan aggregálódik a hozam időben, és hol vannak a modell korlátai?</summary>
+<div class="a">
+<p><strong>Feltevések</strong> (analitikus módszerek, előadás):</p>
+<ul>
+<li>a kockázati tényező (a napi hozam) állandó, analitikusan felírható eloszlású;</li>
+<li>a megfigyelt múltbeli hozamok ennek az eloszlásnak a realizációi (véletlen minta);</li>
+<li>a napi hozamok függetlenek (hatékony piacok) és azonos eloszlásúak, így belőlük az eloszlás visszabecsülhető;</li>
+<li>a normális eloszlást a centrális határeloszlás-tétel indokolja (sok kis, független hatás összege).</li>
+</ul>
+<p><strong>Időbeli aggregáció:</strong> \(E(X_1+X_2)=E(X_1)+E(X_2)\), \(V(X_1+X_2)=V(X_1)+V(X_2)+2\,\mathrm{cov}(X_1,X_2)\). Független, azonos eloszlású napi hozamokra \(\mu_T=\mu T\), \(\sigma_T=\sigma\sqrt{T}\): évi 12% / 20% mellett negyedévre 3% / 10%, egy napra (\(T=1/252\)) 0,048% / 1,3%. Rövid távon a várható hozam a szóráshoz képest elhanyagolható (gyakori a \(\mu=0\) feltevés), és egy napra a normális és a lognormális feltevés gyakorlatilag azonos.</p>
+<p><strong>Korlátok:</strong></p>
+<ul>
+<li><em>Vastag farok:</em> a tényleges extrém hozamok gyakoribbak a normálisnál (a szemináriumi MOL–OTP–Richter adatokon a historikus VaR nagyobb a delta-normálnál).</li>
+<li><em>Nem azonos eloszlás:</em> a volatilitás időben változik (nyugodt és válságos időszakok).</li>
+<li><em>Autokorreláció:</em> elsőrendű \(\rho\) esetén \(\sqrt{T}\) helyett \(\sqrt{T+2(T-1)\rho+2(T-2)\rho^2+\dots+2\rho^{T-1}}\); pozitív \(\rho\)-nál a \(\sqrt{T}\)-szabály alulbecsül.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan kezeljük a több kockázati faktort? Mikor elég az analitikus képlet, és mikor kell szimuláció?</summary>
+<div class="a">
+<p class="def"><strong>Lényeg.</strong> Több tényezőnél (részvények, hozamgörbe-pontok, devizaárfolyam és kamatláb) a tényezők <em>együttes</em> eloszlását kell modellezni. Többváltozós normális eloszlást a \(\boldsymbol\mu\) várhatóérték-vektor és a \(C\) kovarianciamátrix teljesen leír: \(C_{ij}=\rho_{ij}\sigma_i\sigma_j\), \(C=\mathrm{diag}(\boldsymbol\sigma)\,R\,\mathrm{diag}(\boldsymbol\sigma)\) (\(R\): korrelációs mátrix).</p>
+<ul>
+<li><strong>Lineáris pozíció, normális tényezők:</strong> \(\Delta P=\sum_i\delta_i\Delta x_i\) is normális, \(\sigma_P^2=\boldsymbol\delta^{\mathsf T}C\boldsymbol\delta\) – zárt képlet, nem kell szimulálni (delta-normál módszer).</li>
+<li><strong>Nemlineáris pozíció</strong> (opció, pénzáramlás mint az árfolyam reciproka), <strong>útfüggő kifizetés</strong> vagy <strong>nem normális eloszlás:</strong> a P/L eloszlása nem írható fel zártan, ezért korrelált tényezőpályákat szimulálunk és minden pályán teljesen újraértékelünk.</li>
+<li>Két szimulációs út: <em>Monte Carlo</em> (feltételezett eloszlásból, a korrelációt Cholesky-felbontás viszi be) és <em>bootstrap</em> (a historikus együttes változások visszatevéses húzása, a korreláció automatikusan megmarad).</li>
+<li>A becsült kovarianciamátrixnak szimmetrikusnak és pozitív definitnek kell lennie; a szemináriumon mintakovarianciával (KOVARIANCIA.M) becsüljük.</li>
+<li>Normálison kívül többváltozós \(t\)-eloszlás vagy kopula (empirikus peremeloszlásokkal) is használható (Hull).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a Cholesky-dekompozíció? Vezesse le, hogyan állíthatók elő vele korrelált normális változók két és \(n\) változó esetén!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A Cholesky-dekompozíció egy szimmetrikus, pozitív definit mátrixot két háromszögmátrix szorzatára bont úgy, hogy a két háromszögmátrix egymás transzponáltja: \(C=LL^{\mathsf T}\), \(L\) alsó háromszögmátrix.</p>
+<p><strong>Miért működik?</strong> Legyen \(\mathbf u\sim N(\mathbf 0,I)\) független standard normális változók vektora és \(\mathbf x=\boldsymbol\mu+L\mathbf u\). Ekkor</p>
+<p>\[ E(\mathbf x)=\boldsymbol\mu,\qquad \mathrm{Cov}(\mathbf x)=E\left[L\mathbf u\mathbf u^{\mathsf T}L^{\mathsf T}\right]=L\,I\,L^{\mathsf T}=C, \]</p>
+<p>és normálisok lineáris kombinációja normális, tehát \(\mathbf x\sim N(\boldsymbol\mu,C)\).</p>
+<p><strong>Két változó</strong> (korrelációs mátrixra, képletgyűjtemény): \(u_1,u_2\sim N(0,1)\) függetlenek,</p>
+<p>\[ x_1=u_1,\qquad x_2=\rho\,u_1+\sqrt{1-\rho^2}\,u_2,\qquad L=\begin{pmatrix}1&amp;0\\ \rho&amp;\sqrt{1-\rho^2}\end{pmatrix} \]</p>
+<p>Ellenőrzés: \(\mathrm{Var}(x_2)=\rho^2+(1-\rho^2)=1\), \(\mathrm{Cov}(x_1,x_2)=\rho\,\mathrm{Var}(u_1)=\rho\). A tényleges hozamot skálázással kapjuk: \(\Delta x_i=m_i+s_i\,x_i\) (\(m_i\), \(s_i\): az időtávra vett várható érték és szórás).</p>
+<p><strong>\(n\) változó:</strong> oszloponként balról jobbra (\(l_{11}=\sqrt{c_{11}}\), \(l_{i1}=c_{i1}/l_{11}\)):</p>
+<p>\[ l_{jj}=\sqrt{c_{jj}-\sum_{k=1}^{j-1}l_{jk}^2},\qquad l_{ij}=\frac{1}{l_{jj}}\left(c_{ij}-\sum_{k=1}^{j-1}l_{ik}l_{jk}\right),\quad i\gt j . \]</p>
+<p>Példa (saját számítás a 3. szeminárium hozamgörbe-korrelációival):</p>
+<p>\[ R=\begin{pmatrix}1&amp;-0{,}1&amp;0{,}2\\-0{,}1&amp;1&amp;0{,}4\\0{,}2&amp;0{,}4&amp;1\end{pmatrix},\qquad L=\begin{pmatrix}1&amp;0&amp;0\\-0{,}1&amp;0{,}9950&amp;0\\0{,}2&amp;0{,}4221&amp;0{,}8842\end{pmatrix} \]</p>
+<p>(\(l_{22}=\sqrt{1-0{,}01}\), \(l_{32}=(0{,}4-0{,}2\cdot(-0{,}1))/0{,}9950\), \(l_{33}=\sqrt{1-0{,}2^2-0{,}4221^2}\)).</p>
+<p><strong>Monte Carlo lépései:</strong> (1) a mai pozíció értékelése; (2) független \(N(0,1)\) számok, korrelálás \(L\)-lel, skálázás; (3) a piaci változók értéke az időtáv végén (pályánként); (4) teljes újraértékelés, \(\Delta P\); (5) sok (pl. 1000) ismétlés, a VaR a szimulált eloszlás kvantilise.</p>
+<p class="note">Ha a mátrix nem pozitív definit (pl. eltérő időszakokból becsült korrelációk), a gyök alatt negatív szám adódik: a felbontás nem létezik, a korrelációs becslés inkonzisztens.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a bootstrap módszer? Mutassa be a lépéseit, feltevéseit és felhasználását!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A bootstrap (historikus szimuláció) visszatevéses mintavétel a historikus adatokból, eloszlásfeltevés nélkül: a jövőbeli tényezőváltozásokat a múltban megfigyelt változások közül húzzuk.</p>
+<ol>
+<li>A kockázati tényezők historikus változásainak (hozamvektorainak) idősora, \(n\) megfigyelés (nap, hónap).</li>
+<li>Véletlen index \(1\ldots n\) között (Excel: VÉLETLEN.KÖZÖTT), visszatevéssel; mindig <em>egész napot</em> (az összes tényező ugyanazon napi változását együtt) húzunk – így megmarad az együttes eloszlás, a korreláció.</li>
+<li>\(T\) periódusos pálya: \(T\) egymás utáni húzás a mai szintből (pl. \(S_{t+1}=S_t(1+r^*)\), vagy a loghozamok összege) – nem kell a \(\sqrt{T}\)-szabály.</li>
+<li>A pozíció (pénzáramlás, eredmény) kiértékelése a pályán.</li>
+<li>Sokszori ismétlés (pl. 1000 pálya) → empirikus eloszlás → átlag, kvantilis (VaR, CFaR, EaR).</li>
+</ol>
+<ul>
+<li><strong>Előny:</strong> megőrzi a tapasztalati eloszlást, a vastag farkat és a korrelációt; hosszú horizont is kezelhető.</li>
+<li><strong>Feltevés, hátrány:</strong> a periódusok függetlenek és azonos eloszlásúak (a húzás szétrombolja az autokorrelációt és a volatilitás-csoportosulást); a mintán kívüli extrém esemény nem fordulhat elő; adatigényes.</li>
+<li><strong>VaR konfidenciaintervalluma</strong> (Hull): a \(n\) napos mintából visszatevéssel sok (pl. 1000) azonos hosszú új mintát veszünk, mindegyikre VaR-t számolunk; ezek 2,5%-os és 97,5%-os percentilise adja a 95%-os intervallumot.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: A részvény GBM-et követ, \(S_0=1000\), \(\mu=20\%\), \(\sigma=30\%\). Adja meg az 1 év múlvai loghozam és árfolyam eloszlását, az árfolyam várható értékét, szórását, 5%-os kvantilisét, és annak valószínűségét, hogy az árfolyam 1000 alá esik!</summary>
+<div class="a">
+<p>Adatok: 4. handout, 1. feladat részvénye; \(t=1\) év.</p>
+<ol>
+<li>Loghozam: \(y\sim N\left((0{,}2-0{,}5\cdot 0{,}09)\cdot 1;\ 0{,}3\sqrt{1}\right)=N(0{,}155;\ 0{,}3)\).</li>
+<li>Várható érték és szórás: \(E(S_1)=1000\,e^{0{,}2}=1221{,}4\); \(\sigma(S_1)=1221{,}4\sqrt{e^{0{,}09}-1}=1221{,}4\cdot 0{,}3069=374{,}8\).</li>
+<li>5%-os kvantilis: \(y^*=0{,}155-1{,}645\cdot 0{,}3=-0{,}3385\), \(S^*=1000\,e^{-0{,}3385}=712{,}9\). Egy részvény 1 éves 95%-os VaR-ja tehát \(1000-712{,}9=287{,}1\) (szemináriumi megoldás).</li>
+<li>\(P(S_1\lt 1000)=P(y\lt 0)=N\left(\frac{0-0{,}155}{0{,}3}\right)=N(-0{,}517)=30{,}3\%\).</li>
+<li>Napi paraméterek (\(t=1/252\)): \(y\sim N(0{,}000615;\ 0{,}0189)\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(y\sim N(0{,}155;\,0{,}3)\), \(E(S_1)=1221{,}4\), \(\sigma(S_1)=374{,}8\), \(S^*_{5\%}=712{,}9\) (VaR = 287,1), \(P(S_1\lt 1000)=30{,}3\%\) – ez egyben az ATM call nem lehívásának valós valószínűsége (5. tétel).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat (CFaR handout 2.): Szimulálja Cholesky-felbontással a korrelált EURUSD- és SOFR-pályákat (\(\sigma_S=10\%\), \(\sigma_r=5\%\), \(\rho=0{,}5\), nincs trend), és határozza meg a projekt évenkénti 95%-os CFaR-ját!</summary>
+<div class="a">
+<p>Német vállalat: 100 M USD hitel, SOFR + 2%, évi kamatfizetés, 5 év, lejáratkor egy összegben törleszt; EURUSD = 1,1, SOFR = 4%. A 90,91 M EUR-t beruházza: évi 8%-os, EUR-ban fix annuitás \(=90{,}91\cdot 0{,}08/(1-1{,}08^{-5})=22{,}77\) M EUR.</p>
+<ol>
+<li>Trend nélkül az éves loghozam várható értéke \(m=-\sigma^2/2\) (így \(E[S_t]=S_0\)): \(m_S=-0{,}005\), \(m_r=-0{,}00125\).</li>
+<li>Évente két független \(N(0,1)\) szám, korrelálás: \(x_S=u_S\), \(x_r=0{,}5\,u_S+\sqrt{0{,}75}\,u_r\). Egy realizáció a megoldásból: \(u=(1{,}1459;\ 0{,}9799)\Rightarrow x_r=0{,}573+0{,}849=1{,}4216\).</li>
+<li>Loghozamok: \(\ln(S_1/S_0)=-0{,}005+0{,}1\cdot 1{,}1459=0{,}1096\Rightarrow S_1=1{,}2274\); \(\ln(r_1/r_0)=-0{,}00125+0{,}05\cdot 1{,}4216=0{,}0698\Rightarrow \mathrm{SOFR}_1=4{,}29\%\).</li>
+<li>Nettó pénzáramlás (M EUR): \(CF_t=22{,}77-(\mathrm{SOFR}_{t-1}+2\%)\cdot 100/S_t\), az 5. évben még \(-100/S_5\). Itt \(CF_1=22{,}77-6/1{,}2274=17{,}88\).</li>
+<li>1000 pálya, évenként az 5%-os kvantilis (szemináriumi megoldás, \(\rho=0{,}5\)): 16,25; 15,97; 15,59; 15,44; \(-116{,}6\) M EUR; \(\rho=-0{,}5\) mellett 16,31; 15,80; 15,38; 15,11; \(-122{,}8\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(\mathrm{CFaR}=E[CF_t]-q_{5\%}(CF_t)\) évről évre nő (nagy mintán \(\rho=0{,}5\): kb. 0,95; 1,30; 1,59; 1,85; 41,1 M EUR), az 5. évet a dolláros tőketörlesztés árfolyamkockázata uralja. Pozitív korrelációnál a magasabb SOFR erősebb euróval jár (természetes fedezet), ezért kisebb a CFaR; az 1. évben a kamat már ismert, ott a korreláció nem számít. A pénzáramlás az árfolyam reciprokának nemlineáris függvénye, ezért eloszlása ferde, nem normális.</p>
+<p class="note">A szemináriumi megoldás CFaR-ként magát az 5%-os kvantilist közli; 1000 futásnál a mintavételi hiba számottevő.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat (CFaR handout 3.): Olajimportőr havonta 1 M hordót ad el fix 40 ezer Ft-os áron, piaci dolláráron vásárol, havi működési költsége 50 M Ft. Becsülje bootstrap-pel az éves eredmény várható értékét és 95%-os VaR-ját!</summary>
+<div class="a">
+<p>Adatok: USDHUF és olajár havi idősora 1999 eleje óta (2022 októberéig); az éven belüli időértéktől eltekintünk.</p>
+<ol>
+<li>Kockázati tényező: a forintos olajár (\(P_m\cdot X_m\), \(P\): USD/hordó, \(X\): USDHUF) havi hozama – a két idősor szorzatának hozama a korrelációt is tartalmazza (284 havi hozam).</li>
+<li>Havonta véletlen index (1–284), visszatevéssel; a mai forintos olajárból (kb. 38 468 Ft/hordó) 12 havi pálya: \(P^{\mathrm{HUF}}_m=P^{\mathrm{HUF}}_{m-1}(1+r^*_m)\).</li>
+<li>Havi eredmény: \(10^6\,(40\,000-P^{\mathrm{HUF}}_m)-50\cdot 10^6\) Ft; az éves eredmény \(\Pi\) a 12 hónap összege.</li>
+<li>1000 pálya → \(\Pi\) empirikus eloszlása; átlag és 5%-os kvantilis.</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(E[\Pi]\approx-30{,}8\) Mrd Ft, \(q_{5\%}(\Pi)\approx-229{,}6\) Mrd Ft (a szemináriumi megoldás ezt közli VaR-ként; a várható értéktől mért EaR kb. 198,8 Mrd Ft). Az értékek futásonként eltérnek.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Miért a loghozamot modellezzük?</strong> Időben additív, GBM mellett normális, és belőle az árfolyam nem lehet negatív.</li>
+<li><strong>Mi a különbség \(\mu\) és a loghozam várható értéke között?</strong> \(E(y)=(\mu-\sigma^2/2)t\); \(\mu\) a várható árfolyam növekedési üteme (\(E(S_t)=S_0e^{\mu t}\)).</li>
+<li><strong>Miért kell bootstrapnél egész napokat húzni?</strong> Mert tényezőnként külön húzva a tényezők függetlenné válnának, elveszne a korreláció.</li>
+<li><strong>Bootstrap vagy historikus módszer?</strong> A historikus módszer minden múltbeli napot egyszer használ (1 napos forgatókönyvek); a bootstrap tetszőleges számú, akár többperiódusos pályát húz, de függetlenséget feltételez.</li>
+<li><strong>Bootstrap vagy Monte Carlo?</strong> A Monte Carlo feltételezett eloszlásból húz (modellkockázat, de mintán kívüli kimenet is lehet), a bootstrap a tapasztalati eloszlásból (nincs eloszlásfeltevés, de csak a múlt ismétlődhet).</li>
+<li><strong>Hogyan ellenőrizzük a szimulált korrelációt?</strong> A szimulált \(x_1,x_2\) mintakorrelációja közel \(\rho\), az eltérés mintavételi hiba, amely a futásszám növelésével csökken.</li>
+<li><strong>Mikor helyes a \(\sqrt{T}\)-szabály?</strong> Független, azonos eloszlású, nulla várható értékű normális napi változásokra; egyébként közelítés.</li>
+</ul>
+</div>
+</details>
+</section>

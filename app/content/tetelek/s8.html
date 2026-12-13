@@ -1,0 +1,136 @@
+<section id="s8" data-title="IRB és Vasicek-modell" data-weeks="7–8. hét">
+<h2>8. tétel: IRB és Vasicek-modell</h2>
+<p class="lead">Hitelkockázati tőkekövetelmény számítás IRB módszerrel, PD, LGD, EAD, WCDR. Vasicek-modell és az IRB tőkefüggvény.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>A hitelkockázati tőke logikája: egyéves veszteségeloszlás, EL (árazás, céltartalék) és UL (tőke), 99,9%; tőke = VaR − EL.</li>
+<li>A paraméterek (PD, LGD, EAD, M); sztenderd, alap és fejlett IRB – ki mit becsül.</li>
+<li>A Vasicek-féle egyfaktoros Gauss-kopula modell és az ASRF-feltevések.</li>
+<li>A WCDR levezetése: feltételes PD → nagy számok törvénye → a közös tényező percentilise.</li>
+<li>Az IRB tőkefüggvény: \(\rho(\mathrm{PD})\), futamidő-korrekció, 1,06-os szorzó, RWA; lakossági kitettségek.</li>
+<li>Értelmezés: a korreláció szerepe, TTC és PIT PD.</li>
+<li>Feladatok: lakossági jelzáloghitel (WCDR = 11,03%), vállalati hitel PD = 1%-kal.</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a hitelkockázati tőkekövetelmény logikája az IRB-ben? Definiálja a PD, LGD, EAD paramétereket, és mutassa be, ki becsli őket!</summary>
+<div class="a">
+<p class="def"><strong>Logika.</strong> Az egyéves hitelveszteség-eloszlás várható értékét (EL) az árazás (kamatfelár) és a céltartalék fedezi; a tőkének a nem várt veszteséget (UL), azaz a 99,9%-os percentilis és az EL különbségét kell fedeznie:</p>
+<p>\[ \mathrm{EL}=\mathrm{PD}\cdot\mathrm{LGD}\cdot\mathrm{EAD},\qquad \text{tőke}=\mathrm{UL}=\mathrm{VaR}_{99{,}9\%,\ 1\ \text{év}}-\mathrm{EL},\qquad \mathrm{RWA}=12{,}5\cdot\text{tőke} \]</p>
+<ul>
+<li><strong>PD</strong> (probability of default): annak valószínűsége, hogy az adós egy éven belül nemteljesítővé válik (hitelnél pl. 90 napos késedelem); az IRB-ben hosszú távú, ciklussemleges becslés, padlója 0,03%.</li>
+<li><strong>LGD</strong> (loss given default) \(=1-R\): a csődkori veszteség az EAD százalékában (\(R\): megtérülési ráta; függ a szenioritástól, a biztosítéktól).</li>
+<li><strong>EAD</strong> (exposure at default): a csőd időpontjában várhatóan fennálló teljes követelés (hitelnél a fennálló tőke, derivatívánál a csődkor várható pozitív piaci érték – ez modellezendő).</li>
+<li><strong>M</strong>: a kitettség hátralévő futamideje (a futamidő-korrekcióhoz).</li>
+</ul>
+<ul>
+<li><strong>Sztenderd módszer:</strong> külső minősítés szerinti felügyeleti súlyok (pl. vállalat 20–150%, minősítés nélkül 100%, lakóingatlannal fedezett jelzáloghitel 35%, egyéb lakossági 75%).</li>
+<li><strong>Alap IRB:</strong> a bank csak a PD-t becsli; LGD felügyeleti (elsőbbségi 45%, alárendelt 75%), EAD felügyeleti, \(M=2{,}5\) év; a biztosítékokat korlátozottan ismeri el.</li>
+<li><strong>Fejlett IRB:</strong> PD, LGD, EAD és M is belső becslés; széles körű biztosíték-elismerés.</li>
+<li>A súlyfüggvényt és a korrelációt (\(\rho\)) mindkét IRB-változatban a szabályozó adja.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen feltevésekre épül a Vasicek-féle egyfaktoros (ASRF) modell?</summary>
+<div class="a">
+<p>\[ U_i=\sqrt{\rho}\,F+\sqrt{1-\rho}\,Z_i,\qquad F,\ Z_i\sim N(0,1)\ \text{függetlenek} \]</p>
+<p>\(U_i\): az \(i\)-edik adós látens változója (normalizált eszközhozama); \(F\): közös, szisztematikus tényező (a gazdaság állapota); \(Z_i\): egyedi tényező. Ekkor \(U_i\sim N(0,1)\) és \(\operatorname{corr}(U_i,U_j)=\rho\). Az adós az egyéves időtávon belül csődbe megy, ha \(U_i\lt N^{-1}(\mathrm{PD}_i)\); így a feltétel nélküli csődvalószínűség éppen \(\mathrm{PD}_i\).</p>
+<ol>
+<li><strong>Egyetlen szisztematikus kockázati tényező</strong> hat minden adósra; az adósok csak \(F\)-en keresztül függenek össze.</li>
+<li><strong>Aszimptotikus, végtelenül granulált portfólió:</strong> sok, egyenként kicsi, hasonló méretű kitettség – az egyedi kockázat (\(Z_i\)) kidiverzifikálódik.</li>
+<li><strong>Gauss-kopula:</strong> a látens változók együttesen normálisak; a csődök közti függést a kopulakorreláció (\(\rho\)) írja le. A kopula az együttes eloszlást a peremeloszlásokhoz kapcsolja.</li>
+<li><strong>Felügyeleti \(\rho\):</strong> kitettségosztályon belül azonos, a szabályozó írja elő; a bank nem használhat saját korrelációs modellt.</li>
+<li><strong>Egyéves horizont, 99,9%-os konfidenciaszint;</strong> az LGD és az EAD adott (nem valószínűségi változó).</li>
+</ol>
+<p>Gordy (2003): ezek mellett a portfólió \(X\)-percentilisű vesztesége a kitettségenkénti „rossz forgatókönyvbeli” veszteségek összege, tehát a tőkeigény csak a kitettség saját paramétereitől függ és összeadható – ezért lehet a tőkét kitettségenkénti súlyfüggvénnyel számolni. \(\rho\) két cég eszközhozamainak korrelációja, közelítőleg a részvényhozamok korrelációjából becsülhető. Korlát: a Gauss-kopula kevés farokfüggést tartalmaz, és a nem granulált portfólió koncentrációs kockázatát nem kezeli (ez a 2. pillér feladata).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Vezesse le a WCDR képletét az egyfaktoros modellből!</summary>
+<div class="a">
+<ol>
+<li><strong>Feltételes PD</strong> adott \(F\) mellett (\(Z_i\) független \(F\)-től):
+\[ \mathrm{PD}_i(F)=P\big(U_i\lt N^{-1}(\mathrm{PD}_i)\,\big|\,F\big)=P\!\left(Z_i\lt\frac{N^{-1}(\mathrm{PD}_i)-\sqrt{\rho}\,F}{\sqrt{1-\rho}}\right)=N\!\left[\frac{N^{-1}(\mathrm{PD}_i)-\sqrt{\rho}\,F}{\sqrt{1-\rho}}\right] \]</li>
+<li><strong>Nagy számok törvénye:</strong> \(F\) ismeretében a csődök függetlenek, ezért végtelenül granulált portfólióban a tényleges csődráta determinisztikus: \(\mathrm{DR}=\mathrm{PD}(F)\). A csődráta minden bizonytalansága \(F\)-ből ered.</li>
+<li><strong>Percentilis-leképezés:</strong> \(\mathrm{PD}(F)\) szigorúan csökken \(F\)-ben (jobb gazdaság → kevesebb csőd), ezért a csődráta \(X\)-percentilise a közös tényező \((1-X)\)-percentiliséhez tartozik: \(F^{*}=N^{-1}(1-X)=-N^{-1}(X)\).</li>
+<li><strong>Behelyettesítve</strong> (\(X=0{,}999\), \(N^{-1}(0{,}999)=3{,}090\)):
+\[ \mathrm{WCDR}=N\!\left[\frac{N^{-1}(\mathrm{PD})+\sqrt{\rho}\,N^{-1}(0{,}999)}{\sqrt{1-\rho}}\right] \]</li>
+<li><strong>A csődráta eloszlása</strong> (Vasicek-eloszlás): \(P(\mathrm{DR}\le x)=N\!\left[\dfrac{\sqrt{1-\rho}\,N^{-1}(x)-N^{-1}(\mathrm{PD})}{\sqrt{\rho}}\right]\).</li>
+<li><strong>Veszteség és tőke:</strong>
+\[ \mathrm{VaR}_{99{,}9\%}\approx\sum_i\mathrm{EAD}_i\,\mathrm{LGD}_i\,\mathrm{WCDR}_i,\qquad \mathrm{UL}=\sum_i\mathrm{EAD}_i\,\mathrm{LGD}_i\,\big(\mathrm{WCDR}_i-\mathrm{PD}_i\big) \]</li>
+</ol>
+<p><strong>Értelmezés.</strong> \(\rho=0\) → WCDR = PD, nincs nem várt veszteség; \(\rho\) nő → vastagabb farok, nagyobb WCDR. A WCDR az elméletileg ezer évente egyszer előforduló csődráta. TTC–PIT: \(E_F[\mathrm{PD}(F)]=\mathrm{PD}\) a ciklussemleges (TTC, feltétel nélküli) PD, \(\mathrm{PD}(F)\) az aktuális helyzetet tükröző (PIT, feltételes) PD; a WCDR a PIT PD a \(F=-3{,}09\) rossz állapotban. Az IRB-be TTC PD kell; pl. TTC PD = 1%, \(\rho=0{,}15\) mellett a PIT PD \(F=0\)-nál 0,58%, \(F=-2\)-nél 4,62%, \(F=-3{,}09\)-nél 11,03%.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be az IRB tőkefüggvényt és paramétereinek szerepét!</summary>
+<div class="a">
+<p>Vállalati, szuverén és banki kitettség:</p>
+<p>\[ \text{tőke}=\mathrm{EAD}\cdot\mathrm{LGD}\cdot\big(\mathrm{WCDR}-\mathrm{PD}\big)\cdot\mathrm{MA}\cdot 1{,}06,\qquad \mathrm{RWA}=12{,}5\cdot\text{tőke} \]</p>
+<p>\[ \rho=0{,}12\cdot\frac{1-e^{-50\,\mathrm{PD}}}{1-e^{-50}}+0{,}24\cdot\left[1-\frac{1-e^{-50\,\mathrm{PD}}}{1-e^{-50}}\right]\approx 0{,}12\left(1+e^{-50\,\mathrm{PD}}\right) \]</p>
+<p>\[ \mathrm{MA}=\frac{1+(M-2{,}5)\,b}{1-1{,}5\,b},\qquad b=\big[0{,}11852-0{,}05478\cdot\ln(\mathrm{PD})\big]^2 \]</p>
+<ul>
+<li><strong>\(\rho\)</strong> a PD-vel 0,24-ről 0,12-re csökken: a rossz adós csődje inkább egyedi okú, kevésbé függ a gazdaság állapotától.</li>
+<li><strong>MA</strong> (futamidő-korrekció): egy évnél hosszabb kitettség értéke nemcsak csőd, hanem leminősítés miatt is csökkenhet; \(M=1\)-nél \(\mathrm{MA}=1\); \(b\) a PD-vel csökken, így jó adósnál nagyobb a futamidő hatása.</li>
+<li><strong>1,06</strong>: a Bázeli Bizottság skálázó tényezője; <strong>12,5</strong> \(=1/8\%\), így a tőke az RWA 8%-a.</li>
+<li><strong>Lakossági kitettség:</strong> nincs MA; lakóingatlannal fedezett hitel \(\rho=0{,}15\), minősített rulírozó hitel \(\rho=0{,}04\), egyéb lakossági \(\rho\approx 0{,}03+0{,}13\,e^{-35\,\mathrm{PD}}\).</li>
+<li><strong>Alakja:</strong> a tőke a PD-ben konkáv; a WCDR a PD-ben és \(\rho\)-ban is nő (Hull vállalati példái \(\rho(\mathrm{PD})\)-vel: PD = 0,1; 0,5; 1; 1,5; 2% → WCDR = 3,4; 9,8; 14,0; 16,9; 19,0%).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: 10 M$ lakossági jelzáloghitel, PD = 1%, LGD = 30% – RWA Bázel I, Bázel II sztenderd és IRB módszer szerint</summary>
+<div class="a">
+<p><strong>Adatok</strong> (7. szeminárium): EAD = 10 M$, PD = 1%, LGD = 30%; Bázel I súly 50%, Bázel II sztenderd súly (lakóingatlannal fedezett) 35%; IRB: \(\rho=0{,}15\), lakossági kitettség, tehát nincs MA.</p>
+<ol>
+<li><strong>Bázel I:</strong> RWA = 0,5 · 10 = 5 M$, tőke 8% → 0,4 M$.</li>
+<li><strong>Bázel II sztenderd:</strong> RWA = 0,35 · 10 = 3,5 M$, tőke 0,28 M$.</li>
+<li><strong>WCDR:</strong> \(N^{-1}(0{,}01)=-2{,}326\), \(\sqrt{0{,}15}=0{,}3873\), \(\sqrt{0{,}85}=0{,}9220\):
+\[ \mathrm{WCDR}=N\!\left[\frac{-2{,}326+0{,}3873\cdot 3{,}090}{0{,}9220}\right]=N(-1{,}225)=11{,}03\% \]</li>
+<li><strong>Veszteségek:</strong> 99,9%-os veszteség \(10\cdot 0{,}3\cdot 0{,}1103=0{,}331\) M$; EL \(=10\cdot 0{,}3\cdot 0{,}01=0{,}03\) M$.</li>
+<li><strong>Tőke és RWA:</strong> \(10\cdot 0{,}3\cdot(0{,}1103-0{,}01)=0{,}301\) M$; RWA = 12,5 · 0,301 = 3,76 M$.</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> RWA: Bázel I 5 M$, Bázel II sztenderd 3,5 M$, IRB 3,76 M$ (tőke 0,301 M$). A WCDR (11,03%) több mint tízszerese a PD-nek. A szemináriumi és a Hull-féle példák az 1,06-os skálázó tényező nélkül számolnak.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: vállalati hitel saját becslésű PD = 1%-kal, alap IRB (LGD = 45%, M = 2,5 év) – tőke az EAD százalékában és kockázati súly</summary>
+<div class="a">
+<ol>
+<li><strong>Korreláció:</strong> \(\rho=0{,}12\cdot(1+e^{-50\cdot 0{,}01})=0{,}12\cdot 1{,}6065=0{,}193\).</li>
+<li><strong>WCDR:</strong> \(\sqrt{0{,}193}=0{,}4391\), \(\sqrt{0{,}807}=0{,}8985\):
+\[ \mathrm{WCDR}=N\!\left[\frac{-2{,}326+0{,}4391\cdot 3{,}090}{0{,}8985}\right]=N(-1{,}079)=14{,}0\% \]</li>
+<li><strong>Futamidő-korrekció:</strong> \(b=[0{,}11852-0{,}05478\cdot\ln 0{,}01]^2=[0{,}11852+0{,}05478\cdot 4{,}605]^2=0{,}3708^2=0{,}137\); \(M=2{,}5\) miatt \(\mathrm{MA}=1/(1-1{,}5\cdot 0{,}137)=1{,}26\).</li>
+<li><strong>Tőke</strong> az EAD %-ában: \(0{,}45\cdot(0{,}140-0{,}01)\cdot 1{,}26\cdot 1{,}06=7{,}8\%\); EL = 0,45 · 1% = 0,45%.</li>
+<li><strong>Kockázati súly:</strong> \(12{,}5\cdot 7{,}8\%\approx 98\%\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(\rho=0{,}193\), WCDR = 14,0%, MA = 1,26, tőke ≈ 7,8%, kockázati súly ≈ 98% – közel a minősítés nélküli vállalat 100%-os sztenderd súlyához. \(M=1\) évnél \(\mathrm{MA}=1\), és a tőke kb. 6,2% lenne (saját számítás).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Miért vonjuk le az EL-t a 99,9%-os veszteségből?</strong> Mert az EL-t az árazás (kamatfelár) és a céltartalék fedezi; a tőkének csak a nem várt részt kell fedeznie.</li>
+<li><strong>Mi történik, ha \(\rho=0\)?</strong> Független csődöknél a nagy portfólió csődrátája mindig PD, így WCDR = PD és a tőkeigény nulla; a csődráták évről évre tapasztalt ingadozása mutatja, hogy \(\rho\gt 0\).</li>
+<li><strong>Miért adható össze kitettségenként a tőke?</strong> Egy közös tényező és végtelen granularitás mellett a portfólió percentilise a kitettségek feltételes veszteségeinek összege (Gordy): a tőke nem függ attól, mi van még a portfólióban.</li>
+<li><strong>Miért csökken \(\rho\) a PD-vel?</strong> A gyengébb adósok csődjét inkább egyedi tényezők okozzák, a jobb adósokat inkább a gazdaság egészének romlása viszi csődbe.</li>
+<li><strong>TTC vagy PIT PD kell az IRB-be?</strong> TTC (feltétel nélküli, ciklusra átlagolt); a modell maga állítja elő a rossz állapot PIT PD-jét (WCDR). PIT PD-vel a tőkekövetelmény a ciklussal együtt mozogna (recesszióban nőne).</li>
+<li><strong>Mi a különbség az alap és a fejlett IRB között?</strong> Alap IRB-ben csak a PD belső becslés, az LGD (45% / 75%), az EAD és az M (2,5 év) felügyeleti; fejlett IRB-ben mind a négy paramétert a bank becsli. A korreláció mindkettőben felügyeleti.</li>
+<li><strong>Milyen kockázatot nem kezel az IRB-függvény?</strong> A koncentrációs kockázatot (nem granulált portfólió), a több tényezős függést és a farokfüggést; ezeket a 2. pillérben kell értékelni.</li>
+</ul>
+</div>
+</details>
+</section>

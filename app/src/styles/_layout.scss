@@ -1,0 +1,323 @@
+@use 'tokens' as *;
+
+.app {
+  min-height: 100dvh;
+
+  @include mobile-tabs {
+    padding-bottom: calc(#{$nav-h} + env(safe-area-inset-bottom));
+  }
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $s4;
+  height: calc(#{$top-h} + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max($s4, env(safe-area-inset-right)) 0 max($s4, env(safe-area-inset-left));
+  background: rgba(19, 27, 36, 0.86);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid $line;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $s2;
+  color: $text;
+  min-width: 0;
+
+  .brand-mark {
+    display: flex;
+  }
+
+  .brand-name {
+    font-weight: 620;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-3;
+    border-left: 1px solid $line-strong;
+    padding-left: $s2;
+    white-space: nowrap;
+  }
+}
+
+.tabs-top {
+  display: none;
+  gap: 2px;
+
+  @include desktop-tabs {
+    display: flex;
+  }
+
+  a {
+    padding: 7px 12px;
+    border-radius: $r;
+    color: $text-2;
+    font-size: 0.93rem;
+    white-space: nowrap;
+
+    &:hover {
+      background: $surface-2;
+      color: $text;
+    }
+
+    &[aria-current='page'] {
+      background: $accent-soft;
+      color: $text;
+      box-shadow: inset 0 -2px 0 $accent;
+    }
+  }
+}
+
+.tabs-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: calc(#{$nav-h} + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(22, 31, 41, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid $line;
+
+  @include desktop-tabs {
+    display: none;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: $text-3;
+    font-size: 0.7rem;
+    position: relative;
+
+    &[aria-current='page'] {
+      color: $text;
+
+      .icon {
+        color: $accent;
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 22%;
+        right: 22%;
+        height: 2px;
+        background: $accent;
+        border-radius: 0 0 2px 2px;
+      }
+    }
+  }
+}
+
+.content {
+  max-width: $content-w;
+  margin: 0 auto;
+  padding: $s5 $s4 $s7;
+  outline: none;
+
+  @include wide {
+    padding: $s6 $s5 $s7;
+  }
+}
+
+.panel {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.panel.week,
+.panel.results {
+  max-width: none;
+}
+
+.page-head {
+  margin-bottom: $s5;
+
+  h1 {
+    font-size: clamp(1.6rem, 1.1rem + 2vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 640;
+    text-wrap: balance;
+  }
+
+  .lead {
+    color: $text-2;
+    margin-top: $s3;
+    max-width: 68ch;
+  }
+}
+
+.eyebrow {
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $accent;
+  margin-bottom: $s2;
+}
+
+.section-label {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $text-3;
+  margin: $s5 0 $s2;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: $text-3;
+  margin-bottom: $s4;
+
+  a {
+    color: $text-2;
+
+    &:hover {
+      color: $text;
+    }
+  }
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $s3;
+  margin-top: $s6;
+
+  a {
+    @include card;
+    display: flex;
+    align-items: center;
+    gap: $s3;
+    padding: $s3 $s4;
+    color: $text;
+    min-width: 0;
+
+    &:hover {
+      border-color: $line-strong;
+      background: $surface-2;
+    }
+
+    span {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      font-size: 0.92rem;
+    }
+
+    small {
+      color: $text-3;
+      font-size: 0.75rem;
+    }
+  }
+
+  .pager-next {
+    justify-content: flex-end;
+    text-align: right;
+    grid-column: 2;
+  }
+
+  @include phone {
+    grid-template-columns: 1fr;
+
+    .pager-next {
+      grid-column: 1;
+    }
+  }
+}
+
+.related {
+  margin-top: $s6;
+  border-top: 1px solid $line;
+  padding-top: $s4;
+
+  .related-title {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $text-3;
+    margin-bottom: $s2;
+  }
+}
+
+.related-row {
+  display: flex;
+  align-items: center;
+  gap: $s3;
+  padding: $s3 0;
+  border-bottom: 1px solid $line;
+  color: $text;
+
+  > :nth-child(2) {
+    flex: 1;
+  }
+
+  .num {
+    color: $text-3;
+    white-space: nowrap;
+  }
+
+  &:not(.static):hover {
+    color: $accent;
+  }
+
+  &.static {
+    font-size: 0.88rem;
+    flex-wrap: wrap;
+  }
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: $s3;
+  z-index: 5;
+  margin-top: $s5;
+
+  @include mobile-tabs {
+    bottom: calc(#{$nav-h} + env(safe-area-inset-bottom) + #{$s2});
+  }
+}
+
+.end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $s2;
+  margin-top: $s4;
+  align-items: center;
+}
+
+// szűk asztali szélességnél a fülek elférjenek
+@media (min-width: $bp-tabs) and (max-width: 899px) {
+  .brand .brand-sub {
+    display: none;
+  }
+}

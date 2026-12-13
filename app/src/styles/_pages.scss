@@ -1,0 +1,1444 @@
+@use 'tokens' as *;
+
+// ---------- kezdőlap ----------
+
+.exam-facts {
+  @include card;
+  padding: $s4;
+  margin-bottom: $s5;
+  border-left: 3px solid $accent;
+  color: $text-2;
+
+  .ef-title {
+    color: $text;
+    font-weight: 620;
+    margin-bottom: $s1;
+  }
+
+  .ef-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $s1 $s5;
+    margin-top: $s3;
+    font-size: 0.92rem;
+
+    strong {
+      color: $text;
+      font-size: 1.05rem;
+    }
+  }
+}
+
+.menu {
+  @include card;
+  overflow: hidden;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: $s3;
+  padding: $s4;
+  border-bottom: 1px solid $line;
+  color: $text;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:hover {
+    background: $surface-2;
+
+    .menu-arrow {
+      color: $accent;
+      transform: translateX(2px);
+    }
+  }
+
+  .menu-num {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    color: $text-3;
+    padding-top: 3px;
+  }
+
+  .menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: $r;
+    background: $surface-3;
+    color: $accent;
+  }
+
+  .menu-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+
+    span {
+      color: $text-2;
+      font-size: 0.9rem;
+    }
+  }
+
+  .menu-arrow {
+    color: $text-3;
+    transition: transform 0.15s;
+  }
+}
+
+.home-progress {
+  display: grid;
+  gap: $s3;
+  margin-top: $s5;
+
+  @include desktop-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.hp-block {
+  @include card;
+  padding: $s4;
+
+  .hp-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: $s3;
+    font-weight: 600;
+    margin-bottom: $s3;
+
+    a,
+    .num {
+      font-weight: 400;
+      font-size: 0.86rem;
+      color: $text-3;
+    }
+
+    a:hover {
+      color: $accent;
+    }
+  }
+
+  .hp-next {
+    margin-top: $s3;
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.week-dots {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+
+  span {
+    height: 8px;
+    border-radius: 2px;
+    background: $surface-3;
+
+    &.on {
+      background: $accent;
+    }
+  }
+}
+
+// ---------- tananyag: hetek listája ----------
+
+.week-list,
+.tetel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  @include card;
+  overflow: hidden;
+
+  > li + li {
+    border-top: 1px solid $line;
+  }
+}
+
+.week-row {
+  display: flex;
+  align-items: center;
+  gap: $s4;
+  padding: $s4;
+  color: $text;
+
+  &:hover {
+    background: $surface-2;
+
+    .wr-arrow {
+      color: $accent;
+    }
+  }
+
+  .wr-num {
+    font-size: 1.05rem;
+    color: $text-3;
+    width: 2ch;
+  }
+
+  .wr-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .wr-date {
+    font-size: 0.76rem;
+    color: $text-3;
+  }
+
+  .wr-title {
+    font-weight: 600;
+  }
+
+  .wr-tetel {
+    font-size: 0.84rem;
+    color: $text-2;
+  }
+
+  .wr-state {
+    color: $ok;
+    width: 16px;
+  }
+
+  .wr-arrow {
+    color: $text-3;
+  }
+
+  &.read .wr-num {
+    color: $ok;
+  }
+}
+
+// ---------- tananyag: egy hét ----------
+
+.week-head {
+  max-width: $prose-w;
+}
+
+.week-meta {
+  display: grid;
+  gap: $s2;
+  margin: $s4 0 0;
+  font-size: 0.9rem;
+
+  div {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: $s3;
+
+    @include phone {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  dt {
+    color: $text-3;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding-top: 3px;
+  }
+
+  dd {
+    margin: 0;
+    color: $text-2;
+  }
+}
+
+.week-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $s2;
+  margin-top: $s4;
+}
+
+.week-layout {
+  display: block;
+
+  @include wide {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: $s6;
+    align-items: start;
+  }
+}
+
+.week-toc {
+  display: none;
+
+  @include wide {
+    display: block;
+    position: sticky;
+    top: calc(#{$top-h} + #{$s4});
+    max-height: calc(100dvh - #{$top-h} - #{$s6});
+    overflow-y: auto;
+    padding-right: $s2;
+    scrollbar-width: thin;
+  }
+
+  .toc-title {
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $text-3;
+    margin: 0 0 $s2;
+
+    &:not(:first-child) {
+      margin-top: $s5;
+    }
+  }
+}
+
+.toc-list,
+.toc-tetel {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: toc;
+
+  a {
+    display: block;
+    padding: 6px 10px;
+    border-left: 2px solid $line;
+    color: $text-2;
+    font-size: 0.88rem;
+    line-height: 1.35;
+
+    &:hover {
+      color: $text;
+      border-left-color: $line-strong;
+    }
+
+    &.on {
+      color: $text;
+      border-left-color: $accent;
+      background: $accent-soft;
+    }
+  }
+}
+
+.toc-list li {
+  counter-increment: toc;
+
+  a::before {
+    content: counter(toc) '. ';
+    color: $text-3;
+    font-family: $font-mono;
+    font-size: 0.85em;
+  }
+}
+
+.toc-tetel a .num {
+  color: $text-3;
+}
+
+.toc-mobile {
+  @include card;
+  margin-bottom: $s5;
+
+  @include wide {
+    display: none;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: $s2;
+    padding: $s3 $s4;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    .num {
+      color: $text-3;
+      font-weight: 400;
+      font-size: 0.85rem;
+    }
+
+    .icon {
+      margin-left: auto;
+      color: $text-3;
+      transition: transform 0.15s;
+    }
+  }
+
+  &[open] summary .icon {
+    transform: rotate(180deg);
+  }
+
+  .toc-list {
+    padding: 0 $s3 $s3;
+  }
+}
+
+.week .prose-col {
+  max-width: $prose-w;
+}
+
+// ---------- tételek ----------
+
+.list-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $s3;
+  align-items: center;
+  margin-bottom: $s4;
+
+  .segmented {
+    flex: 1 1 420px;
+  }
+}
+
+.tetel-row {
+  @include grade-colors;
+  display: flex;
+  align-items: flex-start;
+  gap: $s3;
+  padding: $s4;
+  color: $text;
+  box-shadow: inset 3px 0 0 var(--g, transparent);
+
+  &:hover {
+    background: $surface-2;
+
+    .tr-arrow {
+      color: $accent;
+    }
+  }
+
+  .tr-num {
+    font-size: 1.05rem;
+    color: $text-3;
+    min-width: 2.4ch;
+    padding-top: 1px;
+  }
+
+  .tr-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+
+    strong {
+      font-weight: 620;
+    }
+  }
+
+  .tr-official {
+    color: $text-2;
+    font-size: 0.88rem;
+  }
+
+  .tr-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $s1 $s4;
+    font-size: 0.8rem;
+    color: $text-3;
+  }
+
+  .tr-arrow {
+    color: $text-3;
+    align-self: center;
+  }
+}
+
+.official {
+  @include card;
+  padding: $s4;
+  border-left: 3px solid $accent;
+
+  .official-label {
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $text-3;
+    margin-bottom: $s1;
+  }
+
+  p:not(.official-label) {
+    color: $text;
+  }
+
+  &.big {
+    padding: $s5;
+
+    h2 {
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      margin-bottom: $s2;
+    }
+
+    p:not(.official-label) {
+      color: $text-2;
+      font-size: 1.02rem;
+    }
+  }
+}
+
+.tetel-grade {
+  @include card;
+  padding: $s4;
+  margin-top: $s3;
+
+  > p {
+    margin-bottom: $s3;
+    color: $text-2;
+    font-size: 0.93rem;
+  }
+}
+
+.tetel-links {
+  @include card;
+  margin-top: $s3;
+  overflow: hidden;
+}
+
+.items-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $s3;
+  margin: $s5 0 $s2;
+
+  .section-label {
+    margin: 0;
+  }
+}
+
+.items {
+  display: grid;
+  gap: $s2;
+}
+
+details.item {
+  @include card;
+  overflow: hidden;
+  scroll-margin-top: calc(#{$top-h} + #{$s3});
+
+  > summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'kind chev'
+      'title chev';
+    gap: 2px $s3;
+    padding: $s3 $s4;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: $surface-2;
+    }
+  }
+
+  .item-kind {
+    grid-area: kind;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-3;
+  }
+
+  .item-title {
+    grid-area: title;
+    font-weight: 600;
+    color: $text;
+    line-height: 1.4;
+  }
+
+  .item-chev {
+    grid-area: chev;
+    align-self: center;
+    color: $text-3;
+    transition: transform 0.15s;
+  }
+
+  &[open] > summary {
+    border-bottom: 1px solid $line;
+
+    .item-chev {
+      transform: rotate(180deg);
+    }
+  }
+
+  .item-body {
+    padding: $s4;
+  }
+
+  &.k-outline .item-kind {
+    color: $accent;
+  }
+
+  &.k-task .item-kind {
+    color: $warn;
+  }
+}
+
+// ---------- gyakorlás ----------
+
+.run-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $s3;
+  flex-wrap: wrap;
+}
+
+.run-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.85rem;
+  color: $text-2;
+
+  .run-score {
+    color: $text-3;
+    font-size: 0.78rem;
+  }
+}
+
+.q-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px $s2;
+  font-size: 0.8rem;
+  color: $text-3;
+  margin-bottom: $s3;
+
+  .q-meta-sep {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: $text-3;
+  }
+
+  .last {
+    @include grade-colors;
+    color: var(--g);
+  }
+}
+
+.q-text {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  font-weight: 560;
+  color: $text;
+  text-wrap: pretty;
+
+  .katex {
+    font-size: 1.04em;
+  }
+
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+
+.options {
+  list-style: none;
+  margin: $s5 0 0;
+  padding: 0;
+  display: grid;
+  gap: $s2;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: $s3;
+  width: 100%;
+  padding: $s3 $s4;
+  border-radius: $r;
+  border: 1px solid $line-strong;
+  background: $surface;
+  color: $text;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.45;
+
+  &:hover:not(:disabled) {
+    background: $surface-2;
+    border-color: $accent-line;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: $surface-3;
+    font-family: $font-mono;
+    font-size: 0.8rem;
+    color: $text-2;
+  }
+
+  .opt-text {
+    padding-top: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &.option-correct {
+    border-color: $ok;
+    background: rgba(79, 196, 143, 0.09);
+
+    .opt-letter {
+      background: $ok;
+      color: #08160f;
+    }
+  }
+
+  &.option-wrong {
+    border-color: $bad;
+    background: rgba(239, 106, 120, 0.09);
+
+    .opt-letter {
+      background: $bad;
+      color: #1c0b0e;
+    }
+  }
+
+  &.option-dim {
+    opacity: 0.55;
+  }
+}
+
+.feedback {
+  margin-top: $s4;
+  padding: $s4;
+  border-radius: $r;
+  border: 1px solid;
+  scroll-margin-bottom: 110px;
+
+  &.feedback-ok {
+    border-color: rgba(79, 196, 143, 0.45);
+    background: rgba(79, 196, 143, 0.06);
+
+    .feedback-title {
+      color: $ok;
+    }
+  }
+
+  &.feedback-bad {
+    border-color: rgba(239, 106, 120, 0.45);
+    background: rgba(239, 106, 120, 0.06);
+
+    .feedback-title {
+      color: $bad;
+    }
+  }
+
+  .feedback-title {
+    display: flex;
+    align-items: center;
+    gap: $s2;
+    font-weight: 620;
+    margin-bottom: $s2;
+  }
+
+  .feedback-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: $s3;
+    font-size: 0.86rem;
+  }
+}
+
+.flashcard {
+  @include card;
+  padding: $s5;
+  min-height: 180px;
+
+  @include phone {
+    padding: $s4;
+  }
+
+  .card-answer {
+    margin-top: $s4;
+    padding-top: $s4;
+    border-top: 1px dashed $line-strong;
+  }
+}
+
+// ---------- vizsgaszimuláció ----------
+
+.phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.72rem;
+
+  li {
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: $text-3;
+    border: 1px solid $line;
+
+    &.done {
+      color: $text-2;
+      border-color: $line-strong;
+    }
+
+    &.on {
+      color: $accent-ink;
+      background: $accent;
+      border-color: $accent;
+    }
+  }
+
+  @include phone {
+    li:not(.on) {
+      display: none;
+    }
+  }
+}
+
+.phase {
+  margin-top: $s5;
+  display: grid;
+  gap: $s4;
+  align-content: start;
+
+  > .page-head {
+    margin-bottom: 0;
+  }
+
+  > .sticky-actions {
+    margin-top: $s2;
+  }
+}
+
+.timer {
+  @include card;
+  padding: $s4;
+  display: grid;
+  gap: $s1;
+  text-align: center;
+
+  .timer-label {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $text-3;
+  }
+
+  .timer-value {
+    font-size: clamp(2.4rem, 1.6rem + 4vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: $text;
+  }
+
+  .timer-bar {
+    height: 4px;
+    background: $surface-3;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: $s2;
+
+    div {
+      height: 100%;
+      background: $accent;
+    }
+  }
+
+  &.warn .timer-value {
+    color: $warn;
+  }
+
+  &.over {
+    border-color: rgba(239, 106, 120, 0.5);
+
+    .timer-value,
+    .timer-label {
+      color: $bad;
+    }
+
+    .timer-bar div {
+      background: $bad;
+    }
+  }
+}
+
+.notes {
+  display: grid;
+  gap: $s2;
+  font-size: 0.86rem;
+  color: $text-3;
+
+  textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 160px;
+    padding: $s3;
+    border-radius: $r;
+    border: 1px solid $line-strong;
+    background: $surface;
+    color: $text;
+    font-family: $font-mono;
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    &:focus {
+      @include focus-ring;
+    }
+  }
+}
+
+.notes-view,
+.full-solution {
+  @include card;
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: $s2;
+    padding: $s3 $s4;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    .icon {
+      margin-left: auto;
+      color: $text-3;
+    }
+  }
+
+  pre {
+    margin: 0;
+    padding: 0 $s4 $s4;
+    white-space: pre-wrap;
+    font-family: $font-mono;
+    font-size: 0.88rem;
+    color: $text-2;
+  }
+}
+
+.full-solution {
+  .fs-item {
+    padding: $s4;
+    border-top: 1px solid $line;
+  }
+
+  .fs-title {
+    font-weight: 600;
+    color: $text;
+    margin-bottom: $s3;
+  }
+}
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  @include card;
+  overflow: hidden;
+
+  li + li {
+    border-top: 1px solid $line;
+  }
+
+  label {
+    display: flex;
+    align-items: flex-start;
+    gap: $s3;
+    padding: $s3 $s4;
+    cursor: pointer;
+    color: $text-2;
+    line-height: 1.5;
+
+    &:hover {
+      background: $surface-2;
+    }
+
+    &.on {
+      color: $text;
+      background: rgba(79, 196, 143, 0.06);
+    }
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  input:focus-visible + .cl-box {
+    @include focus-ring;
+  }
+
+  .cl-box {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    border-radius: 4px;
+    border: 1.5px solid $line-strong;
+    color: #08160f;
+  }
+
+  label.on .cl-box {
+    background: $ok;
+    border-color: $ok;
+  }
+}
+
+.checklist-sum {
+  color: $text-2;
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  @include card;
+  overflow: hidden;
+}
+
+.history-row {
+  @include grade-colors;
+  display: flex;
+  align-items: center;
+  gap: $s3;
+  padding: $s2 $s2 $s2 $s4;
+  box-shadow: inset 3px 0 0 var(--g);
+
+  & + & {
+    border-top: 1px solid $line;
+  }
+
+  a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: $text;
+    padding: 4px 0;
+
+    .num.muted {
+      font-size: 0.78rem;
+    }
+  }
+
+  .tr-grade::before {
+    background: var(--g);
+  }
+
+  @include phone {
+    .tr-grade {
+      display: none;
+    }
+  }
+}
+
+// ---------- eredmények ----------
+
+.card-block {
+  @include card;
+  padding: $s4;
+
+  > .empty {
+    margin: 0;
+  }
+}
+
+.results .stat-strip,
+.results .page-head,
+.results .section-label,
+.results .card-block {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.results .section-label {
+  margin-top: $s6;
+}
+
+.tetel-grid {
+  list-style: none;
+  margin: $s4 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0 $s5;
+
+  @include desktop-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tg-row {
+  @include grade-colors;
+  display: grid;
+  grid-template-columns: 2.6ch 1fr;
+  gap: 0 $s2;
+  padding: $s2 0;
+  border-bottom: 1px solid $line;
+  color: $text;
+  font-size: 0.92rem;
+
+  &:hover .tg-title {
+    color: $accent;
+  }
+
+  .tg-num {
+    color: $text-3;
+  }
+
+  .tg-state {
+    grid-column: 2;
+    font-size: 0.8rem;
+    color: $text-2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--g);
+    }
+  }
+}
+
+.hbars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+
+  a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(80px, 2fr) 4ch 6ch;
+    align-items: center;
+    gap: $s3;
+    padding: 6px 4px;
+    border-radius: $r-sm;
+    color: $text-2;
+    font-size: 0.86rem;
+
+    &:hover {
+      background: $surface-2;
+      color: $text;
+
+      .hb-fill {
+        background: #8ec2f8;
+      }
+    }
+
+    @include phone {
+      grid-template-columns: minmax(0, 1fr) 4ch;
+
+      .hb-track {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      .hb-n {
+        display: none;
+      }
+    }
+  }
+
+  .hb-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    .num {
+      color: $text-3;
+    }
+  }
+
+  .hb-track {
+    height: 10px;
+    background: $surface-3;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .hb-fill {
+    display: block;
+    height: 100%;
+    background: $accent;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .hb-value {
+    text-align: right;
+    color: $text;
+  }
+
+  .hb-n {
+    text-align: right;
+    color: $text-3;
+    font-size: 0.78rem;
+  }
+}
+
+.weak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $s2;
+  margin-top: $s4;
+  padding-top: $s3;
+  border-top: 1px solid $line;
+  font-size: 0.9rem;
+  color: $text-2;
+}
+
+.day-chart {
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .grid {
+    stroke: $line;
+    stroke-width: 1;
+  }
+
+  .axis {
+    stroke: $line-strong;
+    stroke-width: 1;
+  }
+
+  .tick {
+    fill: $text-3;
+    font-family: $font-mono;
+    font-size: 11px;
+  }
+
+  .val {
+    fill: $text;
+    font-family: $font-mono;
+    font-size: 11px;
+  }
+
+  .hit {
+    fill: transparent;
+  }
+
+  .bar {
+    fill: $accent;
+    transition: fill 0.12s;
+
+    &.on {
+      fill: #98c7f9;
+    }
+  }
+
+  g:focus {
+    outline: none;
+  }
+
+  g:focus-visible .hit {
+    stroke: $accent;
+    stroke-width: 1;
+  }
+
+  .chart-tip {
+    margin-top: $s2;
+    font-size: 0.8rem;
+    color: $text-3;
+    min-height: 1.5em;
+  }
+}
+
+.data-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88rem;
+
+  th,
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid $line;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-3;
+    font-weight: 500;
+  }
+
+  .r {
+    text-align: right;
+  }
+
+  a {
+    color: $text;
+
+    &:hover {
+      color: $accent;
+    }
+  }
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.data-actions .danger-zone {
+  margin-top: $s5;
+  padding-top: $s4;
+  border-top: 1px solid $line;
+}
+
+// ---------- kereső ----------
+
+.search {
+  margin-bottom: $s5;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: $s3;
+  padding: 0 $s4;
+  min-height: 48px;
+  border-radius: $r;
+  border: 1px solid $line-strong;
+  background: $surface;
+  color: $text-3;
+
+  &:focus-within {
+    @include focus-ring;
+    outline-offset: 0;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+    color: $text;
+    font-size: 1rem;
+    padding: 10px 0;
+
+    &::placeholder {
+      color: $text-3;
+    }
+  }
+}
+
+.search-results {
+  @include card;
+  margin-top: $s2;
+  padding: $s2 0;
+
+  > p {
+    padding: $s2 $s4;
+  }
+
+  .search-count {
+    font-size: 0.78rem;
+    color: $text-3;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: min(60vh, 560px);
+    overflow-y: auto;
+  }
+
+  li + li {
+    border-top: 1px solid $line;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px $s4;
+    color: $text;
+
+    &:hover {
+      background: $surface-2;
+    }
+  }
+
+  .sr-title {
+    font-weight: 600;
+    font-size: 0.93rem;
+  }
+
+  .sr-snippet {
+    color: $text-3;
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  mark {
+    background: rgba(216, 179, 74, 0.25);
+    color: $text;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+}

@@ -1,0 +1,258 @@
+@use 'tokens' as *;
+
+// A tananyag és a kidolgozások szövege (HTML a content/ mappából, KaTeX előrenderelve).
+
+.prose {
+  color: $text-2;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+
+  > * + * {
+    margin-top: 0.8em;
+  }
+
+  p,
+  li {
+    max-width: 75ch;
+  }
+
+  strong {
+    color: $text;
+    font-weight: 620;
+  }
+
+  em {
+    color: $text;
+  }
+
+  h3 {
+    color: $text;
+    font-size: 1.08rem;
+    font-weight: 620;
+    margin-top: 1.6em;
+    letter-spacing: -0.01em;
+  }
+
+  h4 {
+    color: $text;
+    font-size: 1rem;
+    margin-top: 1.3em;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.35em;
+    margin-bottom: 0;
+
+    li + li {
+      margin-top: 0.35em;
+    }
+
+    li::marker {
+      color: $text-3;
+    }
+  }
+
+  // definíció és lényeg dobozok
+  .def,
+  .key {
+    border: 1px solid $line;
+    border-left: 3px solid $accent;
+    background: rgba(106, 174, 245, 0.06);
+    border-radius: 0 $r $r 0;
+    padding: $s3 $s4;
+    color: $text;
+
+    > * + * {
+      margin-top: 0.55em;
+    }
+  }
+
+  .key {
+    border-left-color: $warn;
+    background: rgba(216, 179, 74, 0.06);
+  }
+
+  // a tételek szövegében a definíció egy bekezdés
+  p.def {
+    max-width: none;
+  }
+
+  .bt {
+    font-family: $font-mono;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $accent;
+    font-weight: 500;
+  }
+
+  .key .bt {
+    color: $warn;
+  }
+
+  .note {
+    font-size: 0.9rem;
+    color: $text-3;
+    border-left: 2px solid $line-strong;
+    padding-left: $s3;
+  }
+
+  .src {
+    font-size: 0.85rem;
+    color: $text-3;
+  }
+
+  // táblázatok
+  .scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid $line;
+    border-radius: $r;
+    scrollbar-width: thin;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid $line;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: $text;
+    background: $surface-2;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  // ábrák: a grafikonok fehér hátterűek, ezért világos kártyán állnak
+  figure {
+    margin: 1.2em 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $s2;
+    justify-content: center;
+  }
+
+  figure img {
+    display: block;
+    flex: 1 1 280px;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: $r;
+    padding: 6px;
+  }
+
+  figure img:only-of-type {
+    flex-basis: auto;
+    max-width: min(100%, 680px);
+  }
+
+  figcaption {
+    flex-basis: 100%;
+    font-size: 0.86rem;
+    color: $text-3;
+    text-align: center;
+    max-width: 70ch;
+    margin: 0 auto;
+  }
+
+  // képletek
+  .katex {
+    font-size: 1.06em;
+    color: $text;
+  }
+
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0;
+    margin: 0.6em 0;
+    scrollbar-width: thin;
+  }
+
+  p:has(> .katex-display:only-child) {
+    max-width: none;
+  }
+
+  @include phone {
+    font-size: 0.97rem;
+
+    .katex-display {
+      font-size: 0.92em;
+    }
+  }
+}
+
+// heti oldal: számozott szakaszok (a forrás a 3.2. pontra is hivatkozik)
+.prose-col {
+  counter-reset: sec;
+  min-width: 0;
+}
+
+.prose-section {
+  counter-increment: sec;
+  counter-reset: sub;
+  scroll-margin-top: calc(#{$top-h} + #{$s4});
+  padding-top: $s3;
+
+  & + & {
+    margin-top: $s6;
+    border-top: 1px solid $line;
+    padding-top: $s5;
+  }
+
+  > h2 {
+    color: $text;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    font-weight: 640;
+    margin-bottom: $s4;
+    text-wrap: balance;
+
+    &::before {
+      content: counter(sec) '. ';
+      color: $text-3;
+      font-family: $font-mono;
+      font-weight: 400;
+      font-size: 0.9em;
+    }
+  }
+
+  .prose h3::before {
+    counter-increment: sub;
+    content: counter(sec) '.' counter(sub) '. ';
+    color: $text-3;
+    font-family: $font-mono;
+    font-weight: 400;
+    font-size: 0.92em;
+  }
+}
+
+.sources {
+  margin-top: $s6;
+  padding-top: $s4;
+  border-top: 1px solid $line;
+  font-size: 0.85rem;
+  color: $text-3;
+}

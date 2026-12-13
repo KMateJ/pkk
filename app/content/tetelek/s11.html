@@ -1,0 +1,181 @@
+<section id="s11" data-title="Credit VaR, CreditMetrics" data-weeks="9. hét">
+<h2>11. tétel: Credit VaR, CreditMetrics</h2>
+<p class="lead">Hitelkockázati kockáztatott érték számítási módszerek. Creditmetrics módszertan. Átmenetmátrix, átmenetvalószínűségek.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>A hitelkockázati VaR definíciója: horizont (1 év), megbízhatósági szint, valós és kockázatsemleges PD szerepe, hitelkorreláció.</li>
+<li>A számítási módszerek áttekintése: Vasicek-modell (WCDR), CreditRisk+, CreditMetrics – csak csőd vagy csőd és leminősítés.</li>
+<li>Minősítések és átmenetmátrix: definíció, tulajdonságok (sorösszeg 1, elnyelő csődállapot), becslés.</li>
+<li>Több- és tört periódusú mátrix: Markov-feltevés, \(M^n\), \(M^t=H\Lambda^tH^{-1}\); a feltevés korlátai (rating-momentum).</li>
+<li>A CreditMetrics lépései: mai érték, kimenetek, átértékelés (forward görbe + felár), portfólió-kimenetek, eloszlás, VaR.</li>
+<li>Korrelált migráció: Gauss-kopula, küszöbértékek, Cholesky-felbontás, Monte-Carlo szimuláció.</li>
+<li>Számpélda (8. handout): \(P_0=3797{,}71\), \(\mathrm{VaR}_{90\%}=755{,}46\).</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a hitelkockázati kockáztatott érték, és milyen modellezési döntéseket igényel a számítása?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Az a hitelezési veszteség, amelyet \(T\) időhorizonton \(X\) megbízhatósági szinten nem lépünk túl (a veszteségeloszlás \(X\)-kvantilise). A veszteség forrása lehet csak a nemteljesítés (csőd), vagy a leminősítésből és a felárváltozásból eredő értékvesztés is.</p>
+<ul>
+<li><strong>Horizont és szint:</strong> banki könyvi (nem kereskedési) tételekre jellemzően 1 év (piaci kockázatnál 1 vagy 10 nap); a szabályozói tőke (IRB) 1 év, 99,9%; gazdasági tőkéhez a bank más szintet is választhat.</li>
+<li><strong>Kétféle valószínűség:</strong> a horizontbeli kimenetek (csőd, migráció) valószínűsége <em>valós</em> (historikus) PD, mert szcenárióelemzést végzünk; a horizontbeli átértékelés viszont árazás, ezért ott a piaci felárakba épített <em>kockázatsemleges</em> PD jelenik meg. A valós PD kisebb a kockázatsemlegesnél.</li>
+<li><strong>Hitelkorreláció:</strong> a csődök nem függetlenek (közös gazdasági ciklus: recesszióban szinte minden adós PD-je nő, stresszben a korreláció is nő). Korreláció nélkül nagy portfólió veszteségeloszlása közel szimmetrikus, korrelációval erősen jobbra ferde, vastag farkú.</li>
+<li><strong>Viszonyítási pont:</strong> a szemináriumi számításban \(\mathrm{VaR}=P_0-V_{\text{krit}}\), azaz a mai értékhez mért értékvesztés.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hasonlítsa össze a hitelkockázati VaR számítási módszereit (Vasicek-modell, CreditRisk+, CreditMetrics)!</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th></th><th>Vasicek (ASRF)</th><th>CreditRisk+ (CSFP, 1997)</th><th>CreditMetrics (JPMorgan, 1997)</th></tr></thead>
+<tbody>
+<tr><td>Veszteség</td><td>csak csőd</td><td>csak csőd (aktuáriusi szemlélet)</td><td>csőd és leminősítés (átértékelés)</td></tr>
+<tr><td>Korreláció</td><td>egyfaktoros Gauss-kopula, \(\rho\)</td><td>a várható csődráta bizonytalansága</td><td>Gauss-kopula a migrációkra</td></tr>
+<tr><td>Számítás</td><td>zárt képlet</td><td>Poisson / negatív binomiális eloszlás</td><td>átmenetmátrix, átértékelés, MC</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Vasicek:</strong> a csődráta \(X\)-percentilise
+\[ \mathrm{WCDR}(T,X)=N\!\left(\frac{N^{-1}(\mathrm{PD})+\sqrt{\rho}\,N^{-1}(X)}{\sqrt{1-\rho}}\right), \]
+nagy, granulált portfólió \(X\)-percentilisű vesztesége \(\sum_i\mathrm{EAD}_i\,\mathrm{LGD}_i\,\mathrm{WCDR}_i\) (\(\rho\): az eszközhozamok korrelációja, közelítőleg a részvényhozamoké). \(T=1\) év, \(X=99{,}9\%\) mellett ez az IRB-tőke alapja (8. tétel). Hátránya: kevés farokkorreláció, leminősítést nem kezel.</li>
+<li><strong>CreditRisk+:</strong> \(n\) hitel, átlagos PD \(q\): a csődök száma közelítőleg Poisson, \(P(m)=e^{-qn}(qn)^m/m!\). Ha a várható csődszám gamma-eloszlású (\(\mu\), \(\sigma\)), a csődszám negatív binomiális (\(\alpha=\mu^2/\sigma^2\), \(p=\sigma^2/(\mu+\sigma^2)\)); a csődráta bizonytalansága hozza a korrelációt: \(\mu=4\) mellett a 99,9%-os percentilis \(\sigma=0\)-nál 11, \(\sigma=10\)-nél 98 csőd.</li>
+<li><strong>CreditMetrics:</strong> az év végi minősítést szimulálja és a pozíciót minden minősítésben újraértékeli, így a hitelminőség romlásából eredő (még nem realizált) veszteséget is méri.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi az átmenetmátrix, milyen tulajdonságai vannak, és hogyan becsülik?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> \(M=[m_{ij}]\), ahol \(m_{ij}\) annak (valós) valószínűsége, hogy a periódus elején \(i\) minősítésű adós a periódus végén \(j\) minősítésű (\(i\). sor, \(j\). oszlop).</p>
+<ul>
+<li>\(m_{ij}\ge0\), minden sor összege 1; a csőd <strong>elnyelő állapot</strong>, utolsó sora \((0,\dots,0,1)\). Az utolsó oszlop az egyes minősítések egy periódusra vett PD-je.</li>
+<li><strong>Becslés:</strong> historikus migrációs gyakoriságokból (pl. S&amp;P 1981–2020, 1 év: A → A 92,61%, A → BBB 5,23%, A → D 0,05%); a bank belső minősítési skálájára is felállítható.</li>
+<li><strong>Minősítési skála:</strong> befektetési kategória AAA/Aaa – BBB/Baa, spekulatív (bóvli) BB/Ba és alatta, D = csőd; a minősítés a kibocsátó fizetési képességét és hajlandóságát jellemzi (Moody's, S&amp;P, Fitch).</li>
+<li>A handout mátrixa (sorok és oszlopok: A, B, C, D):
+\[ M=\begin{pmatrix}0{,}80&amp;0{,}15&amp;0{,}03&amp;0{,}02\\ 0{,}10&amp;0{,}70&amp;0{,}10&amp;0{,}10\\ 0{,}05&amp;0{,}15&amp;0{,}60&amp;0{,}20\\ 0&amp;0&amp;0&amp;1\end{pmatrix} \]</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan számítható az átmenetmátrix több évre és tört periódusra? Milyen feltételezésre épül, és mik a korlátai?</summary>
+<div class="a">
+<p><strong>Feltevés (Markov-lánc):</strong> a következő periódus migrációja csak a jelenlegi minősítéstől függ, az előzményektől nem; az egymást követő periódusok migrációi függetlenek, és a mátrix időben állandó.</p>
+<ul>
+<li><strong>Két év:</strong> a teljes valószínűség tétele szerint \(m^{(2)}_{ij}=\sum_k m_{ik}m_{kj}\), azaz \(M^{(2)}=M\cdot M\); általában \(M^{(n)}=M^n\).</li>
+<li><strong>Tört periódus:</strong> \(M^{(t)}=M^t\) (fél év \(\sqrt M\), egy hónap \(M^{1/12}\), 1,5 év \(M^{1{,}5}\)), sajátérték-felbontással:
+\[ M=H\Lambda H^{-1}\ \Rightarrow\ M^t=H\Lambda^tH^{-1}, \]
+\(\Lambda\): a sajátértékek diagonális mátrixa (\(\Lambda^t\): az elemek \(t\)-edik hatványa), \(H\): a sajátvektorok mátrixa. Alternatíva a binomiális sor: \(M^t=\sum_{k\ge0}\binom{t}{k}(M-I)^k\) (konvergens, ha minden \(m_{ii}\gt0{,}5\)).</li>
+<li><strong>Ellenőrzés:</strong> nemnegatív elemek, sorösszeg 1, \(\sqrt M\cdot\sqrt M=M\); tört hatványnál kis negatív elemek előfordulhatnak.</li>
+<li><strong>Korlátok:</strong> a <em>rating-momentum</em> (a nemrég leminősített adós nagyobb eséllyel minősül le ismét) sérti a Markov-feltevést, ezért a hatványozott mátrix alulbecsli a nagy leminősítések és a csőd gyakoriságát; a migrációs valószínűségek a gazdasági ciklussal is változnak.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: A handout mátrixa mellett mekkora a B minősítésű adós féléves, 1,5 éves és 2 éves átmenet-valószínűsége? Miért nem 20% a 2 éves PD?</summary>
+<div class="a">
+<p>Adott: \(M\) B sora (A/B/C/D): 0,10 / 0,70 / 0,10 / 0,10.</p>
+<ol>
+<li><strong>2 év (\(M^2\) B sora),</strong> a B sort szorozzuk \(M\) oszlopaival:
+A: \(0{,}1\cdot0{,}8+0{,}7\cdot0{,}1+0{,}1\cdot0{,}05=0{,}155\); B: \(0{,}1\cdot0{,}15+0{,}7\cdot0{,}7+0{,}1\cdot0{,}15=0{,}520\); C: \(0{,}1\cdot0{,}03+0{,}7\cdot0{,}1+0{,}1\cdot0{,}6=0{,}133\); D: \(0{,}1\cdot0{,}02+0{,}7\cdot0{,}1+0{,}1\cdot0{,}2+0{,}1\cdot1=0{,}192\).</li>
+<li><strong>Tört hatványok:</strong> a sajátértékek \(1;\ 0{,}917;\ 0{,}670;\ 0{,}513\) (mind pozitív, így \(\Lambda^t\) valós). \(\sqrt M\) B sora: 0,057 / 0,830 / 0,062 / 0,051; \(M^{1{,}5}\) B sora: 0,132 / 0,599 / 0,122 / 0,147. A sajátérték-felbontás és a binomiális sor ugyanezt adja.</li>
+<li><strong>Értelmezés:</strong> felbontva
+\[ 0{,}192=\underbrace{0{,}10}_{\text{1. év}}+\underbrace{0{,}1\cdot0{,}02+0{,}7\cdot0{,}1+0{,}1\cdot0{,}2}_{=0{,}092\ (\text{2. év})} . \]
+Az első évben csődbe mentek kiesnek: a második évben csak a túlélő 90% hordoz csődkockázatot (feltételes PD-jük az új minősítésük szerint \(0{,}092/0{,}9\approx10{,}2\%\)), ezért \(19{,}2\%\lt2\cdot10\%\). Ugyanezért a féléves PD \(5{,}07\%\gt10\%/2\): a második félévben már csak a túlélők mehetnek csődbe, így a féléves PD-nek a fele értéknél nagyobbnak kell lennie.</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> A B adós PD-je: 0,5 év 5,07%, 1 év 10%, 1,5 év 14,7%, 2 év 19,2%.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a CreditMetrics módszertan lépéseit és feltevéseit!</summary>
+<div class="a">
+<p>A csődön túl a <strong>leminősítésből</strong> eredő értékvesztést is méri: a horizont végén minden lehetséges minősítésben újraértékeli a pozíciót, így diszkrét értékeloszlást kap.</p>
+<ol>
+<li><strong>Mai érték</strong> a kockázatmentes hozamgörbe és a jelenlegi (\(i\)) minősítés felára mellett: \(P_0=\sum_t CF_t/(1+r_t+s_i)^t\).</li>
+<li><strong>Kimenetek:</strong> a horizontvégi (1 év) minősítések valószínűségei az átmenetmátrix \(i\). sorából.</li>
+<li><strong>Átértékelés minden \(j\) minősítésre:</strong>
+\[ V_1(j)=CF_1+\sum_{t\ge2}\frac{CF_t}{(1+f_{1,t}+s_j)^{t-1}}, \]
+\(CF_1\): az 1. év végi (már megkapott) pénzáramlás, \(f_{1,t}\): az 1 év múlva induló forward hozam (vízszintes görbénél \(r\)), \(s_j\): az új minősítés felára. Csőd esetén \(V_1\) = megtérülés (\(R\cdot\) kitettség; a szemináriumi feladatban 0).</li>
+<li><strong>Portfólió:</strong> a kötvények kimeneteinek minden kombinációja; függetlenség esetén az együttes valószínűség a sorvalószínűségek szorzata (\(p_{jk}=m_{ij}\,m_{i'k}\)), korrelált migrációnál Gauss-kopula és MC szimuláció.</li>
+<li><strong>Eloszlás és VaR:</strong> a kimeneteket érték szerint növekvő sorba rendezzük, a valószínűségeket kumuláljuk; kritikus érték az a kimenet, ahol a kumulált valószínűség először meghaladja \(1-X\)-et; \(\mathrm{VaR}_X=P_0-V_{\text{krit}}\).</li>
+</ol>
+<p><strong>Feltevések:</strong> a migrációs valószínűségek az átmenetmátrixból (Markov-tulajdonság); a minősítésenkénti felárak a horizont végén a maiak (vagy egy felárindexből szimulált görbék); a megtérülés ismert (vagy empirikus eloszlásból húzott); a korrelációt a részvényhozamok korrelációja közelíti.</p>
+<p><strong>Sok partner esetén</strong> minden szimulációs futásban az összes partner év végi minősítését szimuláljuk: nem csőd → átértékelés, csőd → veszteség \(\mathrm{EAD}\cdot(1-R)\). Kereskedési könyvben ugyanez rövidebb (pl. 10 napos) mátrixszal és minősítésenként szimulált felárváltozással.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan modellezzük a korrelált minősítésváltozást (Gauss-kopula)? Hogyan kapjuk a küszöbértékeket?</summary>
+<div class="a">
+<ul>
+<li>Minden adóshoz egy standard normális \(x\) (látens változó, standardizált eszközhozam) tartozik. A kategóriákat a mátrixsor <strong>kumulált valószínűségeiből</strong> számolt küszöbök jelölik ki, a legjobb minősítéstől a csőd felé:
+\[ z_k=N^{-1}\Big(\sum_{l\le k}m_{il}\Big):\qquad x\lt z_1\Rightarrow\text{legjobb},\quad z_{k-1}\lt x\lt z_k\Rightarrow k\text{-adik},\quad x\gt z_{\text{utolsó}}\Rightarrow\text{csőd}. \]
+Így minden adós marginális migrációs valószínűségei pontosan a mátrix sorával egyeznek.</li>
+<li><strong>Korreláció:</strong> az \(x\)-ek korrelációja az eszközhozamoké, ezt a részvényhozamok korrelációjával közelítjük. Két adósra Cholesky-felbontással (\(u_1,u_2\sim N(0,1)\) függetlenek):
+\[ x_1=u_1,\qquad x_2=\rho\,u_1+\sqrt{1-\rho^2}\,u_2 ; \]
+több adósra \(x=Lu\), ahol \(\Sigma=LL^\top\) a korrelációs mátrix Cholesky-felbontása.</li>
+<li><strong>MC lépései:</strong> (1) független \(u\)-k húzása; (2) \(x=Lu\); (3) minősítés a küszöbökből; (4) átértékelés; (5) sok futás után a portfólióértékek \(1-X\) percentilise a kritikus érték.</li>
+<li>Ekvivalens alak: \(U=N(x)\) egyenletes eloszlású, a küszöbök ekkor maguk a kumulált valószínűségek \([0,1]\)-en. Nagyobb \(\rho\) mellett gyakoribb az együttes leminősülés és csőd, vastagabb a bal farok.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: CreditMetrics VaR egy annuitásból és egy kötvényből álló portfólióra (8. handout, \(T=1\) év, \(X=90\%\))</summary>
+<div class="a">
+<p>Adott: „B” minősítésű 4 éves annuitás (évi 1000) + „C” minősítésű 5 éves kötvény (kupon 20%, NÉ 1000, éves fizetés). Kockázatmentes hozam 10% (vízszintes), felár A/B/C: 1/5/12%, a felárak nem változnak, csődnél az érték 0. A handout \(M\) mátrixa, független migrációk.</p>
+<ol>
+<li><strong>Mai érték:</strong> annuitás \(\sum_{t=1}^{4}1000/1{,}15^t=2854{,}98\); kötvény \(\sum_{t=1}^{4}200/1{,}22^t+1200/1{,}22^5=942{,}73\); \(P_0=3797{,}71\).</li>
+<li><strong>Év végi értékek</strong> (az 1. évi pénzáramlással, a hátralévőket az új minősítés hozamával diszkontálva), pl. annuitás B-ben \(1000+\sum_{t=1}^{3}1000/1{,}15^t=3283{,}23\):
+<div class="scroll"><table>
+<thead><tr><th>Új minősítés</th><th>A (11%)</th><th>B (15%)</th><th>C (22%)</th><th>D</th></tr></thead>
+<tbody>
+<tr><td>Annuitás</td><td>3443,71</td><td>3283,23</td><td>3042,24</td><td>0</td></tr>
+<tr><td>Kötvény</td><td>1479,22</td><td>1342,75</td><td>1150,13</td><td>0</td></tr>
+</tbody>
+</table></div></li>
+<li><strong>Együttes valószínűségek:</strong> \(p_{jk}=m_{Bj}\,m_{Ck}\), 16 kimenet; a legvalószínűbb (B, C): \(0{,}7\cdot0{,}6=0{,}42\), értéke \(3283{,}23+1150{,}13=4433{,}35\).</li>
+<li><strong>Alsó farok</strong> érték szerint rendezve (jelölés: (annuitás, kötvény) új minősítése):
+<div class="scroll"><table>
+<thead><tr><th>Kimenet</th><th>Érték</th><th>Valószínűség</th><th>Kumulált</th></tr></thead>
+<tbody>
+<tr><td>(D, D)</td><td>0</td><td>0,020</td><td>0,020</td></tr>
+<tr><td>(D, C)</td><td>1150,13</td><td>0,060</td><td>0,080</td></tr>
+<tr><td>(D, B)</td><td>1342,75</td><td>0,015</td><td>0,095</td></tr>
+<tr><td>(D, A)</td><td>1479,22</td><td>0,005</td><td>0,100</td></tr>
+<tr><td>(C, D)</td><td>3042,24</td><td>0,020</td><td>0,120</td></tr>
+</tbody>
+</table></div></li>
+<li><strong>Kritikus érték:</strong> a kumulált valószínűség (D, A)-nál pontosan 10%, először (C, D)-nél haladja meg: \(V_{\text{krit}}=3042{,}24\).</li>
+<li><strong>Korrelált változat</strong> (gyakorló feladat, \(\rho=0{,}2\), MC). Küszöbök az annuitásra (B sor, kumulált 0,1 / 0,8 / 0,9): A, ha \(x\lt-1{,}28\); B, ha \(-1{,}28\lt x\lt0{,}84\); C, ha \(0{,}84\lt x\lt1{,}28\); D, ha \(x\gt1{,}28\). A kötvényre (C sor, kumulált 0,05 / 0,2 / 0,8): A, ha \(x\lt-1{,}645\); B, ha \(-1{,}645\lt x\lt-0{,}84\); C, ha \(-0{,}84\lt x\lt0{,}84\); D, ha \(x\gt0{,}84\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(\mathrm{VaR}_{90\%}=3797{,}71-3042{,}24=755{,}46\).</p>
+<p class="note">A 10%-os határ éppen az annuitás csődvalószínűsége: „legalább 10%” szabállyal a kritikus érték 1479,22 (VaR 2318,49) lenne – diszkrét eloszlásnál a VaR ugrik; a szemináriumi R-megoldás ezért \(X=0{,}89\)-cel számol, ami egyértelműen 755,46-ot ad. Mivel ez a határ az annuitás marginális PD-je, a korreláció sem mozdítja el, a MC-becslés viszont itt instabil (a szemináriumi Excel 500 futásos szimulációja 2454,96-ot adott). A korreláció a farok összetételét változtatja: (D, D) valószínűsége \(\rho=0{,}2\)-nél kb. 0,031 a független 0,020 helyett (saját számítás).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Miért valós valószínűséggel súlyozzuk a kimeneteket, de felárakkal értékelünk?</strong> A kimenetek súlyozása szcenárióelemzés (valós világ), az egyes kimenetekben a pozíció értéke viszont piaci ár, amely a kockázatsemleges PD-t tartalmazó felárakból adódik.</li>
+<li><strong>Mi az állandó kockázati szint feltevése?</strong> A portfóliót periodikusan visszaállítják az eredeti minősítésre (pl. havonta csak BBB), így a havi mátrix 12 független ismétlése adja a kimeneteket. BBB csőd: tartásnál 0,0017, havi visszaállítással \(12\cdot0{,}0001\cdot0{,}9999^{11}\approx0{,}0012\); a VaR és az ES jellemzően kisebb, mint vásárlás és tartás mellett.</li>
+<li><strong>Miért ugrik a credit VaR a megbízhatósági szinttel?</strong> Mert az értékeloszlás diszkrét. Hull 19.1: 2 éves BB zérókupon-kötvény (907,03), 1 hónapos horizont: 99,9% felett VaR 507,03, 99,633% és 99,9% között 44,17, 99%-on 2,92.</li>
+<li><strong>Hogyan kezeli a módszer a derivatívákat?</strong> Ha az 1. évben nincs csőd, a veszteség a CVA változása: \(\sum_i(1-R)(q_i^*-q_i)v_i\), ahol \(q_i^*\) az új minősítés felárgörbéjéből adódó PD (javulásnál negatív).</li>
+<li><strong>Mi történik \(M^n\)-nel, ha \(n\to\infty\)?</strong> Mivel a csőd elnyelő és minden állapotból elérhető, minden sor a \((0,\dots,0,1)\)-hez tart: hosszú távon minden adós csődbe megy (az 1-nél kisebb sajátértékek hatványai eltűnnek).</li>
+<li><strong>Miben más a credit VaR, mint a piaci VaR?</strong> Hosszabb horizont (1 év vs. 1–10 nap), erősen ferde, diszkrét eloszlás, kevés adat (ritka csődök), a korreláció nehezen becsülhető.</li>
+<li><strong>Mi a Vasicek-modell és a CreditMetrics közös pontja?</strong> Mindkettő Gauss-kopulával modellezi a függőséget: a látens eszközhozam egy küszöb alá/fölé kerülése jelenti a csődöt (CreditMetrics-ben több küszöb a minősítésekhez).</li>
+</ul>
+</div>
+</details>
+</section>

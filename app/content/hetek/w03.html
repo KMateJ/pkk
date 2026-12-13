@@ -1,0 +1,110 @@
+<article id="w03" data-num="3" data-date="2026.09.29." data-title="Kötvények kockáztatott értéke" data-lecture="Öcsi Béla – kötvény VaR: leképezés (mapping), RiskMetrics-csúcspontok, cash-flow mapping" data-seminar="kötvények kockáztatott értéke (duration, konvexitás, cash-flow mapping, Monte Carlo)">
+<p class="lead">Kötvények kockáztatott értéke: leképezés instrumentumtípusonként, duration-alapú (delta-normál) kötvény-VaR, a hozamgörbe-pontok mint kockázati tényezők, cash-flow mapping és szimulációs módszerek, a módszerek összevetésével.</p>
+<section id="w03-s1"><h2>A portfólió-VaR számítás lépései (emlékeztető)</h2>
+<p>A portfóliót először „szétszedjük”, majd „újra összerakjuk” (RiskMetrics-logika):</p>
+<ol>
+<li><strong>Leképezés (mapping):</strong> a pozíciót olyan „elemi piaci termékekre”, azaz <em>kockázati tényezőkre</em> bontjuk, amelyek hozama csak „saját magától függ” és megfigyelhető (van rá adat). RiskMetrics: a pozíció pénzáramlásokkal való leírása a mapping; a pénzáramlások időszerkezetét pedig úgy egyszerűsítjük, hogy a tényleges cash flow-kat standard lejáratú pontokra, ún. <em>RiskMetrics-csúcspontokra (vertices)</em> osztjuk szét (<em>cash-flow mapping</em>).</li>
+<li><strong>A kockázati tényezők eloszlása:</strong> ismert eloszlásfüggvény (pl. normális), vagy „szimulált” eloszlás?</li>
+<li><strong>A portfólió P/L-eloszlása</strong> (összetett eloszlás): a tényezők együttmozgásának figyelembevételével.</li>
+</ol>
+<p>A meghatározó kérdések: az értékváltozás a tényezők hozamának <em>lineáris vagy nemlineáris</em> függvénye; ismert-e a tényezőhozamok eloszlásának típusa; hogyan kezeljük az együttmozgást. Módszerek: <em>analitikus</em> – delta-normál (parametrikus, variancia–kovariancia) módszer; <em>historikus</em> módszer; <em>szimuláció</em> – historikus szimuláció (bootstrapping: mintavétel a historikus adatokból) és Monte Carlo-szimuláció ismert vagy becsült eloszlásokból.</p>
+<div class="def"><p class="bt">Delta-normál VaR (normális hozamok)</p>
+<p>\(r\sim N(\mu_r,\sigma_r)\Rightarrow \Delta V=V r\sim N(V\mu_r,\,V\sigma_r)\), és \(P(\Delta V\lt \mathrm{VaR})=1-\alpha\), így \[ \mathrm{VaR}(\%)=\mu_r+\sigma_r\,N^{-1}(1-\alpha),\qquad \mu_r=0\text{ esetén: }\ \mathrm{VaR}=\text{„szorzó”}\cdot\text{pozícióméret}\cdot\text{szórás}, \] ahol a szorzó \(N^{-1}(1-\alpha)=-1{,}645\) (\(\alpha=95\%\)), illetve \(-2{,}326\) (\(\alpha=99\%\)); a negatív előjel a veszteséget jelzi (a továbbiakban a VaR-t pozitív veszteségösszegként, \(|N^{-1}(1-\alpha)|\)-val írjuk). A normális eloszlás várható alsóági vesztesége (expected shortfall, ES) és a több tényezős (\(w_i=V_i/V\) súlyok, \(C\) kovariancia-, \(R\) korrelációs mátrix, \(\sigma\) szórásvektor) delta-normál VaR: \[ \mathrm{ES}=\mu-\sigma\,\frac{e^{-Y^2/2}}{\sqrt{2\pi}\,(1-\alpha)},\ \ Y=N^{-1}(1-\alpha);\qquad \mathrm{VaR}=\text{szorzó}\cdot\sigma_p=\text{szorzó}\cdot\sqrt{w^{\top}Cw}=\text{szorzó}\cdot\sqrt{(w\circ\sigma)^{\top}R\,(w\circ\sigma)} . \] Az ES 99%-os „szorzója” 2,66 (a VaR 2,326-os szorzója helyett). \(h\) napos horizontra \(\sigma\sqrt{h}\) (pl. éves szórásból napi: \(/\sqrt{252}\)) – ez csak független, azonos eloszlású (loghozam-)változásokra korrekt.</p>
+</div>
+</section>
+<section id="w03-s2"><h2>Leképezés instrumentumtípusonként</h2>
+<ul>
+<li><strong>Részvény:</strong> hazai devizában kifejezett azonnali (spot) pozíció; külföldi részvénynél emellett devizakockázat is. Részvényindexnél az elméleti mapping az összetevőkre bontás lenne, a gyakorlatban praktikus okokból az indexre képezünk le (de a kockázatot a változó összetétel határozza meg; pl. BUX, ill. az ársúlyozott, 30 blue chipből álló DJIA).</li>
+<li><strong>Deviza:</strong> a kockázatot a bázisdevizában mérjük, így a kockázati profil függ a riportálás devizájától: olasz állampapírt tartó USD-alapú befektető kamat- és EUR/USD-árfolyamkockázatnak, az EUR-alapú csak kamatkockázatnak van kitéve.</li>
+<li><strong>Határidős ügylet:</strong> long forward = long alaptermék + short kötvény (LF = LU + SB). Részvény-forward értéke \(f=S-PK\); deviza-forwardé \(f=SQ-PK\) (\(S\): azonnali árfolyam, \(Q\): deviza-, \(P\): forint diszkontfaktor, \(K\): kötési árfolyam). A határidős devizavétel tehát három tényezőre képeződik le: long árfolyampozíció (\(S\)), long egységnyi névértékű devizakötvény (az egyik kamatláb, \(Q\)) és short \(K\) névértékű forintkötvény (a másik kamatláb, \(P\)).</li>
+<li><strong>Kötvény:</strong> arbitrázsmentes árfolyama (diszkrét kamatozással) \(P=\sum_t c_t(1+r_t)^{-t}\), a kockázati tényezők a hozamgörbe \(r_t\) pontjai. Probléma: túl sok \(r_t\) (zérókupon-görbénél minden nap egy). Két út: (1) leképezés <em>egyetlen kamatlábra</em> – duration (\(r\) = YTM); (2) leképezés <em>kamatlábsorozatra</em> (\(r_1,r_2,\dots\) = hozamgörbe). Hull három alternatívája: <em>duration-módszer</em> (lineáris \(P\)–\(y\) kapcsolat, csak párhuzamos eltolódás), <em>cash-flow mapping</em> (kb. 10 standard lejáratú zérókupon-kötvény ára a piaci változó), <em>főkomponens-elemzés</em> (PCA: 2–3 független eltolódás, saját volatilitással).</li>
+</ul>
+</section>
+<section id="w03-s3"><h2>Duration-alapú leképezés és VaR</h2>
+<div class="def"><p class="bt">Átlagidő, módosított átlagidő, konvexitás</p>
+<p>A \(t_i\) időpontokban \(c_i\) pénzáramlást fizető kötvény árfolyama \(P=\sum_i v_i\), ahol \(v_i\) a \(c_i\) jelenértéke.</p>
+<ul>
+<li><em>(Macaulay-)átlagidő (duration):</em> \(D=\sum_i t_i\,\dfrac{v_i}{P}\) – a kifizetések jelenértékkel súlyozott átlagos időpontja (elemi kötvénynél \(D=T\), kamatozónál \(D\lt T\)).</li>
+<li><em>Módosított átlagidő:</em> az árfolyam hozamszint szerinti félrugalmassága, \(D^*=-\dfrac{1}{P}\dfrac{dP}{dr}\), így \(\dfrac{\Delta P}{P}\approx-D^*\Delta r\). Effektív (éves) hozamnál \(D^*=\dfrac{D}{1+r}\) (\(m\)-szeres kamatozásnál \(\dfrac{D}{1+r/m}\)), loghozamnál (folytonos kamatozás) \(D^*=D\).</li>
+<li><em>Konvexitás (görbület):</em> \(C=\dfrac{1}{P}\dfrac{d^2P}{dr^2}\) (folytonos hozamnál \(C=\sum_i t_i^2\,v_i/P\)). Másodrendű Taylor-közelítés: \(\Delta P\approx -D^*P\,\Delta r+\tfrac12\,C\,P\,(\Delta r)^2 .\)</li>
+<li>Dollárduration \(D^*P=-dP/dr\) (a delta megfelelője), dollárkonvexitás \(CP\) (a gamma megfelelője); DV01: az érték változása 1 bázispontos párhuzamos eltolódásra. Portfólió átlagideje (és konvexitása) az elemek értékkel súlyozott átlaga: \(D_p=\sum_i (X_i/P)\,D_i\).</li>
+</ul>
+</div>
+<p><em>Előjel:</em> a handout és a képletgyűjtemény \(D^*\)-gal magát a félrugalmasságot, \((\Delta P/P)/\Delta r\)-t jelöli (ez negatív), ezért ott \(\Delta P/P=D^*\Delta r\) és \(\sigma_{\text{kötvény}}=(-D^*)\,\sigma(\Delta r)\); itt \(D^*\gt 0\).</p>
+<div class="def"><p class="bt">Duration-alapú (delta-normál) kötvény-VaR</p>
+<p>A lineáris kapcsolatból a kötvény hozamának szórása a hozamváltozás szórásának \(D^*\)-szorosa: \[ \sigma_{\text{kötvény}}=\sigma\!\left(\frac{\Delta P}{P}\right)=D^*\,\sigma(\Delta r),\qquad \mathrm{VaR}_{\text{kötvény}}=|N^{-1}(1-\alpha)|\cdot D^*\cdot P\cdot\sigma(\Delta r)\cdot\sqrt{h} =D^*\cdot P\cdot \mathrm{VaR}(\%)_{\text{hozamváltozás}} . \] \(\sigma(\Delta r)\) a hozam <em>abszolút</em> (bázispontban mért) változásának szórása; kamatoknál a tényleges, nem a százalékos változásokkal dolgozunk (Hull).</p>
+</div>
+<figure>
+<img src="fig/w03-arfolyam-hozam.svg" alt="(a) Elemi kötvény árfolyam–hozam görbéje a duration- és a duration + konvexitás közelítéssel" loading="lazy">
+<img src="fig/w03-var-dstar.svg" alt="(b) Éves 95%-os relatív VaR a módosított átlagidő függvényében" loading="lazy">
+<img src="fig/w03-cf-mapping.svg" alt="(c) A leképezett pozíció szórása az α súly függvényében, a célvolatilitás két gyökével" loading="lazy">
+<figcaption>1. ábra. (a) Árfolyam–hozam görbe egy 10 éves elemi kötvényre (\(y_0=6\%\)): a duration-érintő mindkét irányban alábecsüli az árfolyamot, a konvexitástag ezt nagyrészt korrigálja. (b) Éves 95%-os relatív VaR \(=1{,}645\cdot D^*\cdot \sigma(\Delta r)\) a szeminárium 2. feladatának adataival: a hosszabb lejáratok kisebb hozamszórása miatt a VaR csökkenő ütemben nő. (c) Cash-flow mapping (Hull, 6,5 éves pénzáramlás): a leképezett pozíció szórása \(\alpha\) függvényében; a célvolatilitást két gyök adja, ebből a \([0,1]\)-be eső a helyes. (Saját ábrák.)</figcaption>
+</figure>
+<p><strong>Példák.</strong> <em>Hull:</em> 3 éves, 10%-os féléves kuponú kötvény, 12%-os folytonos hozam: \(P=94{,}213\), \(D=2{,}653\), \(C=7{,}570\). +2%-os hozamemelkedésnél a duration szerint \(\Delta P=-4{,}999\), duration + konvexitással \(-4{,}856\), a pontos érték \(-4{,}859\) – nagy elmozdulásnál a konvexitás nem hagyható el. <em>Szeminárium 1.:</em> vízszintes 8%-os görbe, napi \(\sigma(\Delta r)=2\) bp; az 1, 2, 3 éves elemi kötvényekre \(D^*=T/1{,}08=0{,}926;\ 1{,}852;\ 2{,}778\), napi (árfolyam)hozamuk szórása 0,0185%; 0,0370%; 0,0556%, az 1 napos 95%-os relatív VaR kb. 0,030%; 0,061%; 0,091% – a VaR lineárisan nő \(D^*\)-gal.</p>
+<p><strong>Feltevések és gyengeségek.</strong></p>
+<ul>
+<li><em>Lineáris közelítés:</em> elhanyagolja a konvexitást, ezért nagy hozamváltozásnál, hosszú futamidőnél pontatlan (long, pozitív konvexitású pozíció veszteségét felülbecsüli).</li>
+<li><em>Egyetlen kockázati tényező:</em> vízszintes hozamgörbét és csak párhuzamos eltolódást feltételez. A valóságban a görbe nem mindig vízszintes, és az eleje változékonyabb, mint a vége (1(b). ábra). Kamatozó kötvényt a \(D^*\)-nak megfelelő lejáratú elemi kötvénnyel helyettesíteni durva közelítés, csak vízszintes görbénél és kis, párhuzamos eltolódásnál elfogadható.</li>
+<li><em>Csak rövid horizontra jó:</em> a futamidő rövidülését figyelmen kívül hagyja. Pl. egy 1 éves elemi kötvény 1 éves VaR-ja valójában nulla (lejáratkor biztosan 100-at ér); hosszabb horizonton már egy másik (rövidebb) hozam határozza meg a kötvény értékét.</li>
+<li>Részleges (partial) duration: \(D_i=-\frac{1}{P}\frac{\Delta P_i}{\Delta y_i}\) csak a görbe \(i\)-edik pontját eltolva; \(\sum_i D_i=D\). Megmutatja a nem párhuzamos (pl. elfordulás) eltolódásokkal szembeni kitettséget.</li>
+</ul>
+</section>
+<section id="w03-s4"><h2>Hozamgörbe-pontok mint kockázati tényezők</h2>
+<p>A kamatozó kötvényt <em>elemi (zérókupon) kötvények portfóliójának</em> tekintjük; a kockázati tényezők a kifizetési időpontokhoz tartozó hozamgörbe-pontok. Az \(i\)-edik pénzáramlásra: \[ x_i=\mathrm{PV}_i=\frac{c_i}{(1+r_i)^{t_i}},\qquad D^*_i=\frac{t_i}{1+r_i},\qquad \sigma_i=D^*_i\,\sigma(\Delta r_i),\qquad \Sigma_{ij}=\rho_{ij}\,\sigma_i\sigma_j,\qquad \mathrm{VaR}=|N^{-1}(1-\alpha)|\sqrt{x^{\top}\Sigma\,x}\cdot\sqrt{h}. \] Mivel az elemi kötvények hozama csak a saját hozamgörbe-pontjától függ, a hozamok közötti korrelációk a kötvényhozamokra is érvényesek. Hull ugyanezt deltákkal írja: \(\sigma_P=\sqrt{\sum_i\sum_j\rho_{ij}\delta_i\delta_j\sigma_i\sigma_j}\), ahol \(\delta_i=\Delta P/\Delta r_i\) a görbe \(i\)-edik pontjára vett delta, \(\sigma_i\) a kamat napi (abszolút) változásának szórása.</p>
+<p><strong>Szeminárium 3. feladat (saját számítás a megadott módszerrel).</strong> 3 éves, évi 5%-os kupon, 1 millió Ft névérték; effektív hozamgörbe 4%, 5%, 6%; a hozamváltozások éves szórása 2,5%, 2%, 1,5% (\(/\sqrt{252}\) a napihoz); \(\rho_{12}=-0{,}1\), \(\rho_{13}=0{,}2\), \(\rho_{23}=0{,}4\).</p>
+<div class="scroll"><table>
+<thead>
+<tr><th>\(t_i\) (év)</th><th>\(c_i\) (Ft)</th><th>\(\mathrm{PV}_i\) (Ft)</th><th>\(D^*_i\)</th><th>napi \(\sigma(\Delta r_i)\)</th><th>\(\sigma_i=D^*_i\sigma(\Delta r_i)\)</th><th>\(x_i\sigma_i\) (Ft)</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>50 000</td><td>48 077</td><td>0,962</td><td>0,157%</td><td>0,151%</td><td>72,8</td></tr>
+<tr><td>2</td><td>50 000</td><td>45 351</td><td>1,905</td><td>0,126%</td><td>0,240%</td><td>108,8</td></tr>
+<tr><td>3</td><td>1 050 000</td><td>881 600</td><td>2,830</td><td>0,094%</td><td>0,267%</td><td>2 357,6</td></tr>
+<tr><td colspan="2">Összesen</td><td>975 029</td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<p>\(\sigma_P=\sqrt{(x\circ\sigma)^{\top}R\,(x\circ\sigma)}\approx 2\,418\) Ft, így az 1 napos 95%-os VaR \(\approx1{,}645\cdot 2\,418\approx 3\,978\) Ft (az árfolyam 0,41%-a); tökéletes korrelációnál (\(\rho\equiv1\)) 4 177 Ft lenne.</p>
+<p><strong>Főkomponens-elemzés (PCA).</strong> Az erősen korrelált hozamgörbe-pontokat néhány korrelálatlan faktorra vezeti vissza: 1. faktor – párhuzamos eltolódás, 2. faktor – elfordulás (twist, meredekség), 3. faktor – görbület (bowing). Hull az amerikai állampapírhozamok napi adatain (2010–2020) azt kapja, hogy az első faktor a variancia 87,3%-át, az első kettő 95,6%-át magyarázza, a harmadik további 2,1%-ot. Ha \(a_k=\sum_i\delta_i\,l_{ik}\) a \(k\)-adik faktorra vett kitettség (\(l_{ik}\): faktorsúly), \(s_k\) a faktorérték szórása, akkor \(\Delta P\approx\sum_k a_kf_k\) és \(\sigma_P=\sqrt{\sum_k a_k^2s_k^2}\).</p>
+</section>
+<section id="w03-s5"><h2>Cash-flow mapping</h2>
+<p>A statisztikai adatok (szórások, korrelációk) csak a hozamgörbe véges számú pontjára (<em>csúcspontok, vertices</em>; a szemináriumon: referenciapontok) állnak rendelkezésre, a kötvények pénzáramlásai viszont nem esnek rájuk. Hull standard lejáratai: 1, 3 és 6 hónap, 1, 2, 5, 7, 10 és 30 év; a piaci változók az ezekhez tartozó zérókupon-kötvények árai. Lépések: a kötvényt pénzáramlásonként elemi kötvényekre bontjuk (pl. 8, 20, 32, 44 hónapos), majd minden elemi kötvényt a két szomszédos standard pontra osztunk szét (pl. 20 hónap \(\to\) 12 és 24 hónap) úgy, hogy <em>az új cash flow-k jelenértéke (PV) és kockázata (szórásnégyzete) se változzon.</em></p>
+<div class="def"><p class="bt">Cash-flow mapping: a PV- és variancia-tartó felosztás (Hull)</p>
+<p>Adott \(c\) pénzáramlás \(t\)-ben, \(t_1\lt t\lt t_2\) szomszédos csúcspontok \(r_1,r_2\) zérókupon-hozammal, \(\sigma_1,\sigma_2\) napi árfolyam-volatilitással (a zérókupon-kötvény árának napi %-os változása, \(\approx D^*\sigma(\Delta r)\)) és \(\rho\) korrelációval. Jelölje \(\lambda=(t-t_1)/(t_2-t_1)\).</p>
+<ol>
+<li><em>Hozam interpolálása és jelenérték:</em> \(r_t=r_1+\lambda(r_2-r_1)\), \(\mathrm{PV}=c/(1+r_t)^{t}\).</li>
+<li><em>Volatilitás interpolálása:</em> \(\sigma_t=\sigma_1+\lambda(\sigma_2-\sigma_1)\).</li>
+<li><em>Felosztás:</em> \(\alpha\,\mathrm{PV}\) kerül \(t_1\)-re, \((1-\alpha)\,\mathrm{PV}\) kerül \(t_2\)-re (a PV így automatikusan megmarad). A variancia egyezése: \[ \sigma_t^2=\alpha^2\sigma_1^2+(1-\alpha)^2\sigma_2^2+2\rho\,\alpha(1-\alpha)\,\sigma_1\sigma_2 . \]</li>
+<li><em>Másodfokú egyenlet:</em> \(a\alpha^2+b\alpha+c'=0\), ahol \(a=\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2\), \(b=-2(\sigma_2^2-\rho\sigma_1\sigma_2)\), \(c'=\sigma_2^2-\sigma_t^2\); \(\alpha_{1,2}=\dfrac{-b\pm\sqrt{b^2-4ac'}}{2a}\).</li>
+<li><em>Gyökválasztás:</em> a \([0,1]\)-be eső gyököt vesszük. Mivel \(\sigma_t\) a \(\sigma_1\) és \(\sigma_2\) között van, a bal oldal mínusz jobb oldal \(\alpha=0\)-ban és \(\alpha=1\)-ben ellentétes előjelű, így pontosan egy gyök esik \([0,1]\)-be – ezért mindkét súly nemnegatív. Tipikus esetben (\(\sigma_1\lt \sigma_2\)) ez a kisebbik gyök.</li>
+<li><em>Összesítés és VaR:</em> csúcspontonként összeadjuk a leképezett \(x_k\) pozíciókat (az összes pénzáramlásból), majd \(\mathrm{VaR}=|N^{-1}(1-\alpha)|\sqrt{x^{\top}\Sigma\,x}\cdot\sqrt{h}\), \(\Sigma_{kl}=\rho_{kl}\sigma_k\sigma_l\).</li>
+</ol>
+</div>
+<p><strong>Példa (előadás, Hull 14.6).</strong> 10 000 USD 6,5 év múlva; \(r_5=6\%\), \(r_7=7\%\) \(\Rightarrow r_{6,5}=6{,}75\%\), \(\mathrm{PV}=10\,000/1{,}0675^{6,5}=6\,540\). \(\sigma_5=0{,}50\%\), \(\sigma_7=0{,}58\%\) \(\Rightarrow\sigma_{6,5}=0{,}56\%\); \(\rho=0{,}6\). Az egyenlet \(0{,}56^2=0{,}5^2\alpha^2+0{,}58^2(1-\alpha)^2+2\cdot0{,}6\cdot0{,}5\cdot0{,}58\,\alpha(1-\alpha)\), azaz \(0{,}2384\alpha^2-0{,}3248\alpha+0{,}0228=0\), gyökei \(0{,}074\) és \(1{,}288\) (1(c). ábra) \(\Rightarrow\alpha=0{,}074\). Leképezés: \(6\,540\cdot0{,}074\approx484\) USD az 5 éves és \(6\,540\cdot0{,}926\approx6\,056\) USD a 7 éves zérókupon-kötvénybe (ez kb. 650 USD-s 5 éves és 9 720 USD-s 7 éves pénzáramlással egyenértékű). Az érték és a variancia is megmarad.</p>
+<p><strong>Teljes kötvény (Hull, 4. kiadás, 307–309. o.).</strong> 1 millió USD névértékű, 0,8 éves, évi 10%-os féléves kuponú állampapír: 50 000 USD 0,3 év és 1 050 000 USD 0,8 év múlva. Csúcspontok: 3 hónap, 6 hónap, 1 év; zérókamatok 5,50%, 6,00%, 7,00%; napi árvolatilitások 0,06%, 0,10%, 0,20%; korrelációk: 3 hó–6 hó 0,9, 3 hó–1 év 0,6, 6 hó–1 év 0,7. A 0,8 éves tételre: \(r=6{,}6\%\), \(\mathrm{PV}=997\,662\), \(\sigma=0{,}16\%\), \(\alpha=0{,}320337\) (6 hónapra 319 589, 1 évre 678 074 USD); a 0,3 éves tétel \(\mathrm{PV}=49\,189\) USD-je 37 397 (3 hónap) és 11 793 (6 hónap) USD-re bomlik. Összesítve: 37 397 / 331 382 / 678 074 USD a 3 hónapos / 6 hónapos / 1 éves pontban. Ebből \(\sigma_P=\sqrt{2\,628\,518}=1\,621{,}3\) USD naponta, a 10 napos 99%-os VaR \(=1\,621{,}3\cdot\sqrt{10}\cdot2{,}326\approx11\,925\) USD (a könyv 11 946-ot, kerekítve kb. 11 950 USD-t közöl).</p>
+<p><strong>A felosztás nem egyértelmű</strong> (Hull: ez csak egy a javasolt eljárások közül). A szemináriumon (Excel Solverrel) a <em>jelenérték és az átlagidő</em> megőrzése a feltétel: \(x_1+x_2=\mathrm{PV}\), \(x_1D_1+x_2D_2=\mathrm{PV}\cdot D_t\); elemi kötvények Macaulay-átlagidejével (\(D_i=t_i\)) ennek megoldása \(x_1=\mathrm{PV}\,(t_2-t)/(t_2-t_1)\). A szeminárium 4. feladatában (fél éve kibocsátott kötvény: kifizetések 0,5; 1,5; 2,5 év múlva) az overnight kamat (3%, éves szórás 2,6%, a többi ponttal korrelálatlan) adja a görbe 0 pontját, a görbe a pontok között lineáris.</p>
+</section>
+<section id="w03-s6"><h2>Szimulációs módszerek kötvényekre</h2>
+<ul>
+<li><strong>Historikus szimuláció:</strong> minden standard lejáratú kamat külön kockázati tényező; az \(i\)-edik forgatókönyv a \((i-1)\)-edik és \(i\)-edik nap közötti <em>tényleges</em> (nem százalékos) kamatváltozás; a nem standard lejáratok lineáris interpolációval adódnak; a portfóliót teljesen újraértékeljük, a VaR a P/L-eloszlás percentilise.</li>
+<li><strong>Monte Carlo (szeminárium 5. feladat, Vasicek-modell):</strong> egyetlen tényező, a rövid kamat (short rate): \(dr=k(\theta-r)\,dt+\sigma\,dW\) (\(k\): visszahúzás üteme, \(\theta\): hosszú távú egyensúlyi kamat). A rövid kamat várható pályája \(E[r_t]=\theta+(r_0-\theta)e^{-kt}\), eloszlása normális. A modell az elemi kötvények \(P(t,T)\) árát (diszkontfaktorát) adja, ebből \(r(t,T)=-\ln P(t,T)/(T-t)\) – a teljes hozamgörbe. Lépések: 1000 jövőbeli (1 hét múlvai) rövid kamat szimulálása \(\to\) hozamgörbe \(\to\) a kötvény újraértékelése a \(T-1\) hét hátralévő futamidőkkel \(\to\) 1%-os percentilis. <em>Analitikusan:</em> mivel a jövőbeli rövid kamat normális, elég annak 99%-os percentilisét venni (a long kötvénynek a kamatemelkedés a rossz), ebből a hozamgörbét és a küszöbértéket számolni; ez az egzakt érték, a szimulált becslés e körül ingadozik. (Adatok: 3 éves, 12%-os kupon, 1 millió Ft, 1 hét, 99%, \(r_0=9\%\), \(\theta=8\%\), \(k=0{,}5\).)</li>
+</ul>
+</section>
+<section id="w03-s7"><h2>A módszerek összevetése (szóbeli 4. tétel)</h2>
+<div class="scroll"><table>
+<thead>
+<tr><th>Módszer</th><th>Lényeg, feltevések</th><th>Gyengeség</th></tr>
+</thead>
+<tbody>
+<tr><td>Duration (delta-normál)</td><td>egy tényező (YTM); \(\sigma(\Delta P/P)=D^*\sigma(\Delta r)\); normális \(\Delta r\), vízszintes görbe, párhuzamos eltolódás</td><td>konvexitás, nem párhuzamos mozgás, futamidő-rövidülés hiánya; csak rövid horizont, kis változás</td></tr>
+<tr><td>Duration + konvexitás</td><td>másodrendű közelítés</td><td>továbbra is csak párhuzamos eltolódás</td></tr>
+<tr><td>Elemi kötvényekre bontás</td><td>a CF-időpontok hozamai külön tényezők; korrelációk; \(\sqrt{x^{\top}\Sigma x}\)</td><td>adat csak a csúcspontokra van; elemenként lineáris</td></tr>
+<tr><td>Cash-flow mapping</td><td>CF-ek szétosztása a szomszédos csúcspontokra (PV + variancia, ill. PV + átlagidő megőrzése)</td><td>a felosztás nem egyértelmű; interpolációs feltevések</td></tr>
+<tr><td>PCA</td><td>2–3 korrelálatlan faktor (szint, meredekség, görbület)</td><td>a kis faktorok elhagyása; becslési időszaktól függ</td></tr>
+<tr><td>Historikus szimuláció</td><td>tényleges múltbeli kamatváltozások, teljes újraértékelés, nincs eloszlásfeltevés</td><td>a múlt ismétlődését feltételezi, adatigényes</td></tr>
+<tr><td>Monte Carlo (pl. Vasicek)</td><td>modellezett hozamgörbe-pályák, teljes újraértékelés</td><td>modellkockázat, számításigény</td></tr>
+</tbody></table></div>
+<div class="key"><p class="bt">Lényeg</p>
+<p>A kötvény kockázati tényezői a hozamgörbe pontjai. Duration-leképezésnél \(\sigma(\Delta P/P)=D^*\sigma(\Delta r)\) és \(\mathrm{VaR}=|z_\alpha|\,D^*P\,\sigma(\Delta r)\sqrt h\) – egyszerű, de csak kis, párhuzamos, rövid távú elmozdulásra pontos. Pontosabb a kötvényt elemi kötvények portfóliójaként kezelni, a pénzáramlásokat cash-flow mappinggel a csúcspontokra osztani (PV és variancia megőrzése, \(\alpha\) a másodfokú egyenlet \([0,1]\)-be eső gyöke), majd delta-normál vagy szimulációs módszerrel számolni. Az 1. házi feladat szabályozói paraméterei: 99%, 10 nap.</p>
+</div>
+</section>
+<p class="src">Források: PKK_3 előadás (Öcsi Béla, 2026.09.29.); 3. handout és VaRszese3 szemináriumi segédlet; Hull: Risk Management and Financial Institutions, 14. fejezet (Interest Rate Risk) és a 4. kiadás 14.4 alfejezete (Handling interest rates, cash-flow mapping, 307–309. o.); 1. házi feladat kiírása; Képletgyűjtemény; szóbeli tételsor (4. tétel).</p>
+</article>

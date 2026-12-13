@@ -1,0 +1,163 @@
+<section id="s13" data-title="Működési kockázat, AMA" data-weeks="6. hét">
+<h2>13. tétel: Működési kockázat, AMA</h2>
+<p class="lead">Működési kockázat. Tőke számításának lehetőségei a Bázel2-ben. Standard módszerek, Poisson-folyamat, AMA modell.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>A működési kockázat definíciója, sajátosságai; 7 eseménytípus × 8 üzletág.</li>
+<li>Bázel II tőkeszámítás: alapmutató (BIA), sztenderd (STA) és alternatív sztenderd (ASA) módszer – képletek, irányadó mutató, feltételek; számpélda.</li>
+<li>Fejlett mérési módszer (AMA): 1 éves, 99,9%-os percentilis, \(K=\mathrm{VaR}-EL\); adatforrások (belső, külső, szcenárió, kontrollkörnyezet).</li>
+<li>Gyakoriság: a Poisson-folyamat feltevései és levezetése.</li>
+<li>Súlyosság (lognormális) és aggregált veszteség; Monte-Carlo lépései.</li>
+<li>Számpélda: \(\lambda=20\), \(\ln X\sim N(10;\,3^2)\); értelmezés, biztosítás.</li>
+<li>Kitekintés: Bázel III új sztenderd módszere (SMA).</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a működési kockázat? Mi tartozik bele, és milyen eseménytípusokat és üzletágakat különböztet meg a Bázel II?</summary>
+<div class="a">
+<p class="def"><strong>Definíció (Bázeli Bizottság).</strong> Az emberek, a belső folyamatok és rendszerek nem megfelelő vagy hibás működéséből, illetve külső eseményekből eredő veszteség kockázata. Beletartozik a jogi (és dokumentációs) kockázat, nem része a stratégiai és a reputációs kockázat; Bázel II óta tőkefedezet képzése kötelező.</p>
+<ul>
+<li><strong>Sajátosság:</strong> a piaci és hitelkockázatot a bank tudatosan vállalja és piaci termékekkel csökkentheti, a működési kockázat az üzletvitel szükségszerű velejárója. Kis valószínűségű, nagy veszteségek (mint a biztosítóknál a katasztrófakár), de jellemzően egyetlen bankot sújtanak; gyakran feltételes (SocGen: piaci mozgás okozta, de csalás és kontrollhiba miatt működési kockázat).</li>
+<li><strong>7 eseménytípus:</strong> belső csalás; külső csalás; munkáltatói gyakorlat és munkabiztonság; ügyfelek, termékpolitika és üzleti gyakorlat; tárgyi eszközöket ért károk; üzletmenet fennakadása, rendszerhiba; végrehajtás, teljesítés és folyamatkezelés.</li>
+<li><strong>8 üzletág (β-súly):</strong> 18%: vállalati pénzügyek, kereskedés és értékesítés, fizetés és elszámolás; 15%: kereskedelmi banki tevékenység, ügynöki szolgáltatás és letétkezelés; 12%: lakossági banki tevékenység, vagyonkezelés, lakossági brókertevékenység.</li>
+<li>A 8 × 7 = 56 cellás mátrix a veszteségadat-gyűjtés, az önértékelés és az AMA-modellezés közös váza.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen lehetőségek vannak a működési kockázat tőkekövetelményének számítására a Bázel II-ben? Írja fel a képleteket és a feltételeket!</summary>
+<div class="a">
+<p>Három, egyre kifinomultabb módszer; a bank fejlettségétől függ, melyiket alkalmazhatja.</p>
+<ul>
+<li><strong>Alapmutató módszer (BIA):</strong> \(K_{\mathrm{BIA}}=15\%\cdot\overline{GI}\), \(\overline{GI}\): a bruttó jövedelem (irányadó mutató) utolsó 3 évének átlaga (negatív évek nélkül). Nincs előfeltétel (a bázeli iránymutatások követendő gyakorlatot jelentenek).</li>
+<li><strong>Sztenderd módszer (STA):</strong> \(K_{\mathrm{STA}}=\sum_{i=1}^{8}\beta_i\,\overline{GI}_i\), \(\beta_i\in\{12\%;15\%;18\%\}\) üzletáganként. Feltétel: üzletági besorolás, kockázatkezelés, adatgyűjtés, jelentés/kezelés, dokumentált folyamatok, külső/belső validáció.</li>
+<li><strong>Alternatív sztenderd módszer (ASA):</strong> mint az STA, de a lakossági (RB) és a kereskedelmi banki (CB) üzletágban a bruttó jövedelem helyett a hitelállomány \(m=0{,}035\)-szöröse szerepel:
+\[ K_{\mathrm{ASA}}=\sum_{i\ne\mathrm{RB,CB}}\beta_i\,\overline{GI}_i+\beta_{\mathrm{RB}}\,m\,\overline{LA}_{\mathrm{RB}}+\beta_{\mathrm{CB}}\,m\,\overline{LA}_{\mathrm{CB}} . \]</li>
+<li><strong>Fejlett mérési módszer (AMA):</strong> belső modell, az éves veszteség 99,9%-os percentilise (1 év); feltétel: belső (3 év) és külső adatok, modellezés és szcenárióelemzés, belső/külső validáció; a biztosítás figyelembe vehető.</li>
+<li><strong>Irányadó mutató:</strong> kapott − fizetett kamatok + kapott osztalékok (− a levonandó osztalékok) + kapott − fizetett jutalékok és díjak + pénzügyi műveletek nettó eredménye + egyéb üzleti bevételek − nem kereskedési könyvi tételek értékesítési eredménye − kiszervezés címén levont működési költség − biztosítási térítés.</li>
+</ul>
+<p class="note">A sztenderd módszerek a jövedelmet (méretet) használják a kockázat közelítésére, a bank tényleges veszteségprofilját nem; a kifinomultabb módszer jellemzően kisebb tőkét ad, de szigorúbb feltételekhez kötött.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: Tőkekövetelmény BIA, STA és ASA szerint (6. szeminárium, 1. feladat; md USD)</summary>
+<div class="a">
+<p>Adott: 3 éves átlagos bruttó jövedelem üzletáganként: corporate finance 5,5; trading and sales 2,8; retail banking 25,3; commercial banking 33; payment and settlement 0,5; agency services 0,8; asset management 14,4; retail brokerage 22,3. Hitelállomány: retail banking 563, commercial banking 822.</p>
+<ol>
+<li><strong>BIA:</strong> \(\sum GI=104{,}6\Rightarrow K=0{,}15\cdot104{,}6=15{,}69\).</li>
+<li><strong>STA:</strong> 18%: \(5{,}5+2{,}8+0{,}5=8{,}8\to1{,}584\); 15%: \(33+0{,}8=33{,}8\to5{,}07\); 12%: \(25{,}3+14{,}4+22{,}3=62\to7{,}44\); \(K=14{,}09\).</li>
+<li><strong>ASA:</strong> retail banking \(0{,}12\cdot0{,}035\cdot563=2{,}36\) (bruttó jövedelemmel 3,04 lett volna); commercial banking \(0{,}15\cdot0{,}035\cdot822=4{,}32\) (4,95 helyett); \(K=14{,}09-3{,}04-4{,}95+2{,}36+4{,}32=12{,}79\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> BIA 15,69 &gt; STA 14,09 &gt; ASA 12,79 md USD. Az ASA azért kisebb, mert a két hitelezési üzletágban \(0{,}035\cdot LA\) (19,7, ill. 28,8) kisebb a bruttó jövedelemnél (25,3, ill. 33): ott a kockázatot a hitelállomány méri, nem a kamatmarzstól függő jövedelem.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a fejlett mérési módszert (AMA)! Milyen adatokra épül, és hogyan adódik belőle a tőke?</summary>
+<div class="a">
+<p class="def"><strong>AMA.</strong> A bank saját, felügyeletileg jóváhagyott modellel becsüli az éves működési veszteség eloszlását; a tőke az 1 éves, 99,9%-os percentilis és a várható veszteség különbsége: \(K=\mathrm{VaR}_{99{,}9\%,\,1\,\text{év}}-EL\). A várható veszteséget (EL) tartalékképzés, a nem várt veszteséget tőkeallokáció fedezi.</p>
+<ul>
+<li><strong>Veszteségeloszlás-megközelítés (LDA):</strong> üzletág × eseménytípus cellánként külön gyakorisági (Poisson) és súlyossági (pl. lognormális) eloszlás, ezekből MC-vel az éves aggregált veszteség eloszlása; a cellákat aggregálni kell (ekkor a legvastagabb szélű eloszlás dominál).</li>
+<li><strong>Belső adatok</strong> (legalább 3 év): kevés, főleg a ritka nagy eseményekre.</li>
+<li><strong>Külső adatok:</strong> adatkonzorciumok (bankok közötti adatmegosztás, pl. ORX) és adatszolgáltatók (nyilvános források – torzítottak, mert csak a nagy veszteségek kerülnek nyilvánosságra, ezért a relatív súlyosság becslésére valók). Inflációs és méretkorrekció (Shih és tsai.): \(L_A=L_B\,(\text{bevétel}_A/\text{bevétel}_B)^{0{,}23}\).</li>
+<li><strong>Szcenárióelemzés:</strong> szakértők becsülik a gyakoriságot (ezer évente egyszer: \(\lambda=0{,}001\); 100 évente: 0,01; 50: 0,02; 10: 0,1; 5 évente: 0,2) és a súlyosságot (átlagos és 99%-os veszteség, erre lognormális illeszthető) – a bankkal még elő nem fordult veszteségeket is lefedi.</li>
+<li><strong>Üzleti környezet és belső kontroll:</strong> kockázati és kontroll önértékelés (RCSA), kulcs kockázati mutatók (KRI).</li>
+<li><strong>Biztosítás:</strong> feltételekkel csökkentheti a tőkét.</li>
+<li><strong>Farok:</strong> a nagy veszteségekre gyakran hatványtörvény illik, \(P(v\gt x)=K\,x^{-\alpha}\) (extrémérték-elmélet).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen feltevésekre épül a Poisson-folyamat? Vezesse le a veszteségek számának eloszlását!</summary>
+<div class="a">
+<p><strong>Feltevések:</strong> (1) a veszteségek véletlenszerűen, egymástól függetlenül érkeznek (diszjunkt időszakok eseményszámai függetlenek); (2) az intenzitás \(\lambda\) (évi átlagos eseményszám) időben állandó; (3) egy rövid \(\Delta t\) alatt egy esemény valószínűsége \(\lambda\Delta t\), kettő vagy több eseményé elhanyagolható.</p>
+<ol>
+<li>Osszuk a \([0,T]\) időszakot \(n\) egyenlő, \(\Delta t=T/n\) hosszú részre; mindegyikben (legfeljebb) egy esemény történhet, \(p=\lambda T/n\) valószínűséggel, függetlenül. Az eseményszám binomiális:
+\[ P(N=k)=\binom{n}{k}\Big(\frac{\lambda T}{n}\Big)^k\Big(1-\frac{\lambda T}{n}\Big)^{n-k}. \]</li>
+<li>\(n\to\infty\) mellett \(\binom nk/n^k\to1/k!\) és \((1-\lambda T/n)^{n-k}\to e^{-\lambda T}\), így
+\[ P(N=k)=\frac{e^{-\lambda T}(\lambda T)^k}{k!},\qquad E(N)=\mathrm{Var}(N)=\lambda T . \]</li>
+<li>Következmény: két esemény között eltelt idő exponenciális eloszlású, átlaga \(1/\lambda\).</li>
+</ol>
+<ul>
+<li><strong>Becslés:</strong> \(\hat\lambda\) = évi átlagos eseményszám (10 év alatt 12 esemény: \(\lambda=1{,}2\)).</li>
+<li><strong>Illeszkedés:</strong> Poissonnál az átlag és a variancia egyenlő; ha az átlag nagyobb a varianciánál, binomiális, ha kisebb, negatív binomiális (kevert Poisson) eloszlás illik jobban.</li>
+<li>A szemináriumi feladatban \(\lambda=20\): évente átlagosan 20 meghibásodás, szórás \(\sqrt{20}\approx4{,}5\).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan modellezzük a kárnagyságot és az éves aggregált veszteséget? Mutassa be a Monte-Carlo szimuláció lépéseit!</summary>
+<div class="a">
+<ul>
+<li><strong>Súlyosság (kárnagyság):</strong> egy veszteség eloszlása, feltéve, hogy bekövetkezik; gyakran lognormális: \(\ln X\sim N(m,s^2)\) (\(m\), \(s\): a veszteség logaritmusának átlaga és szórása).
+\[ E(X)=e^{m+s^2/2},\qquad \text{medián}=e^{m},\qquad x_q=e^{m+s\,N^{-1}(q)} . \]</li>
+<li><strong>Aggregált éves veszteség:</strong> \(S=\sum_{i=1}^{N}X_i\), ahol \(N\) Poisson, a \(X_i\)-k azonos eloszlásúak, egymástól és \(N\)-től függetlenek; \(E(S)=E(N)\,E(X)=\lambda\,E(X)\). Eloszlása zárt alakban nem adható meg, ezért szimulálunk (alternatíva: Panjer-algoritmus, FFT).</li>
+<li><strong>MC lépései</strong> (cellánként, \(K\) ismétlés, pl. 10 000):
+<ol>
+<li>\(n_k\) húzása a Poisson(\(\lambda\)) eloszlásból;</li>
+<li>\(n_k\) veszteség húzása: \(X=e^{m+s\,z}\), \(z\sim N(0,1)\);</li>
+<li>\(S_k=\sum X\): egy szimulált év vesztesége;</li>
+<li>az \(S_k\)-k empirikus eloszlásából \(EL=\bar S\), \(\mathrm{VaR}_{99{,}9\%}\) = 99,9%-os percentilis (10 000 futásnál kb. a 10. legnagyobb érték), \(K=\mathrm{VaR}-EL\).</li>
+</ol></li>
+<li><strong>Szélső veszteség:</strong> vastag farkú súlyosságnál az éves szélső veszteséget lényegében egyetlen nagy kár okozza: \(P(S\gt x)\approx\lambda\,P(X\gt x)\).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: Számítógépes rendszer meghibásodásai: \(N\sim\mathrm{Poisson}(\lambda=20)\) évente, egy veszteség \(\ln X\sim N(10;\,3^2)\) (Ft). Mennyi egy veszteség és az éves veszteség várható értéke, és mekkora tőkét kell tartani 99,9%-on?</summary>
+<div class="a">
+<p>Adott (6. szeminárium, 2. feladat): 10 000-es szimuláció, az időértéktől eltekintünk.</p>
+<ol>
+<li><strong>Egy veszteség:</strong> \(E(X)=e^{10+9/2}=e^{14{,}5}\approx1{,}98\) M Ft; medián \(e^{10}\approx22\,026\) Ft; 99,9%-os kvantilis \(e^{10+3\cdot3{,}09}\approx234\) M Ft.</li>
+<li><strong>Éves veszteség várható értéke:</strong> \(E(S)=20\cdot1{,}98\approx39{,}7\) M Ft (a szemináriumi szimuláció átlaga 36,4 M Ft).</li>
+<li><strong>Hisztogram</strong> (0–50 M Ft, 1 M-os rekeszek): erősen jobbra ferde; a leggyakoribb éves veszteség néhány millió Ft, a medián kb. 10 M Ft, az átlag ennek kb. négyszerese.</li>
+<li><strong>99,9%-os kvantilis</strong> (MC): a szemináriumi megoldás egy futása 2,24 Mrd Ft; nagyon sok szimulációval kb. 2,6 Mrd Ft – 10 000 futásnál a becslés erősen ingadozik (kb. 1,7–3,8 Mrd Ft). Közelítő ellenőrzés: \(P(S\gt x)\approx20\,P(X\gt x)=0{,}001\Rightarrow x=e^{10+3N^{-1}(0{,}99995)}=e^{10+3\cdot3{,}89}\approx2{,}6\) Mrd Ft.</li>
+<li><strong>Tőke:</strong> \(K=\mathrm{VaR}_{99{,}9\%}-EL\approx2{,}24-0{,}04\approx2{,}2\) Mrd Ft (a szemináriumi futással); az EL a VaR-hoz képest elhanyagolható.</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(E(X)\approx1{,}98\) M Ft, \(E(S)\approx39{,}7\) M Ft, a tőkeigény milliárdos nagyságrendű (szemináriumi futás: kb. 2,2 Mrd Ft). A kockázatot a ritka, nagy egyedi kár hordozza: érdemes biztosítással (önrész felett, limitig) átadni, a gyakori kis károkat pedig tartalékkal és kontrollokkal kezelni.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a Bázel III új sztenderd módszerét (SMA)! Számolja ki a tőkét, ha BI = 5,5 Mrd EUR, és az elmúlt 10 év veszteségei 3, 7, 15, 65, 85, 150, 250, 300 M EUR!</summary>
+<div class="a">
+<p>Az SMA (standardized measurement approach; BCBS 2017; Hull szerint 2023-tól, az előadás szerint 2025-től) mindhárom Bázel II-es módszert felváltja: bruttó jövedelem jellegű méretmutató, a bank saját veszteségtörténetével korrigálva; egyszerűbb, mint az AMA, de bonyolultabb a két sztenderd módszernél.</p>
+<ul>
+<li>Üzleti mutató \(BI=ILDC+SC+FC\) (3 éves átlagokból): kamat-, lízing- és osztalékkomponens, szolgáltatási és pénzügyi komponens.</li>
+<li>\(BIC\) sávosan (Mrd EUR): \(BI\le1\): \(0{,}12\,BI\); 1–30: \(0{,}12+0{,}15(BI-1)\); 30 felett: \(4{,}47+0{,}18(BI-30)\).</li>
+<li>\(LC=15\times\) az elmúlt 10 év átlagos éves vesztesége; \(ILM=\ln\big(e-1+(LC/BIC)^{0{,}8}\big)\); \(K=BIC\cdot ILM\) (kis banknál, \(BI\lt1\) Mrd EUR: \(K=BIC\)). Átlagos banknál \(LC=BIC\Rightarrow ILM=1\).</li>
+</ul>
+<ol>
+<li>\(BIC=0{,}12+0{,}15\cdot4{,}5=0{,}795\) Mrd EUR.</li>
+<li>Veszteségek összesen 875 M EUR; 10 évre (nem 8 eseményre!) osztva 87,5 M EUR/év, \(LC=15\cdot87{,}5=1312{,}5\) M EUR.</li>
+<li>\(LC/BIC=1{,}651\), \(ILM=\ln(e-1+1{,}651^{0{,}8})=1{,}167\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(K=795\cdot1{,}167\approx927{,}6\) M EUR (a BI 16,9%-a); ha a felügyelet \(ILM=1\)-et ír elő (a szemináriumi megoldás szerint az EU-ban): 795 M EUR (14,5%).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Miért vonjuk le az EL-t az AMA-tőkéből?</strong> A várható veszteséget tartalékképzés (árazás) fedezi; a tőke a nem várt veszteségre szolgál.</li>
+<li><strong>Miért kell külső adat, és mi a torzítása?</strong> A belső adat kevés, különösen a ritka nagy veszteségekre; a nyilvános adatok csak a nagy veszteségeket tartalmazzák, ezért a relatív súlyosságra és méretkorrekcióval használhatók.</li>
+<li><strong>Milyen problémái vannak a működési kockázat biztosításának?</strong> Erkölcsi kockázat (a biztosított lazábban kontrollál – ellenszer: önrész, arányos önrészesedés, kártérítési limit) és kontraszelekció (a rossz kontrollú bankok biztosítanak inkább – ellenszer: a kontrollok vizsgálata, tapasztalat alapján változó díj).</li>
+<li><strong>Miért nem Poisson-eloszlású mindig a gyakoriság?</strong> Ha az adatokban a variancia nagyobb az átlagnál (pl. a \(\lambda\) maga is bizonytalan), negatív binomiális, ha kisebb, binomiális eloszlás illik jobban.</li>
+<li><strong>Mik a kulcs kockázati mutatók (KRI)?</strong> Előretekintő korai jelzők: munkaerő-fluktuáció, sikertelen tranzakciók száma, ideiglenes munkaerővel betöltött pozíciók, vezető/beosztott arány, nyitott pozíciók száma, a 10 egymást követő nap szabadságot 12 hónapja ki nem vevők aránya.</li>
+<li><strong>Mi a működési kockázati piramis?</strong> Alulról: veszteségadat-gyűjtés, felsővezetői elkötelezettség, kockázati és kontroll önértékelés, szcenárióelemzés, működési kockázati modellek, kulcs kockázati mutatók, kockázati étvágy.</li>
+<li><strong>Hogyan aggregáljuk a cellákat?</strong> Az 56 cella éves veszteségeloszlását össze kell vonni; vastag szélű eloszlásoknál a legvastagabb szélű (legkisebb \(\alpha\)) dominál, így néhány cella határozza meg a tőkét.</li>
+</ul>
+</div>
+</details>
+</section>

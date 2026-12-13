@@ -1,0 +1,167 @@
+<section id="s5" data-title="Opciók VaR-ja" data-weeks="4. hét">
+<h2>5. tétel: Opciók VaR-ja</h2>
+<p class="lead">Piaci kockázat. Opciók kockáztatott értéke. A derivatívokra vonatkozó kockáztatott érték számítás egzakt és közelítő (pl. delta-gamma) módszerei. Opció lehívásának valószínűsége a BSM modellben.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>Az opció értéke az alaptermék árának nemlineáris függvénye: a leképezés két útja (teljes értékelés vagy görög betűk).</li>
+<li>BSM-modell és a görögök (delta, gamma, vega, théta, rhó); pozitív és negatív gamma hatása a P/L-eloszlásra.</li>
+<li>Egzakt módszer: kvantilis-leképezés GBM-alaptermék és monoton értékfüggvény esetén; növekvő és csökkenő pozíció.</li>
+<li>A lehívás valószínűsége: \(N(d_2)\) kockázatsemlegesen, \(\mu\)-vel számolva valós mérték szerint.</li>
+<li>Közelítő módszerek: delta-normál, delta-gamma (a szórás levezetése), Cornish–Fisher-korrekció.</li>
+<li>A módszerek összevetése egy példán (1 év és 1 nap): rövid távon a közelítések jók, hosszú távon nem.</li>
+<li>Nem monoton pozíció (terpesz), több tényező, egzotikus opció: Monte Carlo teljes újraértékeléssel, historikus szimuláció.</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Miért más az opciók VaR-ja, mint a lineáris termékeké? Mutassa be a leképezés lehetőségeit, a BSM-modellt és a görög betűket!</summary>
+<div class="a">
+<p class="def"><strong>Lényeg.</strong> A VaR logikája változatlan (tényezőeloszlás → leképezés → P/L-eloszlás), de az opció értéke az alaptermék árának nemlineáris függvénye, így normális tényező mellett sem normális a P/L. Két út: (1) <strong>teljes értékelés</strong> (pl. Black–Scholes az \(S,r,\sigma,T\) tényezőkkel) → egzakt kvantilis-leképezés vagy Monte Carlo; (2) <strong>görög betűk</strong> szerinti leképezés (\(S,S^2,\sigma,r,t\)) → delta-normál jellegű közelítések.</p>
+<p>\[ c=S\,N(d_1)-Xe^{-rT}N(d_2),\qquad d_{1,2}=\frac{\ln(S/X)+(r\pm\sigma^2/2)T}{\sigma\sqrt{T}},\qquad p=c-S+Xe^{-rT} \]</p>
+<p>\(S\): alaptermék-árfolyam, \(X\): kötési árfolyam, \(r\): kockázatmentes logkamatláb, \(\sigma\): volatilitás, \(T\): futamidő.</p>
+<p>\[ dP=\Delta\,dS+\tfrac12\Gamma\,dS^2+\Lambda\,d\sigma+\rho\,dr+\Theta\,dt+\dots \]</p>
+<ul>
+<li>\(\Delta=\partial P/\partial S\) (call: \(N(d_1)\), put: \(N(d_1)-1\)); \(\Gamma=\partial^2P/\partial S^2=N'(d_1)/(S\sigma\sqrt{T})\) (call és put esetén azonos, ATM-nél a legnagyobb); vega \(\Lambda=\partial P/\partial\sigma\); théta \(\Theta=\partial P/\partial t\) (jellemzően negatív); rhó \(\rho=\partial P/\partial r\).</li>
+<li>Nemlineáris terméknél a delta változik, a delta-semleges fedezést folyamatosan újra kell súlyozni; delta-semleges portfólióra \(\Delta P\approx\Theta\Delta t+\frac12\Gamma\Delta S^2\).</li>
+<li><strong>Pozitív gamma</strong> (long opció): a P/L jobbra ferde, a normális feltevésű VaR túl magas. <strong>Negatív gamma</strong> (short opció): balra ferde, a VaR túl alacsony – bármely irányú nagy elmozdulás súlyos veszteség (Barings, 1995: közel 0 deltájú, erősen negatív gammájú short terpesz a Nikkei 225-re).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Vezesse le az egzakt (kvantilis-leképezéses) opció-VaR-t! Milyen feltételek mellett érvényes?</summary>
+<div class="a">
+<p><strong>Feltevések:</strong> az alaptermék GBM-et követ (\(dS=\mu S\,dt+\sigma S\,dW\)), így \(\ln(S_\tau/S_0)\sim N\left((\mu-\sigma^2/2)\tau;\ \sigma\sqrt{\tau}\right)\); egyetlen kockázati tényező; a pozíció \(\tau\)-beli értéke \(V_\tau(S)\) az árfolyam <em>monoton</em> függvénye; \(r\) és \(\sigma\) a horizonton állandó.</p>
+<p><strong>Levezetés</strong> (növekvő \(V_\tau\), pl. long call). Monoton transzformáció a kvantiliseket egymásra képezi:</p>
+<p>\[ 1-\alpha=P(S_\tau\lt S^*)=P(\ln S_\tau\lt\ln S^*)=P\left(c_\tau(S_\tau)\lt c_\tau(S^*)\right) \]</p>
+<p>\[ S^*=S_0\,e^{(\mu-\sigma^2/2)\tau+\sigma\sqrt{\tau}\,N^{-1}(1-\alpha)},\qquad \mathrm{VaR}=c_0-c_\tau(S^*),\qquad c_\tau(S^*)=\mathrm{BS}(S^*,X,\sigma,r,T-\tau) \]</p>
+<ul>
+<li>A kvantilis a <em>valós</em> eloszlásból (\(\mu\)) jön, az opció értékelése a horizonton kockázatsemleges (BS-képlet \(r\)-rel, hátralévő futamidő \(T-\tau\)).</li>
+<li>Növekvő értékfüggvénynél (long call, short put) az alaptermék alsó, csökkenőnél (long put, short call) a felső kvantilisét (\(N^{-1}(\alpha)\)) kell behelyettesíteni.</li>
+<li>A modellen belül pontos: bármely időtávra érvényes, a théta (időbeli értékvesztés) és a teljes nemlinearitás benne van.</li>
+<li><strong>Korlát:</strong> csak egy tényezőnél és monoton pozíciónál működik; nem monoton pozíciónál (terpesz) a legrosszabb kimenetek az eloszlás belsejében vannak, több tényezőnél pedig nincs egyetlen kvantilis – ilyenkor Monte Carlo kell.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat (4. handout, 1.): \(S=1000\), \(\mu=20\%\), \(\sigma=30\%\), \(r=10\%\). Mennyi az 1 éves, \(X=1000\)-es call 1 éves 95%-os VaR-ja? Mi a valószínűsége, hogy lejáratkor nem hívják le?</summary>
+<div class="a">
+<ol>
+<li>BSM: \(d_1=(0+(0{,}1+0{,}045)\cdot 1)/0{,}3=0{,}483\), \(d_2=0{,}183\); \(c_0=1000\,N(0{,}483)-1000\,e^{-0{,}1}N(0{,}183)=167{,}3\).</li>
+<li>Az alaptermék 5%-os kvantilise: \(S^*=1000\,e^{0{,}155-1{,}645\cdot 0{,}3}=712{,}9\) (a részvény VaR-ja 287,1).</li>
+<li>\(\tau=T\), ezért az opció értéke a horizonton a belső érték: \(c_\tau(S^*)=\max(712{,}9-1000;0)=0\).</li>
+<li>\(\mathrm{VaR}=c_0-0=167{,}3\), az opciós díj 100%-a.</li>
+<li>Nem lehívás (valós mérték): \(P(S_T\le X)=N\left(-\frac{0{,}2-0{,}045}{0{,}3}\right)=N(-0{,}517)=30{,}3\%\); kockázatsemlegesen \(N(-d_2)=42{,}7\%\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> VaR = 167,3 (a teljes díj): a 95%-os rossz kimenetnél az opció értéktelenül jár le. A nem lehívás valós valószínűsége 30,3% (szemináriumi megoldás), a kockázatsemleges 42,7%.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi az opció lehívásának valószínűsége a BSM-modellben? Vezesse le, és értelmezze a BSM-képlet tagjait!</summary>
+<div class="a">
+<p><strong>Levezetés.</strong> Kockázatsemleges mérték (\(Q\)) mellett az alaptermék sodródása \(r\): \(\ln S_T\sim N\left(\ln S_0+(r-\sigma^2/2)T;\ \sigma\sqrt{T}\right)\). A call-t akkor hívják le, ha \(S_T\gt X\):</p>
+<p>\[ Q(S_T\gt X)=Q(\ln S_T\gt\ln X)=1-N\!\left(\frac{\ln X-\ln S_0-(r-\sigma^2/2)T}{\sigma\sqrt{T}}\right)=N\!\left(\frac{\ln(S_0/X)+(r-\sigma^2/2)T}{\sigma\sqrt{T}}\right)=N(d_2) \]</p>
+<ul>
+<li>\(N(d_2)\): a call lehívásának kockázatsemleges valószínűsége; \(N(-d_2)\): a nem lehívásé (a put lehívásáé).</li>
+<li>\(Xe^{-rT}N(d_2)\): a kötési ár kifizetésének kockázatsemleges várható jelenértéke; \(S\,N(d_1)\): a lehíváskor kapott részvény értéke. \(N(d_1)\) a delta, nem lehívási valószínűség.</li>
+<li><strong>Valós valószínűség:</strong> \(r\) helyére a várható hozam kerül: \(P(S_T\gt X)=N(\hat d_2)\), \(\hat d_2=\frac{\ln(S_0/X)+(\mu-\sigma^2/2)T}{\sigma\sqrt{T}}\). Mivel jellemzően \(\mu\gt r\), a valós lehívási valószínűség nagyobb.</li>
+<li><strong>Útfüggő (pl. ázsiai) opciónál</strong> (4. handout, 5.): zárt képlet nincs; a valószínűség a szimulált pályák közül azok aránya, ahol az opció lejáratkor nem ér semmit. Az árazás kockázatsemleges (\(r\) sodródás, diszkontálás), a valós valószínűség a \(\mu\)-vel szimulált pályákból jön.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Vezesse le a delta-normál és a delta-gamma közelítést! Miért pontatlan a normalitás feltevése?</summary>
+<div class="a">
+<p><strong>Delta-normál:</strong> \(\Delta P\approx\Delta\,dS=S\Delta\cdot\Delta x\) (\(\Delta x=dS/S\)); egy opcióra \(\mathrm{VaR}=\left|N^{-1}(1-\alpha)\right|\Delta S\sigma\sqrt{\tau}\); több alaptermékre \(\Delta P\approx\sum_iS_i\delta_i\Delta x_i\), és innen úgy számolunk, mint egy lineáris portfóliónál.</p>
+<p><strong>Delta-gamma:</strong> \(dc\approx\Delta\,dS+\frac12\Gamma\,dS^2\), \(dS\sim N(0,\ S\sigma)\) (\(\sigma\): a VaR időtávjára vett volatilitás, pl. \(\sigma\sqrt{\tau}\)). A normális eloszlás momentumaiból \(E(dS^2)=S^2\sigma^2\), \(\mathrm{Var}(dS^2)=2S^4\sigma^4\), \(\mathrm{Cov}(dS,dS^2)=E(dS^3)=0\), ezért</p>
+<p>\[ E(dc)=\tfrac12\Gamma S^2\sigma^2,\qquad \mathrm{Var}(dc)=\Delta^2S^2\sigma^2+\tfrac14\Gamma^2\cdot 2S^4\sigma^4=\Delta^2S^2\sigma^2+\tfrac12\left(\Gamma S^2\sigma^2\right)^2 \]</p>
+<p>\[ \mathrm{VaR}(dc)=1{,}645\cdot\sqrt{\Delta^2S^2\sigma^2+\tfrac12\left[\Gamma S^2\sigma^2\right]^2}\qquad(\alpha=95\%,\ \text{előadás}) \]</p>
+<ul>
+<li>Feltevés: csak az árfolyamváltozás hat (kamat, volatilitás, idő hatása elhanyagolva), \(dS\) normális, nulla várható értékű. \(\Gamma=0\) esetén a lineáris szerződések VaR-ját kapjuk.</li>
+<li><strong>Gyengeség:</strong> \(dc\) egy normális változó másodfokú függvénye, ezért ferde (long opciónál jobbra), a normális kvantilis nem pontos; a képlet a \(\frac12\Gamma S^2\sigma^2\) várható értéket sem veszi figyelembe.</li>
+<li><strong>Cornish–Fisher-sorfejtés:</strong> a \(q\)-percentilis \(\mu_P+w_q\sigma_P\), \(w_q=z_q+\frac16(z_q^2-1)\xi_P+\frac1{24}(z_q^3-3z_q)(\kappa_P-3)\) (\(\xi_P\): ferdeség, \(\kappa_P\): csúcsosság); egy tényezőnél \(\delta=S\Delta\), \(\gamma=S^2\Gamma\) mellett \(E(\Delta P^3)=4{,}5\,\delta^2\gamma\sigma^4+1{,}875\,\gamma^3\sigma^6\).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat (4. handout, 2–3.): A részvényre szóló 2 éves, \(X=1000\)-es európai call 1 éves 95%-os VaR-ja egzaktul (\(\mu=20\%\) és \(\mu=0\)), valamint delta-gamma képlettel 1 évre és 1 napra</summary>
+<div class="a">
+<p>Adatok: \(S=1000\), \(\sigma=30\%\), \(r=10\%\) (vízszintes, változatlan loghozamgörbe), \(T=2\) év.</p>
+<ol>
+<li>\(d_1=(0{,}1+0{,}045)\cdot 2/(0{,}3\sqrt{2})=0{,}6835\); \(c_0=259{,}75\); \(\Delta=N(d_1)=0{,}7529\); \(\Gamma=N'(d_1)/(S\sigma\sqrt{T})=0{,}3158/424{,}26=0{,}000744\).</li>
+<li><strong>Egzakt, \(\mu=20\%\):</strong> \(S^*=712{,}9\), \(c_1(S^*)=\mathrm{BS}(712{,}9;\,1000;\,0{,}3;\,0{,}1;\,1)=29{,}03\) \(\Rightarrow\mathrm{VaR}=259{,}75-29{,}03=230{,}7\) (a díj 88,8%-a).</li>
+<li><strong>Egzakt, \(\mu=0\):</strong> \(S^*=1000\,e^{-0{,}045-0{,}4935}=583{,}6\), \(c_1(S^*)=6{,}9\) \(\Rightarrow\mathrm{VaR}=252{,}8\) (kisebb várható hozam, nagyobb VaR).</li>
+<li><strong>Delta-normál, 1 év:</strong> \(1{,}645\cdot 0{,}7529\cdot 1000\cdot 0{,}3=371{,}5\).</li>
+<li><strong>Delta-gamma, 1 év:</strong> \(\Delta^2S^2\sigma^2=51\,012\), \(\frac12(\Gamma S^2\sigma^2)^2=\frac12\cdot 67{,}0^2=2\,244\); \(\mathrm{VaR}=1{,}645\sqrt{53\,256}=379{,}6\).</li>
+<li><strong>1 nap</strong> (\(\sigma\sqrt{1/252}=0{,}0189\)): delta-gamma \(1{,}645\sqrt{14{,}228^2+\frac12\cdot 0{,}266^2}=23{,}41\).</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th>Módszer</th><th>\(\tau=1\) év</th><th>\(\tau=1\) nap</th></tr></thead>
+<tbody>
+<tr><td>Egzakt, \(\mu=20\%\)</td><td>230,7</td><td>22,57</td></tr>
+<tr><td>Egzakt, \(\mu=0\)</td><td>252,8</td><td>23,13</td></tr>
+<tr><td>Delta-normál</td><td>371,5</td><td>23,40</td></tr>
+<tr><td>Delta-gamma (előadás képlete)</td><td>379,6</td><td>23,41</td></tr>
+<tr><td>Cornish–Fisher (ferdeségkorrekció)</td><td>289,8</td><td>23,05</td></tr>
+</tbody>
+</table></div>
+<p class="def"><strong>Eredmény.</strong> 1 napra a közelítések az egzakt érték közelében vannak (22,6–23,4). 1 évre nagyon eltérnek: a Taylor-közelítés a mai görögökkel számol, a théta (egy év időértékvesztés) kimarad, a normalitás pedig a pozitív gammájú long call jobbra ferde P/L-je miatt felülbecsül (371,5 és 379,6 vs. 230,7); a ferdeségkorrekció javít (289,8).</p>
+<p class="note">Az 1 napos oszlop, a \(\mu=0\) és a Cornish–Fisher sor a heti összefoglaló saját számítása a handout adataival; a többi a szemináriumi megoldással egyezik.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan kezeljük a nem monoton pozíciót és a több kockázati tényezőt? Mutassa be a terpesz VaR-ját és a Monte Carlo teljes újraértékelést!</summary>
+<div class="a">
+<p><strong>Terpesz</strong> (4. handout, 4.: 1 db kétéves ATM call + 1 db kétéves ATM put, \(\tau=1\) év, 95%): \(V_0=c_0+p_0=259{,}75+78{,}49=338{,}2\). Az érték \(S_\tau\) nem monoton függvénye: \(S_\tau\approx 865\)-nél minimális (213,4), mindkét irányú nagy elmozdulás nyereséges.</p>
+<ul>
+<li>A legrosszabb 5% az az \([S_a;S_b]\) intervallum, ahol a két végpontban azonos az érték és \(P(S_a\lt S_\tau\lt S_b)=5\%\): \([838;\,892]\), a küszöbérték 214,5 \(\Rightarrow\mathrm{VaR}=338{,}2-214{,}5=123{,}8\) (heti összefoglaló, saját számítás).</li>
+<li><strong>Monte Carlo</strong> (szemináriumi megoldás): 1000 db \(S_1=1000\,e^{0{,}155+0{,}3\varepsilon}\), mindegyikre call + put BS-értéke 1 éves hátralévő futamidővel, a portfólióérték 5%-os percentilise 215,3 \(\Rightarrow\mathrm{VaR}\approx 122{,}9\).</li>
+<li>Hibás lenne az \(S\) alsó 5%-os kvantilisét (712,9) behelyettesíteni: ott a put miatt magas az érték, így csak 88,2 adódna.</li>
+</ul>
+<p><strong>Monte Carlo teljes újraértékelés</strong> (Hull): (1) a portfólió mai értékelése; (2) húzás a tényezőváltozások többdimenziós eloszlásából (korrelált tényezők Cholesky-val, pl. \(x_2=\rho u_1+\sqrt{1-\rho^2}u_2\)); (3) a piaci változók értéke a horizonton; (4) újraértékelés, \(\Delta P\); (5) ismétlés, a VaR a percentilis. Nem csak normális eloszlás (többdimenziós \(t\), kopula) használható.</p>
+<ul>
+<li><strong>Egzotikus, útfüggő opció</strong> (ázsiai call, kötési ár a pénteki záróárak átlaga, \(\Delta t=1/52\)): csak szimulációval; árazás kockázatsemlegesen, VaR és valós lehívási valószínűség \(\mu\)-vel.</li>
+<li><strong>Historikus szimuláció:</strong> derivatívokra is egyszerű, de az újraértékelés időigényes – gyorsításként néha görög betűs közelítést használnak.</li>
+<li><strong>Forgatókönyv-elemzés:</strong> P/L-tábla az árfolyam és a volatilitás rácsán; a legnagyobb veszteség általában a sarkokban van, pozitív gammánál ott, ahol az ár nem mozdul.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat (4. handout, gyakorló): Mekkora a 10 napos 99%-os VaR-ja egy fél éves európai putnak, ha \(S_0=1200\), \(X=1100\), \(\mu=10\%\), \(r=3\%\), \(\sigma=20\%\)? Hogyan változik, ha a 10 nap múlvai volatilitás 18%?</summary>
+<div class="a">
+<ol>
+<li>Mai érték: \(p_0=\mathrm{BS}_{\mathrm{put}}(1200;\,1100;\,0{,}2;\,0{,}03;\,0{,}5)=22{,}19\).</li>
+<li>A put értéke az árfolyam csökkenő függvénye: az árfolyam emelkedése a rossz, ezért a <em>felső</em> 1%-os kvantilis kell: \(S^{**}=1200\,e^{(0{,}1-0{,}02)\cdot 10/252+0{,}2\sqrt{10/252}\cdot 2{,}326}=1320{,}7\).</li>
+<li>Érték 10 nap múlva (hátralévő futamidő \(0{,}5-10/252\)): \(p_\tau(S^{**})=5{,}33\).</li>
+<li>\(\mathrm{VaR}=22{,}19-5{,}33\approx 16{,}9\).</li>
+<li>18%-os volatilitással értékelve \(p_\tau(S^{**})=3{,}31\), \(\mathrm{VaR}\approx 18{,}9\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> VaR \(\approx\) 16,9, alacsonyabb jövőbeli volatilitás mellett \(\approx\) 18,9: a vega-hatás is megjelenik, mert a long put értéke a volatilitás csökkenésével csökken (heti összefoglaló, saját számítás).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Miért \(\mu\)-vel számoljuk a kvantilist, ha az opciót \(r\)-rel árazzuk?</strong> A VaR a valós eloszlásról szól (mi történhet), az ár a kockázatsemleges értékelésből jön (mit ér az adott állapotban).</li>
+<li><strong>Melyik kvantilis kell short call esetén?</strong> A felső, mert a short call értéke (a kötelezettség) az árfolyam emelkedésével nő.</li>
+<li><strong>Mit mutat a 0 delta?</strong> Delta-normál szerint „0 VaR”-t, holott negatív gammánál a nagy mozgások súlyos veszteséget okoznak (Barings).</li>
+<li><strong>Mikor jó a delta-gamma közelítés?</strong> Rövid időtávon, kis árfolyamváltozásnál; hosszú távon a théta és a magasabb rendű tagok hiánya nagy hibát okoz.</li>
+<li><strong>Miért nagyobb a delta-normál VaR az egzaktnál long call esetén?</strong> Mert a long call P/L-eloszlása jobbra ferde (pozitív gamma), a veszteség az opciós díjnál nem lehet nagyobb.</li>
+<li><strong>Mi a különbség \(N(d_1)\) és \(N(d_2)\) között?</strong> \(N(d_1)\) a delta (a fedezőportfólió részvényaránya), \(N(d_2)\) a lehívás kockázatsemleges valószínűsége.</li>
+<li><strong>Hogyan tehető egy portfólió gamma-semlegessé?</strong> Egy \(\Gamma_T\) gammájú kereskedett opcióból \(-\Gamma/\Gamma_T\) pozícióval, majd a deltát az alaptermékkel újra kell igazítani.</li>
+</ul>
+</div>
+</details>
+</section>

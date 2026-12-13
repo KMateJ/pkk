@@ -1,0 +1,1757 @@
+[
+ {
+  "id": "w01-01",
+  "week": 1,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Mi a különbség a kockázat és a bizonytalanság között a knighti megkülönböztetés szerint?",
+  "options": [
+   "Kockázatnál a kimenetek valószínűségeloszlása ismert, bizonytalanságnál nem, így az közvetlenül nem számszerűsíthető.",
+   "Kockázatnál csak a lefelé irányuló, bizonytalanságnál a felfelé irányuló eltérések számítanak a veszteségben.",
+   "Kockázatról akkor beszélünk, ha a kimenet diverzifikálható, bizonytalanságról, ha szisztematikus (piaci) eredetű.",
+   "Bizonytalanságnál ismert az eloszlás típusa, de a paraméterei becsléssel terheltek; kockázatnál a paraméterek is ismertek."
+  ],
+  "correct": 0,
+  "explanation": "Knight szerint a kockázat ismert valószínűségeloszlású véletlen jövőbeli esemény, a bizonytalanságnál az eloszlás nem ismert. Ezért a kockázatmérés mindig egy ismertnek tekintett (feltételezett vagy múltbeli adatokból becsült) eloszlásra épül. A megkülönböztetés nem az eltérés irányáról és nem a szisztematikus/diverzifikálható felosztásról szól; a paraméterbecslési hiba a modellkockázat része, nem a bizonytalanság definíciója."
+ },
+ {
+  "id": "w01-02",
+  "week": 1,
+  "tetel": [
+   2
+  ],
+  "difficulty": 1,
+  "question": "Hogyan írható fel az \\(\\alpha\\) szintű VaR a veszteség (\\(L=-\\Delta V\\)) és az értékváltozás (\\(\\Delta V\\)) eloszlásával?",
+  "options": [
+   "\\(\\mathrm{VaR}_\\alpha=F_L^{-1}(1-\\alpha)=-F_{\\Delta V}^{-1}(\\alpha)\\)",
+   "\\(\\mathrm{VaR}_\\alpha=E\\left[L\\mid L\\ge F_L^{-1}(\\alpha)\\right]\\)",
+   "\\(\\mathrm{VaR}_\\alpha=F_{\\Delta V}^{-1}(\\alpha)=-F_L^{-1}(1-\\alpha)\\)",
+   "\\(\\mathrm{VaR}_\\alpha=F_L^{-1}(\\alpha)=-F_{\\Delta V}^{-1}(1-\\alpha)\\)"
+  ],
+  "correct": 3,
+  "explanation": "A VaR a veszteségeloszlás \\(\\alpha\\)-kvantilise, ami az értékváltozás-eloszlás \\((1-\\alpha)\\)-kvantilisének ellentettje: \\(P(L\\le\\mathrm{VaR})=\\alpha\\), azaz \\(P(\\Delta V<-\\mathrm{VaR})=1-\\alpha\\). A feltételes várható érték az ES definíciója, a felcserélt kvantilisszintek pedig a nyereség oldali farkat adnák."
+ },
+ {
+  "id": "w01-03",
+  "week": 1,
+  "tetel": [
+   2
+  ],
+  "difficulty": 1,
+  "question": "A koherens kockázati mérték négy axiómája közül melyiket nem teljesíti mindig a VaR?",
+  "options": [
+   "Monotonitás",
+   "Szubadditivitás",
+   "Elsőfokú homogenitás",
+   "Sallangmentesség"
+  ],
+  "correct": 1,
+  "explanation": "A VaR monoton, elsőfokúan homogén és sallangmentes, de a szubadditivitás, \\(\\rho(A+B)\\le\\rho(A)+\\rho(B)\\), diszkrét vagy ferde eloszlásnál sérülhet (szemináriumi példa: egyenként 1, együtt 11 millió USD a VaR). Ezért a VaR nem koherens, az ES viszont mindig az."
+ },
+ {
+  "id": "w01-04",
+  "week": 1,
+  "tetel": [
+   2
+  ],
+  "difficulty": 1,
+  "question": "Mit fejez ki a sallangmentesség (translation invariance) axiómája?",
+  "options": [
+   "\\(\\rho(\\lambda A)=\\lambda\\rho(A)\\): a pozíció \\(\\lambda\\)-szorosa \\(\\lambda\\)-szoros kockázatot jelent.",
+   "\\(\\rho(A+B)\\le\\rho(A)+\\rho(B)\\): az összevont portfólió kockázata nem nagyobb.",
+   "\\(\\rho(A+K)=\\rho(A)-K\\): \\(K\\) készpénz hozzáadása pontosan \\(K\\)-val csökkenti a kockázatot.",
+   "\\(\\rho(A+K)=\\rho(A)\\): a készpénz kockázatmentes, ezért nem változtat a mértéken."
+  ],
+  "correct": 2,
+  "explanation": "A sallangmentesség szerint \\(K\\) készpénz hozzáadása a veszteséget minden állapotban \\(K\\)-val csökkenti, így a kockázati mérték is pontosan \\(K\\)-val csökken – ezért értelmezhető a mérték tőkeként (az a pénzösszeg, amelyet a portfólióhoz téve a kockázat elfogadható). A másik két képlet az elsőfokú homogenitás és a szubadditivitás; a mérték változatlansága készpénz hozzáadásakor téves."
+ },
+ {
+  "id": "w01-05",
+  "week": 1,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Ha az árfolyam geometriai Brown-mozgást követ (\\(dS=\\mu S\\,dt+\\sigma S\\,dw\\)), milyen eloszlású a \\(t\\) időtávú loghozam, \\(\\ln(S_t/S_0)\\)? (A második paraméter a szórás.)",
+  "options": [
+   "\\(N\\big((\\mu-\\tfrac12\\sigma^2)\\,t;\\ \\sigma\\sqrt t\\big)\\)",
+   "\\(N\\big(\\mu t;\\ \\sigma\\sqrt t\\big)\\)",
+   "\\(N\\big((\\mu-\\tfrac12\\sigma^2)\\,t;\\ \\sigma t\\big)\\)",
+   "\\(N\\big((\\mu+\\tfrac12\\sigma^2)\\,t;\\ \\sigma\\sqrt t\\big)\\)"
+  ],
+  "correct": 0,
+  "explanation": "Az Itô-lemmából \\(Y=\\ln S\\)-re \\(dY=(\\mu-\\sigma^2/2)\\,dt+\\sigma\\,dw\\), tehát a loghozam normális, várható értéke \\((\\mu-\\sigma^2/2)t\\), szórása \\(\\sigma\\sqrt t\\). A \\(-\\sigma^2/2\\) tag a másodrendű Itô-tagból jön; a \\(\\mu t\\) a várható árfolyam növekedési üteméhez tartozik (\\(E(S_t)=S_0e^{\\mu t}\\)), a szórás pedig \\(\\sqrt t\\)-vel, nem \\(t\\)-vel nő."
+ },
+ {
+  "id": "w01-06",
+  "week": 1,
+  "tetel": [
+   2
+  ],
+  "difficulty": 1,
+  "question": "Milyen időtávot és szignifikanciaszintet ír elő a szabályozás a piaci, illetve a hitel- és működési kockázat VaR-jához?",
+  "options": [
+   "Piaci: 1 nap, 95%; hitel- és működési: 1 év, 99%.",
+   "Piaci: 10 nap, 99%; hitel- és működési: 1 év, 99,9%.",
+   "Piaci: 10 nap, 99,9%; hitel- és működési: 1 év, 99%.",
+   "Piaci: 1 év, 99%; hitel- és működési: 10 nap, 99,9%."
+  ],
+  "correct": 1,
+  "explanation": "A piaci kockázatnál a pozíció gyorsan lezárható, ezért rövid, 10 napos a horizont 99%-on; a hitel- és működési kockázatnál 1 év és 99,9%. Az 1 napos 99%-os VaR az utótesztelés (visszamérés) alapja, nem a tőkeszámítás paramétere."
+ },
+ {
+  "id": "w01-07",
+  "week": 1,
+  "tetel": [
+   3
+  ],
+  "difficulty": 1,
+  "question": "Hull konvenciója szerint 500 historikus forgatókönyvből hogyan kapjuk a 99%-os VaR-t és ES-t?",
+  "options": [
+   "A VaR a 10. legrosszabb veszteség, az ES a 9 legrosszabb veszteség átlaga.",
+   "A VaR a legrosszabb veszteség, az ES az 5 legrosszabb veszteség átlaga.",
+   "A VaR az 5. legrosszabb veszteség, az ES a 4 legrosszabb veszteség átlaga.",
+   "A VaR a 25. legrosszabb veszteség, az ES a 24 legrosszabb veszteség átlaga."
+  ],
+  "correct": 2,
+  "explanation": "500 forgatókönyv 1%-a 5 megfigyelés: Hullnál a 99%-os VaR az 5. legrosszabb veszteség, az ES a nála rosszabb 4 veszteség átlaga (más konvenció is elfogadott, pl. az interpoláló percentilis). A 10. legrosszabb 1000 futásnál lenne az 1%-os pont, a 25. legrosszabb 500-ból az 5%-os pontnak felelne meg."
+ },
+ {
+  "id": "w01-08",
+  "week": 1,
+  "tetel": [
+   2
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás igaz a várható alsóági veszteségre (ES)?",
+  "options": [
+   "Normális eloszlásnál megegyezik az azonos szintű VaR-ral, ezért csak vastag farok esetén érdemes számolni.",
+   "Könnyebben utótesztelhető, mint a VaR, és főleg emiatt mozdul felé a piaci kockázat szabályozása.",
+   "A veszteségeloszlás \\(\\alpha\\)-kvantilise, ezért diszkrét eloszlásnál nem mindig szubadditív.",
+   "Mindig legalább akkora, mint az azonos szintű VaR, és két azonos VaR-ú portfólió ES-e nagyon eltérhet."
+  ],
+  "correct": 3,
+  "explanation": "Az ES a legrosszabb \\((1-\\alpha)\\) rész átlagos vesztesége, így \\(\\mathrm{ES}\\ge\\mathrm{VaR}\\), és a VaR-on túli farok alakját is tükrözi (két azonos 99%-os VaR-ú portfólió ES-e közel háromszoros eltérésű is lehet). Normális eloszlásnál is nagyobb (99%-on \\(2{,}665\\sigma\\) a \\(2{,}326\\sigma\\) helyett). Előnye a koherencia, hátránya éppen a nehezebb utótesztelés; a nem mindig szubadditív kvantilis a VaR leírása."
+ },
+ {
+  "id": "w01-09",
+  "week": 1,
+  "tetel": [
+   2
+  ],
+  "difficulty": 2,
+  "question": "Mikor koherens egy spektrál kockázati mérték, \\(\\rho_w=\\int_0^1 w(q)\\,\\mathrm{VaR}_q\\,dq\\), és miért nem az a VaR?",
+  "options": [
+   "Ha a súlyok \\(q\\)-ban nem növekvők; a VaR viszont a rosszabb kvantiliseknek túl nagy súlyt ad a farokban.",
+   "Ha a súlyok összege 1; a VaR súlyainak összege viszont nem 1, ezért nem lehet koherens spektrál mérték.",
+   "Ha a súlyok \\(q\\)-ban nem csökkenők; a VaR-nál viszont az \\(\\alpha\\)-nál rosszabb kvantilisek súlya nulla.",
+   "Ha a súlyok minden \\(q\\)-ra egyenlők; a VaR viszont csak az \\(\\alpha\\) feletti farokban ad pozitív súlyt."
+  ],
+  "correct": 2,
+  "explanation": "A spektrál mérték akkor koherens, ha a súlyfüggvény nem csökkenő (kockázatkerülés: a rosszabb kimenet legalább akkora súlyt kap). A VaR 100% súlyt ad az \\(\\alpha\\)-kvantilisnek és 0-t az ennél rosszabbaknak, így a súly csökken. Az ES súlya a farokban egyenletes, \\(1/(1-\\alpha)\\), ezért koherens. A súlyok összege minden spektrál mértéknél 1, a VaR-nál is."
+ },
+ {
+  "id": "w01-10",
+  "week": 1,
+  "tetel": [
+   1,
+   2
+  ],
+  "difficulty": 2,
+  "question": "Mikor pontos a \\(\\mathrm{VaR}_T=\\mathrm{VaR}_1\\sqrt T\\) átváltás, és mi történik pozitív elsőrendű autokorrelációnál?",
+  "options": [
+   "Bármilyen eloszlásnál, ha a napi változások függetlenek; pozitív autokorrelációnál viszont a \\(\\sqrt T\\)-szabály felülbecsül.",
+   "Független, azonos eloszlású, nulla várható értékű normális napi változásoknál; pozitív autokorrelációnál alulbecsül.",
+   "Független, azonos eloszlású normális változásoknál; az autokorreláció csak a várható értéket érinti, a szórást és a VaR-t nem.",
+   "Csak historikus módszernél; delta-normál módszernél a \\(T\\) napos VaR az 1 napos VaR \\(T\\)-szerese."
+  ],
+  "correct": 1,
+  "explanation": "A szórás \\(\\sqrt T\\)-vel csak független, azonos eloszlású változásoknál skálázódik, és a kvantilis csak normális, nulla várható értékű esetben arányos a szórással. Elsőrendű autokorrelációnál \\(\\sqrt T\\) helyett \\(\\sqrt{T+2(T-1)\\rho+2(T-2)\\rho^2+\\dots+2\\rho^{T-1}}\\) szerepel, ami pozitív \\(\\rho\\)-nál nagyobb (pl. \\(T=10\\), \\(\\rho=0{,}1\\): 3,46 a 3,16 helyett), tehát a \\(\\sqrt T\\)-szabály alulbecsül. Historikus módszernél korrekten \\(T\\) napos hozamokkal kell számolni."
+ },
+ {
+  "id": "w01-11",
+  "week": 1,
+  "tetel": [
+   3
+  ],
+  "difficulty": 2,
+  "question": "A szemináriumi MOL–OTP–Richter adatokon (2022–2025) a historikus 99%-os VaR mindhárom részvénynél nagyobb lett a delta-normálnál. Mi ennek a magyarázata?",
+  "options": [
+   "A historikus módszer \\(\\mu=0\\)-val számol, a delta-normál viszont a pozitív átlaghozamot levonja a VaR-ból.",
+   "A historikus módszer \\(\\sqrt T\\)-skálázást alkalmaz, ami az 1 napos VaR-t is felfelé torzítja a mintában.",
+   "A delta-normál módszer lognormális eloszlással számol, ami mindig kisebb alsó kvantilist ad a normálisnál.",
+   "Az extrém hozamok gyakoribbak voltak, mint normális eloszlásnál (vastag farok), így a delta-normál alulbecsül."
+  ],
+  "correct": 3,
+  "explanation": "A historikus módszer az empirikus eloszlást használja, a delta-normál normalitást feltételez. A vizsgált 3 évben a nagy veszteségek gyakoribbak voltak, mint normális eloszlásnál, ezért a historikus VaR (és még inkább az ES, pl. MOL: 5,80% vs. 3,43%) nagyobb. A historikus módszer nem feltételez \\(\\mu=0\\)-t és 1 napos VaR-nál nem skáláz, a delta-normál pedig normális, nem lognormális eloszlással számol."
+ },
+ {
+  "id": "w01-12",
+  "week": 1,
+  "tetel": [
+   1
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás igaz az effektív hozam (\\(r_t=S_t/S_{t-1}-1\\)) és a loghozam (\\(y_t=\\ln(S_t/S_{t-1})\\)) additivitására?",
+  "options": [
+   "A loghozam időben additív, az effektív hozam portfólión belül (értéksúlyos átlagként) additív.",
+   "Az effektív hozam időben additív, a loghozam portfólión belül (értéksúlyos átlagként) additív.",
+   "Mindkettő időben és portfólión belül is additív, ha a napi hozamok normális eloszlásúak.",
+   "A loghozam időben és portfólión belül is additív, az effektív hozam egyik értelemben sem."
+  ],
+  "correct": 0,
+  "explanation": "\\(\\ln(S_T/S_0)=\\sum_t y_t\\), ezért a loghozam időben összeadódik; a portfólió effektív hozama az egyedi effektív hozamok értéksúlyos átlaga, ezért a portfólió-VaR-hoz (historikus forgatókönyvekhez) az effektív hozam a kényelmes. Kis hozamokra \\(r\\approx y\\), de pontosan egyik sem additív mindkét értelemben."
+ },
+ {
+  "id": "w01-13",
+  "week": 1,
+  "tetel": [
+   2
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás igaz a Monte Carlo-szimulációval számolt VaR-ra?",
+  "options": [
+   "Eloszlásfeltevés nélkül, a múltbeli hozamok visszajátszásával adja a VaR-t, ezért nincs modellkockázata.",
+   "Zárt képletet ad, így egyszerű \\(\\sqrt T\\)-skálázással bármely időtávra pontosan átváltható.",
+   "Tetszőleges eloszlás és nemlineáris pozíció kezelhető, de mintavételi hibával és modellkockázattal terhelt.",
+   "Csak normális eloszlású, lineáris pozícióra alkalmazható, ott viszont pontosabb a delta-normálnál."
+  ],
+  "correct": 2,
+  "explanation": "A Monte Carlo a választott (akár nem normális, pl. \\(t\\)-) eloszlásból generál sok forgatókönyvet, és a pozíciót teljesen újraértékeli, így nemlineáris termékre is jó. Hátránya a számításigény, a futásonként eltérő eredmény (a kvantilis hibája csak \\(\\sqrt n\\)-nel csökken) és a rossz modellválasztás kockázata. A múlt visszajátszása a historikus módszer, a zárt képlet és a \\(\\sqrt T\\) a delta-normálé; normális, lineáris esetben az MC csak az analitikus eredményhez konvergál."
+ },
+ {
+  "id": "w01-14",
+  "week": 1,
+  "tetel": [
+   2
+  ],
+  "difficulty": 3,
+  "question": "Két független befektetés mindegyike 0,75% valószínűséggel 10, 99,25% valószínűséggel 1 millió USD veszteséget okoz (egyenként: VaR = 1, ES = 7,75). Mekkora a két befektetésből álló portfólió 99%-os VaR-ja és ES-e?",
+  "options": [
+   "VaR = 11; ES = 11,05 millió USD",
+   "VaR = 2; ES = 15,5 millió USD",
+   "VaR = 11; ES = 15,5 millió USD",
+   "VaR = 2; ES = 11,05 millió USD"
+  ],
+  "correct": 0,
+  "explanation": "Együtt a kimenetek: 20 (valószínűsége \\(0{,}75\\%^2\\approx0{,}0056\\%\\)), 11 (\\(2\\cdot0{,}75\\%\\cdot99{,}25\\%=1{,}4888\\%\\)), 2 (98,5056%). A legrosszabbtól kumulálva az 1%-ot a 11-es kimenet lépi át, így VaR = 11 > 1 + 1 (sérül a szubadditivitás). \\(\\mathrm{ES}=(0{,}0056\\%\\cdot20+0{,}9944\\%\\cdot11)/1\\%=11{,}05<7{,}75+7{,}75\\). A 2 és a 15,5 az egyedi értékek összeadásából jönne."
+ },
+ {
+  "id": "w01-15",
+  "week": 1,
+  "tetel": [
+   2
+  ],
+  "difficulty": 3,
+  "question": "Egy portfólió mai értéke 1100 Ft, egy év múlvai értéke \\(N(1200;\\,100)\\) eloszlású (a második paraméter a szórás). Mekkora az 1 éves 95%-os VaR és ES?",
+  "options": [
+   "VaR = 164,5 Ft; ES = 206,3 Ft",
+   "VaR = 132,6 Ft; ES = 166,5 Ft",
+   "VaR = 96,0 Ft; ES = 106,3 Ft",
+   "VaR = 64,5 Ft; ES = 106,3 Ft"
+  ],
+  "correct": 3,
+  "explanation": "Értékeloszlásnál a küszöb \\(K=1200+N^{-1}(0{,}05)\\cdot100=1200-164{,}5=1035{,}5\\), így \\(\\mathrm{VaR}=1100-1035{,}5=64{,}5\\) Ft. A legrosszabb 5% várható értéke \\(1200-100\\cdot2{,}063=993{,}7\\), tehát \\(\\mathrm{ES}=1100-993{,}7=106{,}3\\) Ft. A 164,5 / 206,3 a várható értéktől (1200) mért eltérés – a veszteséget a mai értékhez kell mérni; a 132,6 / 166,5 a 99%-os szorzókkal (2,326; 2,665), a 96,0 a kétoldali 1,96-os kvantilissel adódna."
+ },
+ {
+  "id": "w01-16",
+  "week": 1,
+  "tetel": [
+   3
+  ],
+  "difficulty": 3,
+  "question": "Hull példájában 10 millió USD Microsoft-részvény napi hozamának szórása 2%. Mekkora a 10 napos 99%-os VaR (\\(\\mu=0\\), normális, független napi hozamok)?",
+  "options": [
+   "kb. 465 300 USD",
+   "kb. 1 471 300 USD",
+   "kb. 4 653 000 USD",
+   "kb. 1 686 000 USD"
+  ],
+  "correct": 1,
+  "explanation": "1 napos VaR \\(=N^{-1}(0{,}99)\\cdot V\\cdot\\sigma=2{,}326\\cdot10\\,000\\,000\\cdot0{,}02\\approx465\\,300\\) USD (a pontosabb 2,3263-as szorzóval), 10 napra \\(\\times\\sqrt{10}\\): \\(465\\,300\\cdot3{,}162\\approx1\\,471\\,300\\) USD. A 465 300 az 1 napos érték, a 4 653 000 a hibás \\(\\times10\\)-es skálázás, az 1 686 000 pedig a 10 napos 99%-os ES (2,665-ös szorzóval)."
+ },
+ {
+  "id": "w01-17",
+  "week": 1,
+  "tetel": [
+   1
+  ],
+  "difficulty": 3,
+  "question": "A részvény GBM-et követ: \\(S_0=1000\\), \\(\\mu=20\\%\\), \\(\\sigma=30\\%\\). Mekkora annak a valószínűsége, hogy 1 év múlva az árfolyam 1000 alatt lesz?",
+  "options": [
+   "25,2%",
+   "30,3%",
+   "43,8%",
+   "69,7%"
+  ],
+  "correct": 1,
+  "explanation": "\\(P(S_1<1000)=P(y<0)\\), ahol \\(y\\sim N(0{,}2-0{,}5\\cdot0{,}09;\\ 0{,}3)=N(0{,}155;\\ 0{,}3)\\). Így \\(N\\big((0-0{,}155)/0{,}3\\big)=N(-0{,}517)=30{,}3\\%\\). A 25,2% a \\(-\\sigma^2/2\\) tag elhagyásából (\\(N(-0{,}2/0{,}3)\\)), a 43,8% a szórással való osztás elmaradásából (\\(N(-0{,}155)\\)), a 69,7% a rossz oldali farokból (\\(1-0{,}303\\)) adódna."
+ },
+ {
+  "id": "w02-01",
+  "week": 2,
+  "tetel": [
+   2,
+   3
+  ],
+  "difficulty": 1,
+  "question": "Mi a portfólió-VaR meghatározásának logikai sorrendje (RiskMetrics-logika)?",
+  "options": [
+   "A P/L-eloszlás becslése → leképezés kockázati tényezőkre → a tényezők eloszlásának kvantilise a VaR.",
+   "A termékek historikus árainak kvantilise → aggregálás termékenként → a kvantilisek összege a VaR.",
+   "Leképezés kockázati tényezőkre → a tényezők eloszlása → a pozíció P/L-eloszlása, ennek kvantilise a VaR.",
+   "A tényezők eloszlása → a tényezőnkénti VaR-ok összeadása → leképezés vissza a termékekre."
+  ],
+  "correct": 2,
+  "explanation": "A portfóliót előbb „szétszedjük”: a pozíciókat megfigyelhető, csak önmaguktól függő kockázati tényezőkre képezzük le (lineárisan vagy nemlineárisan), majd megadjuk a tényezők együttes eloszlását, végül „újra összerakjuk” a P/L-eloszlást a tényezők együttmozgásával; ennek kvantilise a VaR. A tényezőnkénti VaR-ok egyszerű összeadása csak tökéletes korrelációnál helyes."
+ },
+ {
+  "id": "w02-02",
+  "week": 2,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Mit jelent a Cholesky-dekompozíció a korrelált normális változók szimulációjánál?",
+  "options": [
+   "A kovarianciamátrixot sajátvektoraira bontjuk, és csak a legnagyobb sajátértékhez tartozó faktort szimuláljuk.",
+   "A korrelációs mátrix inverzével szorozzuk a független standard normális \\(\\mathbf u\\) vektort.",
+   "A kovarianciamátrixot \\(C=L+L^{\\mathsf T}\\) alakba bontjuk, és \\(\\mathbf x=\\boldsymbol\\mu+L\\mathbf u\\) kovarianciája \\(C\\).",
+   "A kovarianciamátrixot \\(C=LL^{\\mathsf T}\\) alakba bontjuk (\\(L\\) alsó háromszögmátrix), és \\(\\mathbf x=\\boldsymbol\\mu+L\\mathbf u\\) kovarianciája \\(C\\)."
+  ],
+  "correct": 3,
+  "explanation": "A szimmetrikus, pozitív definit kovarianciamátrix két, egymás transzponáltjaként adódó háromszögmátrix szorzata: \\(C=LL^{\\mathsf T}\\). Független \\(\\mathbf u\\sim N(\\mathbf 0,I)\\) esetén \\(\\mathrm{Cov}(\\boldsymbol\\mu+L\\mathbf u)=LIL^{\\mathsf T}=C\\), és normálisok lineáris kombinációja normális. A sajátvektoros felbontás a főkomponens-elemzés, az inverzzel való szorzás pedig éppen dekorrelálna."
+ },
+ {
+  "id": "w02-03",
+  "week": 2,
+  "tetel": [
+   1
+  ],
+  "difficulty": 1,
+  "question": "Mi a bootstrap (historikus szimuláció) lényege a VaR-számításban?",
+  "options": [
+   "Visszatevéses mintavétel a historikus adatokból, egész napok (minden tényező aznapi hozama) húzásával, eloszlásfeltevés nélkül.",
+   "Visszatevés nélküli mintavétel a historikus adatokból, tényezőnként külön húzva, többváltozós normális eloszlást feltételezve.",
+   "Normális eloszlásból generált véletlen számok korrelálása Cholesky-felbontással, majd a pozíció teljes újraértékelése.",
+   "A múltbeli napok egyszeri, időrendi visszajátszása a mai portfólióra, exponenciálisan csökkenő súlyokkal."
+  ],
+  "correct": 0,
+  "explanation": "A bootstrap a múltban megfigyelt változások közül húz visszatevéssel; egész napokat húzunk, hogy a tényezők együttes eloszlása (korrelációja) megmaradjon, és tetszőleges számú, akár többperiódusos pálya előállítható. A Cholesky-s generálás a Monte Carlo, a napok egyszeri visszajátszása (súlyozva vagy anélkül) a historikus módszer."
+ },
+ {
+  "id": "w02-04",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 1,
+  "question": "Hány túllépésnél (250 napból, 1 napos 99%-os VaR) kerül a bank a bázeli zöld, sárga, illetve piros zónába?",
+  "options": [
+   "Zöld: 0–2, sárga: 3–5, piros: 6 vagy több.",
+   "Zöld: 0–4, sárga: 5–9, piros: 10 vagy több.",
+   "Zöld: 0–5, sárga: 6–10, piros: 11 vagy több.",
+   "Zöld: 0–3, sárga: 4–8, piros: 9 vagy több."
+  ],
+  "correct": 1,
+  "explanation": "Helyes modellnél a túllépések száma Binomiális(250; 0,01), várható értéke 2,5. Zöld zóna 0–4 túllépés (\\(k=3\\)), sárga 5–9 (\\(k\\) 3,4-ről 3,85-ig nő), piros 10-től (Hull: \\(k=4\\); az előadás szerint modell-újrakalibrálás)."
+ },
+ {
+  "id": "w02-05",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 1,
+  "question": "Mi a stresszelt VaR (Bázel II.5)?",
+  "options": [
+   "A szokásos VaR és a legnagyobb múltbeli napi veszteség átlaga, amelyet a felügyelet évente újrakalibrál.",
+   "Az előző 1–4 év adataiból számolt VaR, 99,9%-os szinten és 1 éves időtávon, a nem várt veszteségre.",
+   "Historikus VaR, amelyben a legutóbbi 250 nap a korábbiaknál nagyobb, exponenciálisan növekvő súlyt kap.",
+   "A mostani portfólióra különösen stresszes, folytonos 12 hónapos (250 napos) időszak adataiból számolt VaR."
+  ],
+  "correct": 3,
+  "explanation": "A 2003–2006-os nyugodt időszak adataiból számolt VaR-ok túl alacsonyak voltak, ezért a Bázel II.5 a szokásos VaR mellett egy, a mostani portfólióra legkedvezőtlenebb 12 hónapos stresszidőszakra kalibrált VaR-t is előír. Ez legalább akkora, mint a VaR, és nem utótesztelhető. A 99,9% / 1 év a hitel- és működési kockázat paramétere, a súlyozás a historikus módszer egyik továbbfejlesztése."
+ },
+ {
+  "id": "w02-06",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 1,
+  "question": "Mikor egyezik meg két részvénypozíció delta-normál portfólió-VaR-ja (\\(\\mu=0\\)) az egyedi VaR-ok összegével?",
+  "options": [
+   "Ha a két részvény hozama korrelálatlan (\\(\\rho=0\\)).",
+   "Ha a két pozíció mérete azonos, a korrelációtól függetlenül.",
+   "Csak ha a két részvény hozama tökéletesen pozitívan korrelál (\\(\\rho=1\\)).",
+   "Ha a két részvény hozama tökéletesen negatívan korrelál (\\(\\rho=-1\\))."
+  ],
+  "correct": 2,
+  "explanation": "\\(\\sigma_{X+Y}=\\sqrt{\\sigma_X^2+\\sigma_Y^2+2\\rho\\sigma_X\\sigma_Y}\\le\\sigma_X+\\sigma_Y\\), egyenlőség csak \\(\\rho=1\\)-nél. Mivel nulla várható értéknél a VaR a szórással arányos, az egyedi VaR-ok csak tökéletes pozitív korrelációnál adódnak össze; \\(\\rho<1\\) esetén diverzifikációs nyereség van (\\(\\rho=-1\\)-nél a legnagyobb)."
+ },
+ {
+  "id": "w02-07",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 1,
+  "question": "Egy bank az utolsó 250 napban 7-szer lépte túl az 1 napos 99%-os VaR-t. Mi a következménye a bázeli rendszerben (Hull táblázata szerint)?",
+  "options": [
+   "Sárga zóna, a \\(k\\) szorzó 3-ról 3,65-re nő.",
+   "Zöld zóna, a \\(k\\) szorzó 3 marad.",
+   "Sárga zóna, a \\(k\\) szorzó 3-ról 3,85-re nő.",
+   "Piros zóna, a \\(k\\) szorzó 4 lesz."
+  ],
+  "correct": 0,
+  "explanation": "5–9 túllépés a sárga zóna; a szorzó 5, 6, 7, 8, 9 túllépésnél 3,4; 3,5; 3,65; 3,75; 3,85. 7 túllépésnél tehát 3,65. A zöld zóna 0–4, a piros 10 vagy több túllépés; a 3,85 a 9 túllépéshez tartozik."
+ },
+ {
+  "id": "w02-08",
+  "week": 2,
+  "tetel": [
+   1
+  ],
+  "difficulty": 2,
+  "question": "Miért kell a bootstrapnél egész napokat (az összes kockázati tényező aznapi változását együtt) húzni?",
+  "options": [
+   "Mert így a napi hozamok autokorrelációja és a volatilitás-csoportosulás is megmarad a pályákon.",
+   "Mert tényezőnként külön húzva a tényezők függetlenné válnának, és elveszne a köztük lévő korreláció.",
+   "Mert így nem kell feltételezni a napok függetlenségét a \\(T\\) napos pálya összeállításánál.",
+   "Mert egész napok húzásával a mintán kívüli extrém események is előfordulhatnak a pályákon."
+  ],
+  "correct": 1,
+  "explanation": "Egy nap hozamvektora a tényezők együttes eloszlásának egy realizációja; ha együtt húzzuk, a korreláció automatikusan megmarad. A bootstrap ugyanakkor feltételezi a napok függetlenségét és azonos eloszlását – a húzás éppen szétrombolja az autokorrelációt és a volatilitás-csoportosulást –, és csak a mintában szereplő kimenetek fordulhatnak elő."
+ },
+ {
+  "id": "w02-09",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás igaz az exponenciálisan súlyozott historikus módszerre, \\(w_i=\\lambda^{n-i}(1-\\lambda)/(1-\\lambda^n)\\) (\\(i=n\\): a legfrissebb nap)?",
+  "options": [
+   "A legfrissebb megfigyelés kapja a legnagyobb súlyt, \\(\\lambda\\to1\\) esetén a súlyok egyenlők lesznek; hátránya a kisebb hatásos mintaméret.",
+   "A legrégebbi megfigyelés kapja a legnagyobb súlyt, \\(\\lambda\\to0\\) esetén a súlyok egyenlők lesznek; hátránya a nagyobb számításigény.",
+   "A legnagyobb veszteségek kapják a legnagyobb súlyt, így a VaR mindig nagyobb, mint a súlyozatlan historikus VaR.",
+   "A súlyok a volatilitás arányában skálázzák a múltbeli hozamokat, így a VaR meghaladhatja a mintabeli legnagyobb veszteséget."
+  ],
+  "correct": 0,
+  "explanation": "A súly \\(i=n\\)-nél a legnagyobb, és visszafelé \\(\\lambda\\)-szorosára csökken; \\(\\lambda\\to1\\) esetén minden súly \\(1/n\\). A súlyozott VaR a sorba rendezett veszteségek súlyainak kumulálásával adódik, ezért nem mindig nagyobb (a szemináriumon a nyugodtabb közelmúlt miatt 2,24% a súlyozatlan 3,54% helyett). A volatilitás arányában való skálázás a Hull–White-módszer."
+ },
+ {
+  "id": "w02-10",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 2,
+  "question": "Melyik a volatilitás-skálázott (Hull–White) historikus módszer jellemző tulajdonsága?",
+  "options": [
+   "A múltbeli napokat a koruk szerint exponenciálisan súlyozza, így a VaR főleg a legutóbbi napok veszteségeitől függ.",
+   "A múltbeli változásokat a hosszú távú átlagos volatilitásra normálja, így a VaR időben gyakorlatilag állandó marad.",
+   "A küszöb feletti többleteket általánosított Pareto-eloszlással közelíti, így 500 adatból 99,9%-os VaR is becsülhető.",
+   "A múltbeli változásokat a mai és akkori volatilitás arányával skálázza; a VaR a mintabeli maximumnál is nagyobb lehet."
+  ],
+  "correct": 3,
+  "explanation": "A Hull–White-módszer az \\(i\\)-edik napi változást \\(\\sigma_{n+1}/\\sigma_i\\) arányban skálázza (\\(\\sigma\\): pl. EWMA-becslés), ezért magas mai volatilitásnál a forgatókönyvek nagyobbak lehetnek bármely megfigyelt veszteségnél. Az exponenciális súlyozás a Boudoukh–Richardson–Whitelaw-módszer, a Pareto-közelítés a szélsőérték-elmélet (EVT)."
+ },
+ {
+  "id": "w02-11",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 2,
+  "question": "Utótesztelésnél melyik P/L-lel helyes elméletileg összevetni a VaR-t, és miért?",
+  "options": [
+   "A tényleges P/L-lel, mert a napon belüli kereskedés eredménye is a mért piaci kockázat része.",
+   "A tényleges P/L-lel, mert a hipotetikus P/L historikus adatokból nem számítható ki megbízhatóan.",
+   "A változatlan összetételű portfólió hipotetikus P/L-jével, mert a VaR változatlan portfóliót feltételez.",
+   "A hipotetikus P/L-lel, mert az nem tartalmazza a piaci árak változását, csak a díjakat és jutalékokat."
+  ],
+  "correct": 2,
+  "explanation": "A VaR a mai portfólió értékváltozásának eloszlásáról szól, ezért elméletileg a változatlan összetételű portfólió hipotetikus értékváltozásával kell összevetni; a tényleges P/L a napon belüli kereskedést és a díjakat is tartalmazza. A szabályozó mindkettőt látni akarja."
+ },
+ {
+  "id": "w02-12",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 2,
+  "question": "Mit jelent, ha az utótesztben nagyon kevés a túllépés, és melyik teszt mutatja ki?",
+  "options": [
+   "A VaR alulbecsült (kevés a tőke); az egyoldalú \\(P(K\\ge m)\\) binomiális próba mutatja ki.",
+   "A VaR túlbecsült (túl sok a tőke); a \\(P(K\\le m)\\) próba vagy a kétoldalú Kupiec-teszt mutatja ki.",
+   "A modell tökéletes; kevés túllépésnél egyik statisztikai teszt sem vetheti el a modellt.",
+   "A túllépések halmozódnak; ezt a Kupiec-teszt méri, a túllépések számát viszont nem."
+  ],
+  "correct": 1,
+  "explanation": "Helyes modellnél a túllépés valószínűsége naponta \\(p=1-\\alpha\\); ha jóval kevesebb túllépés van, a VaR túl magas. Ezt a \\(P(K\\le m)\\) alsó farok (Hull: 600 napból 1 túllépésnél 0,017, a modellt elvetjük) vagy a kétoldalú Kupiec-féle likelihood-hányados próba (\\(\\chi^2_1\\), határ 3,84) mutatja ki. A halmozódást a Christoffersen-teszt vizsgálja."
+ },
+ {
+  "id": "w02-13",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 2,
+  "question": "Miért nem utótesztelhető a stresszelt VaR?",
+  "options": [
+   "Mert nem a következő nap eloszlását, hanem egy múltbeli stresszidőszakét írja le.",
+   "Mert 99,9%-os szinten számolják, ezért 250 nap alatt túl kevés a várható túllépés a teszthez.",
+   "Mert csak delta-normál módszerrel számolható, a túllépéseket pedig historikus adatokon mérik.",
+   "Mert a stresszidőszakot a felügyelet minden negyedévben újra kijelöli, így nincs elég hosszú idősor."
+  ],
+  "correct": 0,
+  "explanation": "Az sVaR egy rögzített, múltbeli (jellemzően a 2008–2009-es) stresszidőszakra kalibrált mérték, nem a holnapi P/L eloszlásának előrejelzése; legalább akkora, mint a VaR, ezért túllépés alig van. A túllépésszám binomiális tesztje csak a következő napra szóló VaR-ra értelmes. Az sVaR is 99%-os, és historikus szimulációval is számolható."
+ },
+ {
+  "id": "w02-14",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 2,
+  "question": "Hol van a minimális VaR-ú portfólió a \\((\\sigma,\\mu)\\) síkon, ha a részvények várható hozama pozitív?",
+  "options": [
+   "Mindig a minimális varianciájú portfólióban, mert a VaR csak a portfólió szórásával arányos.",
+   "A hatékony határ alatti szakaszon, mert ott kisebb a várható hozam, így kisebb a kockázat is.",
+   "Az érintési (maximális Sharpe-rátájú) portfólióban, ahol a határ meredeksége a Sharpe-ráta.",
+   "A hatékony határon, ahol a határ meredeksége \\(N^{-1}(\\alpha)\\); a minimális varianciájú portfólió felett."
+  ],
+  "correct": 3,
+  "explanation": "\\(\\mathrm{VaR}_\\%=-\\mu_p+N^{-1}(\\alpha)\\,\\sigma_p\\), így az azonos VaR-ú portfóliók a \\(\\mu=N^{-1}(\\alpha)\\sigma-\\mathrm{VaR}\\) egyenesen vannak; adott szórás mellett a nagyobb várható hozam kisebb VaR-t ad, ezért a megoldás a hatékony határon van, ahol egy ilyen egyenes érinti. Csak \\(\\mu=0\\) esetén esik egybe a minimális varianciájú portfólióval."
+ },
+ {
+  "id": "w02-15",
+  "week": 2,
+  "tetel": [
+   1
+  ],
+  "difficulty": 3,
+  "question": "Két korrelált standard normális változót Cholesky-felbontással állítunk elő, \\(\\rho=0{,}5\\). A független húzások \\(u_1=1{,}1459\\), \\(u_2=0{,}9799\\). Mennyi \\(x_2\\)?",
+  "options": [
+   "1,3079",
+   "1,2658",
+   "1,4216",
+   "1,4823"
+  ],
+  "correct": 2,
+  "explanation": "\\(x_1=u_1\\), \\(x_2=\\rho u_1+\\sqrt{1-\\rho^2}\\,u_2=0{,}5\\cdot1{,}1459+\\sqrt{0{,}75}\\cdot0{,}9799=0{,}5730+0{,}8486=1{,}4216\\). Az 1,3079 a \\((1-\\rho^2)\\) gyökvonás nélküli használatából, az 1,2658 a \\(\\sqrt{1-\\rho}\\) szorzóból, az 1,4823 a két húzás felcseréléséből adódna."
+ },
+ {
+  "id": "w02-16",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 3,
+  "question": "Hull példájában a 10 millió USD Microsoft-pozíció 10 napos 99%-os VaR-ja 1,471, az 5 millió USD AT&T-pozícióé 0,368 millió USD, a hozamok korrelációja 0,3. Mekkora a portfólió VaR-ja (delta-normál módszer)?",
+  "options": [
+   "kb. 1,839 millió USD",
+   "kb. 1,516 millió USD",
+   "kb. 1,620 millió USD",
+   "kb. 1,569 millió USD"
+  ],
+  "correct": 2,
+  "explanation": "\\(\\mathrm{VaR}_P=\\sqrt{1{,}471^2+0{,}368^2+2\\cdot0{,}3\\cdot1{,}471\\cdot0{,}368}=\\sqrt{2{,}624}\\approx1{,}620\\) millió USD. Az 1,839 a VaR-ok összege (\\(\\rho=1\\)), az 1,516 a korreláció elhagyása (\\(\\rho=0\\)), az 1,569 a kereszttag 2-es szorzójának elhagyása. A különbség (kb. 0,22 millió USD) a diverzifikációs nyereség."
+ },
+ {
+  "id": "w02-17",
+  "week": 2,
+  "tetel": [
+   3
+  ],
+  "difficulty": 3,
+  "question": "Hull példájában egy 99%-os VaR-modellnél 600 napból 9 túllépést figyeltek meg. Mi az egyoldalú binomiális teszt eredménye 5%-os szinten?",
+  "options": [
+   "Várhatóan 6 túllépés lenne; mivel \\(9>6\\), a modellt alulbecslés miatt elvetjük.",
+   "Várhatóan 6 túllépés lenne; \\(P(K\\ge9)\\approx0{,}152>0{,}05\\), ezért a modellt elvetjük.",
+   "Várhatóan 60 túllépés lenne; \\(P(K\\le9)\\approx0\\), ezért a modellt túlbecslés miatt elvetjük.",
+   "Várhatóan 6 túllépés lenne; \\(P(K\\ge9)\\approx0{,}152>0{,}05\\), ezért a modellt nem vetjük el."
+  ],
+  "correct": 3,
+  "explanation": "Helyes modellnél \\(K\\sim\\mathrm{Bin}(600;\\,0{,}01)\\), \\(E(K)=6\\). \\(P(K\\ge9)=\\sum_{k=9}^{600}\\binom{600}{k}0{,}01^k\\,0{,}99^{600-k}\\approx0{,}152\\), ami 5% feletti, tehát a modellt nem vetjük el (egyoldalúan csak \\(m\\ge11\\)-nél, ahol \\(P(K\\ge11)\\approx0{,}042\\)). Pusztán abból, hogy a túllépésszám a várható felett van, nem következik elvetés; a 60 a \\(p\\) téves (10%-os) értékéből jönne."
+ },
+ {
+  "id": "w03-01",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 1,
+  "question": "Mit mér a kötvény (Macaulay-) átlagideje (duration)?",
+  "options": [
+   "A kifizetések időpontjainak jelenértékkel súlyozott átlagát: \\(D=\\sum_i t_i\\,v_i/P\\).",
+   "A kifizetések időpontjainak névértékkel súlyozott átlagát: \\(D=\\sum_i t_i\\,c_i/\\sum_i c_i\\).",
+   "Az árfolyam hozam szerinti második deriváltját, osztva az árfolyammal: \\(\\frac1P\\frac{d^2P}{dr^2}\\).",
+   "A kötvény hátralévő futamidejét, kamatozó kötvénynél a kuponok számával arányosan csökkentve."
+  ],
+  "correct": 0,
+  "explanation": "Az átlagidő a pénzáramlások időpontjainak jelenértékkel (\\(v_i\\)) súlyozott átlaga; elemi kötvénynél \\(D=T\\), kamatozónál \\(D<T\\). A második derivált per árfolyam a konvexitás, a névértékkel súlyozott átlag pedig nem veszi figyelembe a diszkontálást."
+ },
+ {
+  "id": "w03-02",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 1,
+  "question": "Hogyan kapjuk a módosított átlagidőt (\\(D^*\\)) évi effektív hozam, illetve folytonos kamatozás (loghozam) esetén?",
+  "options": [
+   "Effektív hozamnál \\(D^*=D\\), folytonos kamatozásnál \\(D^*=D/(1+r)\\).",
+   "Effektív hozamnál \\(D^*=D/(1+r)\\), folytonos kamatozásnál \\(D^*=D\\).",
+   "Effektív hozamnál \\(D^*=D\\cdot(1+r)\\), folytonos kamatozásnál \\(D^*=D\\).",
+   "Effektív hozamnál \\(D^*=D/(1+r)^T\\), folytonos kamatozásnál \\(D^*=D\\,e^{-rT}\\)."
+  ],
+  "correct": 1,
+  "explanation": "A módosított átlagidő az árfolyam hozam szerinti félrugalmassága, \\(D^*=-\\frac1P\\frac{dP}{dr}\\). Évi effektív hozamnál a deriválás \\(1/(1+r)\\) szorzót ad (\\(m\\)-szeres kamatozásnál \\(1/(1+r/m)\\)), folytonos kamatozásnál a derivált közvetlenül \\(-\\sum_i t_iv_i\\), így \\(D^*=D\\)."
+ },
+ {
+  "id": "w03-03",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 1,
+  "question": "Mi a cash-flow mapping célja a kötvény-VaR számításánál?",
+  "options": [
+   "A kötvényt egyetlen, a módosított átlagidőnek megfelelő lejáratú elemi kötvénnyel helyettesíti.",
+   "A hozamgörbe pontjait néhány korrelálatlan faktorra (szint, meredekség, görbület) vezeti vissza.",
+   "A pénzáramlásokat a szomszédos csúcspontokra osztja, mert szórás és korreláció csak ezekre ismert.",
+   "A kuponokat újrabefektetve a lejáratkori egyetlen pénzáramlássá alakítja, így egy tényező marad."
+  ],
+  "correct": 2,
+  "explanation": "A statisztikai adatok csak a hozamgörbe véges számú standard lejáratára (Hull: 1, 3, 6 hónap, 1, 2, 5, 7, 10, 30 év) állnak rendelkezésre, a kifizetések viszont nem esnek rájuk. Ezért minden pénzáramlást a két szomszédos csúcspontra osztunk úgy, hogy a jelenérték és a kockázat (Hullnál a variancia) ne változzon. Az egyetlen elemi kötvény a duration-módszer, a faktorokra bontás a főkomponens-elemzés."
+ },
+ {
+  "id": "w03-04",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 1,
+  "question": "Hogyan képeződik le egy határidős devizavétel (long deviza-forward, \\(f=SQ-PK\\)) a kockázati tényezőkre?",
+  "options": [
+   "Csak long devizaárfolyam-pozícióra, mert a forward értéke kizárólag az azonnali árfolyamtól függ.",
+   "Short devizaárfolyam-pozíció, short devizakötvény és long \\(K\\) névértékű forintkötvény.",
+   "Long devizakötvény és long forintkötvény; az árfolyamkockázat csak a lejáratkor jelentkezik.",
+   "Long devizaárfolyam-pozíció, long egységnyi névértékű devizakötvény és short \\(K\\) névértékű forintkötvény."
+  ],
+  "correct": 3,
+  "explanation": "Long forward = long alaptermék + short kötvény. A deviza-forward értéke \\(f=SQ-PK\\) (\\(S\\): azonnali árfolyam, \\(Q\\): devizás, \\(P\\): forintos diszkontfaktor), így három tényezőre képeződik le: az árfolyamra (long), a devizakamatra (long egységnyi devizakötvény) és a forintkamatra (short \\(K\\) névértékű forintkötvény)."
+ },
+ {
+  "id": "w03-05",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 1,
+  "question": "Melyik három faktort azonosítja a hozamgörbe főkomponens-elemzése, és mekkora részt magyaráz az első Hull adatain?",
+  "options": [
+   "Párhuzamos eltolódás, elfordulás (meredekség), görbület; az első faktor a variancia kb. 50%-át.",
+   "Párhuzamos eltolódás, elfordulás (meredekség), görbület; az első faktor a variancia kb. 87%-át.",
+   "Rövid kamat, hosszú kamat, inflációs várakozás; az első faktor a variancia kb. 87%-át.",
+   "Szint, volatilitás, korreláció; az első faktor a variancia kb. 96%-át."
+  ],
+  "correct": 1,
+  "explanation": "A PCA az erősen korrelált görbepontokat korrelálatlan faktorokra bontja: 1. párhuzamos eltolódás, 2. elfordulás (twist), 3. görbület (bowing). Hull amerikai állampapír-adatain az első faktor a variancia 87,3%-át, az első kettő együtt 95,6%-át magyarázza, a harmadik további 2,1%-ot."
+ },
+ {
+  "id": "w03-06",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 1,
+  "question": "Egy USD-alapú befektető olasz állampapírt tart. Milyen kockázati tényezőknek van kitéve?",
+  "options": [
+   "Az euró hozamgörbéjének (kamatkockázat) és az EUR/USD árfolyamnak.",
+   "Csak az euró hozamgörbéjének, mert a kötvény euróban fizet.",
+   "Csak az EUR/USD árfolyamnak, mert a kamatkockázat a kibocsátót terheli.",
+   "Az USD hozamgörbéjének és az EUR/USD árfolyamnak."
+  ],
+  "correct": 0,
+  "explanation": "A kockázatot a bázisdevizában mérjük, ezért a kockázati profil függ a riportálás devizájától: az USD-alapú befektetőnek az euróhozamok változása (kamatkockázat) és az EUR/USD árfolyam is számít, míg egy EUR-alapú befektetőnek csak a kamatkockázat."
+ },
+ {
+  "id": "w03-07",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 1,
+  "question": "Hogyan állítjuk elő a kamatlábak forgatókönyveit a kötvényportfólió historikus szimulációjánál (Hull)?",
+  "options": [
+   "A standard lejáratú kamatok százalékos (relatív) napi változásait alkalmazzuk a mai görbére.",
+   "A kötvényárfolyamok napi százalékos változásait alkalmazzuk a mai árfolyamokra, kamatok nélkül.",
+   "A rövid kamatot Vasicek-modellből szimuláljuk, és ebből számoljuk a teljes mai görbe elmozdulását.",
+   "A standard lejáratú kamatok tényleges (abszolút) napi változásait alkalmazzuk a mai görbére."
+  ],
+  "correct": 3,
+  "explanation": "Hull a kamatlábaknál (felárnál, volatilitásnál) a tényleges változást használja: az \\(i\\)-edik forgatókönyvben \\(v_n+v_i-v_{i-1}\\); a nem standard lejáratok lineáris interpolációval adódnak, majd a portfóliót teljesen újraértékeljük. A százalékos változás a részvényeknél szokásos, a Vasicek-modell pedig Monte Carlo-módszer."
+ },
+ {
+  "id": "w03-08",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 2,
+  "question": "Melyik állítás írja le helyesen a duration-alapú (delta-normál) kötvény-VaR feltevéseit és korlátait?",
+  "options": [
+   "Tetszőleges hozamgörbe-mozgást kezel, de a konvexitás elhagyása miatt a long pozíció veszteségét alulbecsüli.",
+   "Nem feltételez normális hozamváltozást, ezért hosszú horizonton is pontos, csak nagy hozamváltozásnál téved.",
+   "Vízszintes görbét, párhuzamos eltolódást feltételez, a konvexitást és a futamidő rövidülését elhanyagolja.",
+   "A hozamgörbe minden pontját külön tényezőként kezeli, de a pontok közötti korrelációkat elhanyagolja."
+  ],
+  "correct": 2,
+  "explanation": "A duration-módszer egyetlen tényezőre (YTM) képez le lineárisan: \\(\\sigma(\\Delta P/P)=D^*\\sigma(\\Delta r)\\), normális \\(\\Delta r\\)-rel. Így csak párhuzamos eltolódást lát, a konvexitást elhagyja (a long pozíció veszteségét felül-, nem alulbecsüli), és figyelmen kívül hagyja a futamidő rövidülését – pl. egy 1 éves elemi kötvény 1 éves VaR-ja valójában nulla. A görbepontok külön kezelése az elemi kötvényekre bontás."
+ },
+ {
+  "id": "w03-09",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 2,
+  "question": "Hogyan hat a pozitív konvexitás egy long kötvénypozíció duration-alapú (lineáris) VaR-jának pontosságára?",
+  "options": [
+   "A lineáris közelítés felülbecsüli a veszteséget, mert a konvexitás a hozamemelkedés okozta árfolyamesést tompítja.",
+   "A lineáris közelítés alulbecsüli a veszteséget, mert a konvexitás a hozamemelkedés okozta árfolyamesést felerősíti.",
+   "A konvexitás csak a hozamcsökkenés oldalán hat, ezért a long pozíció VaR-ját egyáltalán nem befolyásolja.",
+   "A konvexitás csak hosszú horizonton számít, 1 napos VaR-nál a hatása mindig pontosan nulla."
+  ],
+  "correct": 0,
+  "explanation": "\\(\\Delta P\\approx-D^*P\\,\\Delta r+\\tfrac12CP(\\Delta r)^2\\): a konvexitástag mindkét irányban pozitív, így a duration-érintő mindkét oldalon alábecsüli az árfolyamot. Hozamemelkedésnél a valódi esés kisebb a lineárisnál, tehát a duration-VaR long pozícióra felülbecsül. Hatása kis változásnál kicsi, de nem pontosan nulla."
+ },
+ {
+  "id": "w03-10",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 2,
+  "question": "Hull cash-flow mapping eljárásában a varianciaegyezésből másodfokú egyenletet kapunk \\(\\alpha\\)-ra. Melyik gyököt választjuk, és miért?",
+  "options": [
+   "A nagyobbik gyököt, mert az ad nagyobb jelenértéket a rövidebb csúcsponton, ahol kisebb a volatilitás.",
+   "A \\([0;\\,1]\\)-be eső gyököt; mivel \\(\\sigma_t\\) \\(\\sigma_1\\) és \\(\\sigma_2\\) között van, pontosan egy ilyen gyök van, így mindkét súly nemnegatív.",
+   "A 0,5-höz közelebbi gyököt, mert az egyenletesebb felosztás kisebb kockázatot ad a leképezett pozíciónak.",
+   "Az 1-nél nagyobb gyököt, mert így a hosszabb csúcspontra short pozíció kerül, ami csökkenti a kockázatot."
+  ],
+  "correct": 1,
+  "explanation": "A (bal oldal − jobb oldal) \\(\\alpha=0\\)-ban és \\(\\alpha=1\\)-ben ellentétes előjelű, mert \\(\\sigma_t\\) a két csúcsponti volatilitás között van, így pontosan egy gyök esik \\([0;\\,1]\\)-be; ezzel \\(\\alpha\\,\\mathrm{PV}\\) és \\((1-\\alpha)\\,\\mathrm{PV}\\) is nemnegatív. A másik gyök (Hull példájában 1,288) negatív súlyt (short pozíciót) adna. Tipikusan (\\(\\sigma_1<\\sigma_2\\)) a kisebbik gyök a helyes."
+ },
+ {
+  "id": "w03-11",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 2,
+  "question": "Mi a különbség Hull cash-flow mappingje és a szemináriumi (Solveres) változat között?",
+  "options": [
+   "Hull a jelenértéket és az átlagidőt, a szeminárium a jelenértéket és a varianciát tartja meg.",
+   "Hull csak a varianciát, a szeminárium csak a jelenértéket őrzi meg, ezért a szemináriumi VaR pontosabb.",
+   "Mindkettő megőrzi a jelenértéket; Hull mellette a varianciát, a szeminárium az átlagidőt tartja meg.",
+   "Mindkettő a névértéket osztja szét a csúcspontok között, a lejárattól mért távolság arányában."
+  ],
+  "correct": 2,
+  "explanation": "Hull: \\(\\alpha\\,\\mathrm{PV}\\) és \\((1-\\alpha)\\,\\mathrm{PV}\\) a két csúcspontra, \\(\\alpha\\) a variancia egyezéséből. Szeminárium: \\(x_1+x_2=\\mathrm{PV}\\) és \\(x_1t_1+x_2t_2=\\mathrm{PV}\\cdot t\\), amiből \\(x_1=\\mathrm{PV}\\,(t_2-t)/(t_2-t_1)\\). A felosztás tehát nem egyértelmű; és mindig jelenértéket osztunk szét, nem névértéket."
+ },
+ {
+  "id": "w03-12",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 2,
+  "question": "A kötvényt elemi kötvények portfóliójaként kezelve miért használhatók a hozamgörbe-pontok változásainak korrelációi az elemi kötvények hozamaira?",
+  "options": [
+   "Mert minden elemi kötvény hozama lineárisan csak a saját görbepontjától függ: \\(\\sigma_i=D^*_i\\,\\sigma(\\Delta r_i)\\).",
+   "Mert az elemi kötvények árai tökéletesen korrelálnak, így a korrelációs mátrix minden eleme 1 lesz.",
+   "Mert a kamatozó kötvény átlagideje minden elemi kötvényre azonos, így a korrelációk nem változnak.",
+   "Mert a hozamgörbe pontjai függetlenek, így a korrelációk az elemi kötvényekre is nullák."
+  ],
+  "correct": 0,
+  "explanation": "Az \\(i\\)-edik elemi kötvény relatív árváltozása \\(\\approx-D^*_i\\Delta r_i\\), azaz a saját görbepont változásának lineáris függvénye, ezért a görbepontok közti korrelációk átvihetők, a szórás pedig \\(D^*_i\\sigma(\\Delta r_i)\\). Így \\(\\mathrm{VaR}=|N^{-1}(1-\\alpha)|\\sqrt{\\mathbf x^{\\mathsf T}\\Sigma\\mathbf x}\\). A görbepontok sem nem függetlenek, sem nem tökéletesen korreláltak (a szemináriumon \\(\\rho_{12}=-0{,}1\\), \\(\\rho_{13}=0{,}2\\), \\(\\rho_{23}=0{,}4\\))."
+ },
+ {
+  "id": "w03-13",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 2,
+  "question": "A szeminárium Vasicek-modellel számolja egy long kötvény 1 hetes 99%-os VaR-ját. Melyik állítás igaz?",
+  "options": [
+   "Egyetlen tényező a normális eloszlású rövid kamat; az egzakt VaR az 1%-os (alsó) percentilisével kapható.",
+   "A hozamgörbe minden pontja független tényező, ezért a VaR csak sok tényező együttes szimulációjával kapható.",
+   "A rövid kamat lognormális, ezért a VaR a duration-alapú delta-normál képlettel egzaktul számolható.",
+   "Egyetlen tényező a normális eloszlású rövid kamat; az egzakt VaR a 99%-os (felső) percentilisével kapható."
+  ],
+  "correct": 3,
+  "explanation": "A Vasicek-modellben \\(dr=k(\\theta-r)\\,dt+\\sigma\\,dW\\), a jövőbeli rövid kamat normális, és a modell a teljes hozamgörbét (\\(r(t,T)=-\\ln P(t,T)/(T-t)\\)) a rövid kamatból adja. A long kötvénynek a kamatemelkedés a rossz, ezért a rövid kamat 99%-os percentiliséből számolt görbén értékelt kötvényár a küszöb; a szimulált (1000 futásos) becslés e körül ingadozik."
+ },
+ {
+  "id": "w03-14",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 3,
+  "question": "Vízszintes, 8%-os (évi effektív) hozamgörbe mellett a hozam napi változásának szórása 2 bázispont. Mekkora egy 3 éves elemi kötvény 1 napos 95%-os relatív (százalékos) VaR-ja a duration-módszerrel?",
+  "options": [
+   "kb. 0,099%",
+   "kb. 0,091%",
+   "kb. 0,129%",
+   "kb. 0,056%"
+  ],
+  "correct": 1,
+  "explanation": "\\(D^*=3/1{,}08=2{,}778\\); a kötvény napi hozamának szórása \\(D^*\\sigma(\\Delta r)=2{,}778\\cdot0{,}02\\%=0{,}0556\\%\\); a VaR \\(1{,}645\\cdot0{,}0556\\%\\approx0{,}091\\%\\). A 0,099% a Macaulay-átlagidővel (\\(D=3\\)), a 0,129% a 99%-os szorzóval (2,326), a 0,056% a szorzó elhagyásával (csak a szórás) adódna."
+ },
+ {
+  "id": "w03-15",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 3,
+  "question": "Hull példájában egy kötvény ára 94,213, átlagideje 2,653 év, konvexitása 7,570 (folytonos kamatozású hozam). Mekkora a becsült árváltozás 2 százalékpontos hozamemelkedésnél duration és konvexitás alapján?",
+  "options": [
+   "−4,999",
+   "−4,856",
+   "−5,142",
+   "−4,321"
+  ],
+  "correct": 1,
+  "explanation": "Folytonos hozamnál \\(D^*=D\\): \\(\\Delta P\\approx-D P\\,\\Delta r+\\tfrac12CP(\\Delta r)^2=-2{,}653\\cdot94{,}213\\cdot0{,}02+\\tfrac12\\cdot7{,}570\\cdot94{,}213\\cdot0{,}0004=-4{,}999+0{,}143=-4{,}856\\) (pontos érték: −4,859). A −4,999 csak a duration-tag, a −5,142 a konvexitástag hibás előjelével, a −4,321 a folytonos hozamnál indokolatlan \\(D/(1+r)\\) módosítással adódna."
+ },
+ {
+  "id": "w03-16",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 3,
+  "question": "10 000 USD pénzáramlás esedékes 6,5 év múlva; \\(r_5=6\\%\\), \\(r_7=7\\%\\), napi árvolatilitás \\(\\sigma_5=0{,}50\\%\\), \\(\\sigma_7=0{,}58\\%\\), \\(\\rho=0{,}6\\). A jelenérték (6540 USD) és a variancia megőrzésével mennyi jelenérték kerül az 5, illetve a 7 éves csúcspontra?",
+  "options": [
+   "kb. 6 056 USD az 5 éves és 484 USD a 7 éves pontra",
+   "kb. 1 635 USD az 5 éves és 4 905 USD a 7 éves pontra",
+   "kb. 650 USD az 5 éves és 9 720 USD a 7 éves pontra",
+   "kb. 484 USD az 5 éves és 6 056 USD a 7 éves pontra"
+  ],
+  "correct": 3,
+  "explanation": "\\(\\sigma_{6{,}5}=0{,}50+0{,}75\\cdot0{,}08=0{,}56\\%\\); a varianciaegyenlet \\(0{,}56^2=0{,}5^2\\alpha^2+0{,}58^2(1-\\alpha)^2+2\\cdot0{,}6\\cdot0{,}5\\cdot0{,}58\\,\\alpha(1-\\alpha)\\), azaz \\(0{,}2384\\alpha^2-0{,}3248\\alpha+0{,}0228=0\\); a \\([0;\\,1]\\)-be eső gyök \\(\\alpha=0{,}074\\). Így \\(0{,}074\\cdot6540\\approx484\\) USD az 5 éves, \\(0{,}926\\cdot6540\\approx6056\\) USD a 7 éves pontra. Az 1635 / 4905 a jelenérték- és átlagidőtartó (szemináriumi) felosztás, a 650 / 9720 a leképezett pozíciók lejáratkori pénzáram-egyenértéke, nem jelenértéke."
+ },
+ {
+  "id": "w03-17",
+  "week": 3,
+  "tetel": [
+   4
+  ],
+  "difficulty": 3,
+  "question": "Egy 3 éves, évi 5%-os kuponú, 1 millió Ft névértékű kötvényt elemi kötvényekre bontottunk. A pénzáramlások napi kockázata \\(x_i\\sigma_i\\) = 72,8; 108,8 és 2357,6 Ft, a hozamváltozások korrelációi \\(\\rho_{12}=-0{,}1\\), \\(\\rho_{13}=0{,}2\\), \\(\\rho_{23}=0{,}4\\). Mekkora az 1 napos 95%-os VaR?",
+  "options": [
+   "kb. 4 177 Ft",
+   "kb. 5 625 Ft",
+   "kb. 3 978 Ft",
+   "kb. 2 418 Ft"
+  ],
+  "correct": 2,
+  "explanation": "\\(\\sigma_P=\\sqrt{(\\mathbf x\\circ\\boldsymbol\\sigma)^{\\mathsf T}R\\,(\\mathbf x\\circ\\boldsymbol\\sigma)}\\approx2418\\) Ft, így \\(\\mathrm{VaR}=1{,}645\\cdot2418\\approx3978\\) Ft (a kötvényérték 0,41%-a). A 4177 Ft tökéletes korrelációval (a tételek összege \\(\\times1{,}645\\)), az 5625 Ft a 99%-os szorzóval, a 2418 Ft a szorzó nélkül (csak a szórás) adódna."
+ },
+ {
+  "id": "w04-01",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 1,
+  "question": "Miért nem alkalmazható közvetlenül a lineáris (részvény-) VaR logikája egy opciós pozícióra?",
+  "options": [
+   "Mert az opció értéke az alaptermék árának nemlineáris függvénye, ezért a P/L-eloszlás nem normális.",
+   "Mert az opció árfolyamára nincs historikus adat, ezért csak az implikált volatilitás használható kockázati tényezőként.",
+   "Mert az opció értéke csak a kamatlábtól és a futamidőtől függ, az alaptermék árától egyáltalán nem.",
+   "Mert az opciót kockázatsemlegesen árazzuk, ezért a valós eloszlás szerint számolt VaR-ja mindig nulla."
+  ],
+  "correct": 0,
+  "explanation": "A VaR logikai modellje ugyanaz (tényezőeloszlás → leképezés → P/L-eloszlás), de az opció értéke \\(S\\) nemlineáris függvénye. Ezért vagy teljes értékeléssel (BSM: egzakt kvantilis-leképezés vagy Monte Carlo), vagy a „görög betűk” szerinti közelítéssel (delta, delta-gamma) dolgozunk."
+ },
+ {
+  "id": "w04-02",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 1,
+  "question": "Mit jelent a BSM-modellben \\(N(d_2)\\)?",
+  "options": [
+   "A call deltáját, azaz a replikáló (fedező) portfólióban tartott részvények arányát.",
+   "Annak valós (fizikai) valószínűségét, hogy a call-t lejáratkor lehívják.",
+   "Annak kockázatsemleges valószínűségét, hogy a call-t lejáratkor nem hívják le.",
+   "Annak kockázatsemleges valószínűségét, hogy a call-t lejáratkor lehívják: \\(Q(S_T>X)\\)."
+  ],
+  "correct": 3,
+  "explanation": "\\(N(d_2)=Q(S_T>X)\\) a kockázatsemleges lehívási valószínűség, így \\(Xe^{-rT}N(d_2)\\) a kötési ár kifizetésének kockázatsemleges várható jelenértéke. A delta \\(N(d_1)\\); a nem lehívás valószínűsége \\(N(-d_2)\\); a valós valószínűséghez \\(r\\) helyére \\(\\mu\\) kerül: \\(N(\\hat d_2)\\)."
+ },
+ {
+  "id": "w04-03",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 1,
+  "question": "Melyik állítás igaz az opciók gammájára a BSM-modellben?",
+  "options": [
+   "A call gammája pozitív, a put gammája negatív, és a mélyen in-the-money opcióknál a legnagyobb.",
+   "A gamma az opció értékének a volatilitás szerinti deriváltja, és a lejárathoz közeledve nullához tart.",
+   "Az azonos paraméterű call és put gammája megegyezik, és az at-the-money opcióknál a legnagyobb.",
+   "Az azonos paraméterű call és put gammája megegyezik, és a mélyen out-of-the-money opcióknál a legnagyobb."
+  ],
+  "correct": 2,
+  "explanation": "\\(\\Gamma=\\partial^2P/\\partial S^2=N'(d_1)/(S\\sigma\\sqrt T)\\), ami callra és putra azonos (a put–call paritás szerint a különbségük \\(S\\)-ben lineáris), és ATM opcióknál a legnagyobb. A volatilitás szerinti derivált a vega. A long opció gammája pozitív, a short opcióé negatív – ez a pozíció irányán múlik, nem a call/put típuson."
+ },
+ {
+  "id": "w04-04",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 1,
+  "question": "Az egzakt (kvantilis-leképezéses) opció-VaR-nál az alaptermék melyik kvantilisét kell behelyettesíteni long put, illetve short call esetén?",
+  "options": [
+   "Mindkét esetben az alsó kvantilist (\\(N^{-1}(1-\\alpha)\\)), mert az árfolyam esése a rossz kimenet.",
+   "Mindkét esetben a felső kvantilist (\\(N^{-1}(\\alpha)\\)), mert az értékfüggvény az árfolyamban csökkenő.",
+   "Long putnál az alsó, short callnál a felső kvantilist, mert a két pozíció ellentétes irányú.",
+   "Long putnál a felső, short callnál az alsó kvantilist, mert a put és a call ellentétes irányú."
+  ],
+  "correct": 1,
+  "explanation": "Monoton értékfüggvénynél a kvantilisek egymásra képeződnek. Növekvő értékfüggvénynél (long call, short put) az alaptermék alsó, csökkenőnél (long put, short call) a felső kvantilise a rossz kimenet: a long putnak és a short callnak az árfolyam emelkedése okoz veszteséget."
+ },
+ {
+  "id": "w04-05",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 1,
+  "question": "Miért mutatott a Barings (1995) Nikkei 225-re kötött short terpesze (straddle) „0 közeli” VaR-t, miközben csődbe vitte a bankot?",
+  "options": [
+   "Mert induláskor közel 0 volt a deltája, így a delta-normál VaR kicsi lett, holott erősen negatív gammájú volt.",
+   "Mert a pozíció erősen pozitív gammájú volt, ezért a delta-normál VaR a valós kockázatot jelentősen felülbecsülte.",
+   "Mert a terpesz értéke az árfolyam monoton függvénye, így az egzakt kvantilis-leképezés is nullát adott.",
+   "Mert a Nikkei-opciók tőzsdén kívüli ügyletek voltak, ezért nem kellett rájuk VaR-t számolni."
+  ],
+  "correct": 0,
+  "explanation": "A short terpesz deltája induláskor közel nulla, ezért a csak deltát figyelő (delta-normál) VaR szerint „kockázatmentesnek” tűnt. A short opciós pozíció azonban negatív gammájú: bármely irányú nagy elmozdulás súlyos veszteséget okoz – a kobei földrengés utáni zuhanás ezt hozta. A terpesz értéke nem monoton, ezért az egzakt kvantilis-leképezés sem alkalmazható rá."
+ },
+ {
+  "id": "w04-06",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 1,
+  "question": "Mi az európai put opció deltája a BSM-modellben (osztalékot nem fizető részvényre)?",
+  "options": [
+   "\\(N(d_1)\\)",
+   "\\(N(d_2)-1\\)",
+   "\\(1-N(d_1)\\)",
+   "\\(N(d_1)-1\\)"
+  ],
+  "correct": 3,
+  "explanation": "A put–call paritásból \\(p=c-S+Xe^{-rT}\\), így \\(\\partial p/\\partial S=N(d_1)-1\\), ami −1 és 0 közé esik (a put értéke az árfolyamban csökkenő). \\(N(d_1)\\) a call deltája, \\(1-N(d_1)\\) a put deltájának abszolút értéke; \\(N(d_2)\\) lehívási valószínűség, nem delta."
+ },
+ {
+  "id": "w04-07",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 2,
+  "question": "Long call (pozitív gamma) esetén hogyan torzít a normalitást feltételező (delta-normál) VaR?",
+  "options": [
+   "Felülbecsüli a VaR-t, mert a long call P/L-eloszlása jobbra ferde, a veszteség legfeljebb az opciós díj.",
+   "Alulbecsüli a VaR-t, mert a long call P/L-eloszlása balra ferde, így nagy veszteségek is előfordulhatnak.",
+   "Nem torzít, mert a delta-normál módszer a gamma hatását is tartalmazza a P/L szórásában.",
+   "Alulbecsüli a VaR-t, mert a long call negatív vegája miatt a volatilitás növekedése veszteséget okoz."
+  ],
+  "correct": 0,
+  "explanation": "Pozitív gammájú (long opciós) pozíció P/L-eloszlása jobbra ferde, ezért a normális kvantilis túl nagy veszteséget ad: a handout 2 éves ATM calljánál 1 évre a delta-normál VaR 371,5, az egzakt 230,7. Negatív gammánál (short opció) a P/L balra ferde, ott alulbecsül. A delta-normál nem tartalmazza a gammát, és a long call vegája pozitív."
+ },
+ {
+  "id": "w04-08",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 2,
+  "question": "Mikor nem alkalmazható az egzakt kvantilis-leképezéses opció-VaR, és mi a teendő ilyenkor?",
+  "options": [
+   "Ha az időtáv 1 napnál hosszabb; ilyenkor az 1 napos delta-normál VaR-t kell \\(\\sqrt T\\)-vel skálázni a horizontra.",
+   "Ha az érték nem monoton függvénye a tényezőnek (pl. terpesz), vagy több tényező van; ilyenkor Monte Carlo kell.",
+   "Ha a pozíció long put; ilyenkor az alaptermék alsó kvantilisét kell behelyettesíteni a BSM-képletbe.",
+   "Ha a volatilitás a horizonton állandó; ilyenkor a vega hiánya miatt delta-gamma közelítést kell használni."
+  ],
+  "correct": 1,
+  "explanation": "A kvantilisek csak monoton értékfüggvénynél képeződnek egymásra. A terpesznél a legrosszabb 5% egy belső intervallum (a handout példájában \\(S_\\tau\\in[838;\\,892]\\), VaR = 123,8), az alsó kvantilist behelyettesítve hibásan 88,2 adódna. A módszer bármely időtávra érvényes, és long putra is működik (a felső kvantilissel)."
+ },
+ {
+  "id": "w04-09",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 2,
+  "question": "Mi a delta-gamma-normál VaR fő gyengesége?",
+  "options": [
+   "Elhagyja a gammát, ezért az opció görbülete egyáltalán nem jelenik meg a VaR-ban, csak a delta.",
+   "Csak nem monoton pozícióra alkalmazható, monoton pozícióra az egzakt képletnél nagyobb hibát ad.",
+   "A \\(dc\\approx\\Delta\\,dS+\\tfrac12\\Gamma\\,dS^2\\) normális változó másodfokú függvénye, ferde, így a normális kvantilis pontatlan.",
+   "A kamatláb és a volatilitás változását is tartalmazza, ezért mindig túlbecsüli a kockázatot."
+  ],
+  "correct": 2,
+  "explanation": "A delta-gamma közelítés a szórásban figyelembe veszi a görbületet (\\(\\mathrm{Var}(dc)=\\Delta^2S^2\\sigma^2+\\tfrac12(\\Gamma S^2\\sigma^2)^2\\)), de \\(dc\\) nem normális, így a 1,645-ös (2,326-os) szorzó a ferdeséget nem kezeli – ezt javítja a Cornish–Fisher-sorfejtés. A módszer a kamatláb, a volatilitás és az idő hatásától eltekint."
+ },
+ {
+  "id": "w04-10",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 2,
+  "question": "A handout 2 éves ATM calljánál 1 éves horizonton a delta-normál VaR (371,5) jóval nagyobb az egzaktnál (230,7), 1 napon viszont közel azonos (23,40 vs. 22,57). Mi ennek a fő oka?",
+  "options": [
+   "Hosszú horizonton az egzakt módszer elhagyja az időértékvesztést (thétát), ezért ad a delta-normálnál kisebb értéket.",
+   "A mai görögökkel számolt Taylor-közelítés és a théta elhagyása hosszú távon nagy hibát okoz, a normalitás pedig felülbecsül.",
+   "Az egzakt módszer a kockázatsemleges eloszlással számol, a delta-normál a valós \\(\\mu\\)-vel, és ez csak hosszú távon számít.",
+   "Rövid horizonton a gamma nagyobb, ezért a két módszer eltérése rövid távon kicsi, hosszú távon pedig a gamma eltűnik."
+  ],
+  "correct": 1,
+  "explanation": "A delta-normál és a delta-gamma közelítés a mai deltával/gammával számol, és nem tartalmazza az egy év időértékvesztését; ráadásul a long call pozitív gammája miatt a P/L jobbra ferde, így a normalitás túl nagy veszteséget ad. Az egzakt módszer a horizonton BSM-mel értékel, ezért a thétát is tartalmazza, a kvantilist pedig a valós \\(\\mu\\)-vel számolja. Rövid távon a Taylor-közelítés jó."
+ },
+ {
+  "id": "w04-11",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 2,
+  "question": "Miért a valós \\(\\mu\\) várható hozammal számoljuk az alaptermék kvantilisét az opció-VaR-nál, ha az opciót \\(r\\)-rel árazzuk?",
+  "options": [
+   "Mert a kockázatsemleges eloszlás csak lejáratkor érvényes, a horizonton belül az árazáshoz is a valós eloszlás kell.",
+   "Mert kockázatsemleges befektetőknél \\(\\mu=r\\), ezért a gyakorlatban mindegy, melyiket használjuk a VaR-ban.",
+   "Mert a VaR a valóságban lehetséges kimenetekről szól (valós eloszlás), az ár pedig kockázatsemleges értékelés.",
+   "Mert a szabályozás a VaR-t kockázatsemleges valószínűséggel írja elő, és ezt a valós \\(\\mu\\) jól közelíti."
+  ],
+  "correct": 2,
+  "explanation": "A VaR a valós (fizikai) eloszlás kvantilise, ezért az árfolyam \\(\\tau\\)-beli eloszlásához \\(\\mu\\) kell; az adott \\(S^*\\) állapotban viszont a pozíció értékét kockázatsemleges árazás (BSM, \\(r\\)-rel) adja. Ugyanígy útfüggő opciónál: az árazás kockázatsemleges, a VaR és a valós lehívási valószínűség \\(\\mu\\)-vel számol."
+ },
+ {
+  "id": "w04-12",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 2,
+  "question": "Egy delta-semleges opciós portfólióra \\(\\Delta P\\approx\\Theta\\,\\Delta t+\\tfrac12\\Gamma\\,\\Delta S^2\\). Milyen piaci mozgás kedvező egy pozitív, illetve egy negatív gammájú pozíciónak?",
+  "options": [
+   "Pozitív gammánál a mozdulatlan piac, negatív gammánál a nagy elmozdulás a kedvező.",
+   "Pozitív gammánál az emelkedés, negatív gammánál az esés kedvező, a mozgás nagyságától függetlenül.",
+   "A gamma előjelétől függetlenül a mozdulatlan piac a kedvező, mert a théta mindig pozitív.",
+   "Pozitív gammánál a nagy elmozdulás, negatív gammánál a mozdulatlan piac a kedvező."
+  ],
+  "correct": 3,
+  "explanation": "A \\(\\tfrac12\\Gamma\\,\\Delta S^2\\) tag előjele csak a gammától függ, az elmozdulás irányától nem: pozitív gammánál bármely irányú nagy mozgás nyereség, negatív gammánál bármely irányú nagy mozgás veszteség (Barings). A long opció thétája jellemzően negatív: az idő múlása a pozitív gammájú pozíciónak költség."
+ },
+ {
+  "id": "w04-13",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 2,
+  "question": "Hogyan tehető egy opciós portfólió gamma-semlegessé?",
+  "options": [
+   "Egy \\(\\Gamma_T\\) gammájú kereskedett opcióból \\(-\\Gamma/\\Gamma_T\\) pozícióval, majd a deltát újra kell igazítani.",
+   "Az alaptermékből \\(-\\Gamma\\) darab vételével, mert a részvény gammája 1, így a delta nem változik.",
+   "Egy \\(\\Gamma_T\\) gammájú kereskedett opcióból \\(-\\Gamma_T/\\Gamma\\) pozícióval; a portfólió deltája ezután már nem változik.",
+   "Kockázatmentes kötvény vételével, mert annak gammája negatív, és így a deltát sem kell igazítani."
+  ],
+  "correct": 0,
+  "explanation": "Az alaptermék gammája 0, ezért a gamma csak opcióval állítható: \\(w_T=-\\Gamma/\\Gamma_T\\) darab kereskedett opció kioltja a portfólió gammáját. Ez az opció deltát is hoz, ezért utána az alaptermékkel újra delta-semlegesíteni kell. Vega-semlegességhez általában egy másik opció is kell."
+ },
+ {
+  "id": "w04-14",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 3,
+  "question": "\\(S_0=X=1000\\), \\(\\mu=20\\%\\), \\(\\sigma=30\\%\\), \\(r=10\\%\\). Egy 1 éves európai call ára \\(c_0=167{,}3\\), deltája 0,686. Mekkora a call 1 éves 95%-os VaR-ja egzakt módszerrel?",
+  "options": [
+   "338,5",
+   "287,2",
+   "167,3",
+   "197,0"
+  ],
+  "correct": 2,
+  "explanation": "Az alaptermék 5%-os kvantilise \\(S^*=1000\\,e^{(0{,}2-0{,}045)-1{,}645\\cdot0{,}3}=712{,}8<X\\), így a rossz kimenetnél az opció értéktelenül jár le: \\(\\mathrm{VaR}=c_0-0=167{,}3\\), a teljes opciós díj. A 338,5 a delta-normál közelítés (\\(1{,}645\\cdot0{,}686\\cdot1000\\cdot0{,}3\\)), ami az elveszíthető díjnál is nagyobb; a 287,2 a részvény VaR-ja (\\(1000-712{,}8\\)), a 197,0 annak deltaszorosa."
+ },
+ {
+  "id": "w04-15",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 3,
+  "question": "\\(S_0=X=1000\\), \\(\\mu=20\\%\\), \\(\\sigma=30\\%\\), \\(r=10\\%\\), \\(T=1\\) év (\\(d_1=0{,}483\\), \\(d_2=0{,}183\\)). Mekkora annak a valós (fizikai) valószínűsége, hogy az európai call-t lejáratkor nem hívják le?",
+  "options": [
+   "42,7%",
+   "30,3%",
+   "31,4%",
+   "69,7%"
+  ],
+  "correct": 1,
+  "explanation": "Valós mérték szerint \\(r\\) helyére \\(\\mu\\) kerül: \\(\\hat d_2=\\frac{\\ln 1+(0{,}2-0{,}045)}{0{,}3}=0{,}517\\), a nem lehívás valószínűsége \\(N(-\\hat d_2)=30{,}3\\%\\). A 42,7% a kockázatsemleges \\(N(-d_2)\\), a 31,4% az \\(N(-d_1)\\) (\\(N(d_1)\\) a delta, nem valószínűség), a 69,7% pedig a lehívás valós valószínűsége."
+ },
+ {
+  "id": "w04-16",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 3,
+  "question": "Fél éves európai put: \\(S_0=1200\\), \\(X=1100\\), \\(\\mu=10\\%\\), \\(r=3\\%\\), \\(\\sigma=20\\%\\), mai ára \\(p_0=22{,}19\\). Az alaptermék 10 napos 1%-os kvantilise 1097,3, 99%-os kvantilise 1320,7; a put értéke 10 nap múlva ezeken az árfolyamokon 53,05, illetve 5,33. Mekkora a put 10 napos 99%-os VaR-ja?",
+  "options": [
+   "kb. 16,9",
+   "kb. 30,9",
+   "kb. 23,8",
+   "kb. 22,2"
+  ],
+  "correct": 0,
+  "explanation": "A put értéke az árfolyam csökkenő függvénye, így az árfolyam emelkedése a rossz kimenet: a felső (99%-os) kvantilist kell behelyettesíteni, \\(\\mathrm{VaR}=22{,}19-5{,}33\\approx16{,}9\\). Az alsó kvantilisnél a put értéke nő (53,05), az nyereség – a 30,9 ennek hibás, előjelcserés használata. A 23,8 a delta-normál közelítés (\\(2{,}326\\cdot|N(d_1)-1|\\cdot1200\\cdot0{,}2\\sqrt{10/252}\\), \\(|N(d_1)-1|=0{,}214\\)), a 22,2 a teljes opciós díj."
+ },
+ {
+  "id": "w04-17",
+  "week": 4,
+  "tetel": [
+   5
+  ],
+  "difficulty": 3,
+  "question": "Egy 2 éves ATM európai call (\\(S=1000\\)) deltája 0,753, az alaptermék éves volatilitása 30%. Mekkora az 1 napos 95%-os delta-normál VaR (252 kereskedési nappal)?",
+  "options": [
+   "kb. 371,6",
+   "kb. 33,1",
+   "kb. 1,5",
+   "kb. 23,4"
+  ],
+  "correct": 3,
+  "explanation": "\\(\\mathrm{VaR}=1{,}645\\cdot\\Delta\\cdot S\\cdot\\sigma\\sqrt{\\tau}=1{,}645\\cdot0{,}753\\cdot1000\\cdot0{,}3\\cdot\\sqrt{1/252}\\approx23{,}4\\) (a pontos deltával 23,40; az egzakt érték 22,57). A 371,6 az 1 éves (\\(\\tau=1\\)) érték, a 33,1 a 99%-os szorzóval (2,326), az 1,5 a \\(\\sqrt{252}\\) helyett 252-vel való osztással adódna."
+ },
+ {
+  "id": "w05-01",
+  "week": 5,
+  "tetel": [
+   6
+  ],
+  "difficulty": 1,
+  "question": "Miért szorozzuk 12,5-del a piaci (és a működési) kockázat közvetlenül számolt tőkekövetelményét?",
+  "options": [
+   "Mert így váltjuk át a 10 napos VaR-alapú tőkét egy évre (250 kereskedési napra) a hitelkockázattal összhangban.",
+   "Mert a belső modell szorzója (3) a stresszelt VaR-ral együtt kb. 12,5-szeres tőkét ad az 1 napos VaR-hoz képest.",
+   "Mert \\(12{,}5=1/0{,}08\\): így RWA-egyenértéket kapunk, amely összeadható a hitelkockázati RWA-val.",
+   "Mert a Bázel III tőkepufferekkel együtt a teljes minimális tőkemegfelelési mutató az RWA 12,5%-a."
+  ],
+  "correct": 2,
+  "explanation": "Tőkemegfelelés: szavatoló tőke ≥ 8% · (hitel- + piaci + működési RWA). A piaci és működési kockázatra a tőkekövetelményt közvetlenül számoljuk, ezt \\(1/0{,}08=12{,}5\\)-del szorozva kapjuk az RWA-egyenértéket. A többi magyarázat nem a 12,5 eredete (a Bázel III-as minimum a tőkefenntartási pufferrel együtt 10,5%)."
+ },
+ {
+  "id": "w05-02",
+  "week": 5,
+  "tetel": [
+   6
+  ],
+  "difficulty": 1,
+  "question": "Hogyan számítjuk a sztenderd módszerben a részvénypozíciók általános és egyedi pozíciókockázatának tőkekövetelményét?",
+  "options": [
+   "Általános: a bruttó pozíció 8%-a; egyedi: a nettó pozíció (a long és short pozíciók különbsége) 8%-a.",
+   "Általános és egyedi: egyaránt a nettó pozíció 4%-a, így együtt a nettó pozíció 8%-a.",
+   "Általános: a nettó pozíció 8%-a; egyedi: a nettó pozíció 0–8%-a a kibocsátó hitelminősítése szerint.",
+   "Általános: a nettó pozíció 8%-a; egyedi: a bruttó pozíció (long és short abszolút értékek összege) 8%-a."
+  ],
+  "correct": 3,
+  "explanation": "\\(K_{\\text{ált}}=8\\%\\cdot\\left|\\sum_j L_j-\\sum_j S_j\\right|\\), \\(K_{\\text{egyedi}}=8\\%\\cdot\\left(\\sum_j L_j+\\sum_j S_j\\right)\\). Az általános kockázatnál nettósítunk, az egyedinél a bruttó pozíció számít (előadási példa: 100 OTP, 1 855 000 Ft → 148 400 + 148 400 = 296 800 Ft). A 0–8% a hitelviszonyt megtestesítő papírok egyedi kockázati súlya."
+ },
+ {
+  "id": "w05-03",
+  "week": 5,
+  "tetel": [
+   6
+  ],
+  "difficulty": 1,
+  "question": "Hogyan számítjuk a belső modellen alapuló piaci kockázati tőkekövetelményt a Bázel II.5 szerint?",
+  "options": [
+   "\\(\\max(\\mathrm{VaR}_{t-1};\\,m_c\\overline{\\mathrm{VaR}}_{60})+\\mathrm{SRC}\\), 1 napos 99%-os VaR-ral, \\(m_c\\ge1{,}5\\).",
+   "\\(\\max(\\mathrm{VaR}_{t-1};\\,m_c\\overline{\\mathrm{VaR}}_{60})+\\max(\\mathrm{sVaR}_{t-1};\\,m_s\\overline{\\mathrm{sVaR}}_{60})\\), 10 napos 99%-os VaR-ral, \\(m_c,m_s\\ge3\\).",
+   "\\(m_c\\,\\mathrm{VaR}_{t-1}+m_s\\,\\mathrm{sVaR}_{t-1}\\), 1 éves 99,9%-os VaR-ral, \\(m_c,m_s\\ge3\\), átlagolás nélkül.",
+   "\\(\\max(\\mathrm{ES}_{t-1};\\,m_c\\overline{\\mathrm{ES}}_{60})+\\mathrm{NMC}\\), 10 napos 97,5%-os stresszelt ES-sel, \\(m_c\\ge3\\)."
+  ],
+  "correct": 1,
+  "explanation": "Bázel II.5: a szokásos és a stresszelt 10 napos 99%-os VaR egyaránt az előző napi érték és a 60 napos átlag szorzószorosa közül a nagyobbik; a szorzók legalább 3-ak (a visszamérés szerint 3–4). Az 1996-os változatban csak az első tag (+ egyedi kockázati többlet) volt; a 97,5%-os stresszelt ES és az \\(m_c\\ge1{,}5\\) az FRTB belső modelljére jellemző."
+ },
+ {
+  "id": "w05-04",
+  "week": 5,
+  "tetel": [
+   6,
+   7
+  ],
+  "difficulty": 1,
+  "question": "Melyik kockázati mértéket és szintet használja az FRTB belső modellje (IMA)?",
+  "options": [
+   "Stresszelt expected shortfall, 97,5%, likviditási horizontokkal (10–120 nap).",
+   "Stresszelt VaR, 99%, egységesen 10 napos horizonttal és háromszoros szorzóval.",
+   "Expected shortfall, 99,9%, egységesen 1 éves horizonttal.",
+   "VaR, 97,5%, átfedő 1 napos változásokból, likviditási horizont nélkül."
+  ],
+  "correct": 0,
+  "explanation": "Az FRTB belső modellje a 99%-os VaR helyett 97,5%-os, stresszidőszakra kalibrált ES-t használ, átfedő 10 napos változásokból, a kockázati faktorok likviditási horizontjával (10, 20, 40, 60, 120 nap, kaszkád-aggregálással); a szorzó \\(m_c\\ge1{,}5\\), az engedély kereskedési deszkenként szól. Az 1 éves 99,9% a hirtelen csődre (DRC) vonatkozik."
+ },
+ {
+  "id": "w05-05",
+  "week": 5,
+  "tetel": [
+   7
+  ],
+  "difficulty": 1,
+  "question": "Hogyan bontja le a sztenderd módszer egy short részvény-határidős pozíciót?",
+  "options": [
+   "Short részvénypozícióra és short fiktív (zéró)kötvényre a kötési áron, a határidős ügylet lejáratáig.",
+   "Short részvénypozícióra és long fiktív (zéró)kötvényre a kötési áron, a határidős ügylet lejáratáig.",
+   "Long részvénypozícióra és short fiktív (zéró)kötvényre a kötési áron, a határidős ügylet lejáratáig.",
+   "Csak short részvénypozícióra, mert a határidős ügyletnek nincs kamatkockázati követelménye."
+  ],
+  "correct": 1,
+  "explanation": "A határidős ügylet replikációja alaptermék + ellentétes irányú zérókötvény: long határidős = long alaptermék + short kötvény, így short határidős = short alaptermék + long fiktív kötvény (\\(K\\) névértékkel). A fiktív kötvény az általános kamatkockázatba kerül, a lejárata szerinti sávba/zónába."
+ },
+ {
+  "id": "w05-06",
+  "week": 5,
+  "tetel": [
+   7
+  ],
+  "difficulty": 1,
+  "question": "Hogyan számítjuk a partnerkockázati kitettséget (EAD) az SA-CCR szerint?",
+  "options": [
+   "\\(\\mathrm{EAD}=\\max(V,0)+a\\cdot L\\), ahol \\(V\\) a mai piaci érték, \\(L\\) a névérték, \\(a\\) a felügyeleti pótlék.",
+   "\\(\\mathrm{EAD}=1{,}4\\cdot\\mathrm{RC}\\), mert a jövőbeli kitettséget külön a CVA-tőkekövetelmény fedezi.",
+   "\\(\\mathrm{EAD}=1{,}4\\cdot(\\mathrm{RC}+\\mathrm{PFE})\\), ahol RC a pótlási költség, PFE a lehetséges jövőbeli kitettség.",
+   "\\(\\mathrm{EAD}=\\mathrm{RC}+1{,}4\\cdot\\mathrm{PFE}\\), ahol a PFE számításában nettósítás nem megengedett."
+  ],
+  "correct": 2,
+  "explanation": "Mindhárom CRR2-módszerben (eredeti kitettség, egyszerűsített SA-CCR, SA-CCR) \\(\\mathrm{EAD}=1{,}4\\,(\\mathrm{RC}+\\mathrm{PFE})\\); az 1,4 az alfa-szorzó. Az SA-CCR-ben az RC a letétet és a fedezetet is elismeri, a \\(\\mathrm{PFE}=m\\cdot\\mathrm{AddOn}^{\\mathrm{agg}}\\) teljes körű nettósítással. A \\(\\max(V,0)+aL\\) a Bázel I aktuális kitettség módszere."
+ },
+ {
+  "id": "w05-07",
+  "week": 5,
+  "tetel": [
+   6
+  ],
+  "difficulty": 1,
+  "question": "A futamidő-alapú (duration) módszerben mekkora a feltételezett hozamváltozás az egyes zónákban?",
+  "options": [
+   "1. zóna (\\(D^*\\le1\\) év): 1,0; 2. zóna (1–3,6 év): 0,85; 3. zóna (3,6 év felett): 0,7 százalékpont.",
+   "1. zóna (\\(D^*\\le1\\) év): 0,7; 2. zóna (1–3,6 év): 0,85; 3. zóna (3,6 év felett): 1,0 százalékpont.",
+   "1. zóna (\\(D^*\\le1\\) év): 1,0; 2. zóna (1–5 év): 0,85; 3. zóna (5 év felett): 0,7 százalékpont.",
+   "Minden zónában egységesen 1,0 százalékpont; a zónák csak a kiegyenlítési súlyoknál számítanak."
+  ],
+  "correct": 0,
+  "explanation": "A súlyozott pozíció \\(=P\\cdot D^*\\cdot\\Delta y_{\\text{zóna}}\\); a feltételezett hozamváltozás a görbe rövid végén a legnagyobb (az eleje változékonyabb): 1,0 / 0,85 / 0,7 százalékpont, a zónahatárok a módosított átlagidőben 1 és 3,6 év."
+ },
+ {
+  "id": "w05-08",
+  "week": 5,
+  "tetel": [
+   7
+  ],
+  "difficulty": 2,
+  "question": "Miért csak a nettó negatív gammahatás után kell tőkét tartani a sztenderd módszerben?",
+  "options": [
+   "Mert a pozitív gammájú (vett) opciók nemlineáris kockázatát a vegakövetelmény teljes egészében lefedi.",
+   "Mert negatív gammánál a delta-egyenértékes pozíció alulbecsült, pozitív gammánál a gamma hatása pontosan nulla.",
+   "Mert a vett opciók kockázatát a partnerkockázati követelmény fedezi, a kiírt opciókét viszont nem.",
+   "Mert pozitív gammánál a nagy elmozdulás a delta-közelítéshez képest nyereség, negatív gammánál többletveszteség."
+  ],
+  "correct": 3,
+  "explanation": "A Taylor-sorban a \\(\\tfrac12\\Gamma(\\Delta S)^2\\) tag előjele csak a gammától függ: pozitív gammánál (vett opció) a nagy mozgás a delta-közelítéshez képest nyereség, negatívnál (kiírt opció) veszteség. Ezért a gammahatást, \\(\\tfrac12\\Gamma(wS)^2\\)-et, alaptermékenként összegezzük, és csak a nettó negatív összeg abszolút értéke után kell tőke. A vegakövetelmény a volatilitáskockázatot, a partnerkockázati követelmény a partner nemteljesítését fedezi."
+ },
+ {
+  "id": "w05-09",
+  "week": 5,
+  "tetel": [
+   6
+  ],
+  "difficulty": 2,
+  "question": "Miért a nettó pozíció az általános, és a bruttó pozíció az egyedi részvénykockázat alapja a sztenderd módszerben?",
+  "options": [
+   "Az általános kockázatot a felügyelet a nettó pozícióra kalibrálta, az egyedi kockázatot pedig a volatilitás alapján a bruttóra.",
+   "Az egyedi kockázat csak a short pozíciókból származik, ezért azok abszolút értékét kell hozzáadni a nettó pozícióhoz.",
+   "A piaci mozgás a long és short pozíciókat ellentétesen érinti, így kioltják egymást; a kibocsátók egyedi ármozgásai nem.",
+   "A nettó pozíció az eszközosztályok közötti, a bruttó pozíció az eszközosztályon belüli diverzifikációt méri."
+  ],
+  "correct": 2,
+  "explanation": "Az általános kockázat a piac egészének mozgása: egy long OTP és egy short Richter pozíció piaci hatása kioltja egymást, ezért a nettó pozíció számít. Az egyedi (kibocsátóhoz kötött) ármozgások különböző kibocsátóknál nem oltják ki egymást, ezért a kibocsátónkénti nettó pozíciók abszolút értéke adódik össze. Eszközosztályok között a sztenderd módszer semmilyen diverzifikációt nem ismer el, és a súly minden részvénynél 8%, volatilitástól függetlenül."
+ },
+ {
+  "id": "w05-10",
+  "week": 5,
+  "tetel": [
+   6
+  ],
+  "difficulty": 2,
+  "question": "A futamidő-alapú módszerben miért kap a zónán belül kiegyenlített pozíció csak 2%-os, a nyitott maradék pedig 100%-os súlyt?",
+  "options": [
+   "A kiegyenlített pozíció kockázatmentes, a 2% csak óvatossági díj; a nyitott pozíció a kibocsátó hitelkockázatát is tartalmazza.",
+   "A kiegyenlített long és short a párhuzamos eltolódásnál kioltja egymást, csak a görbe alakváltozása okoz veszteséget.",
+   "A kiegyenlített pozíciót a bank lejáratig tartja, ezért banki könyvi tétel; a nyitott pozíció kereskedési könyvi tétel.",
+   "A kiegyenlített pozíció a kibocsátó egyedi kockázatát méri, a nyitott pozíció az általános kamatkockázatot."
+  ],
+  "correct": 1,
+  "explanation": "A súlyozott pozíció a feltételezett hozamsokk árfolyamhatása (\\(P\\,D^*\\Delta y\\)). Ha egy zónán belül a long és a short súlyozott pozíció egyenlő, párhuzamos eltolódásnál a hatásuk kioltja egymást; csak a nem párhuzamos mozgás okoz veszteséget, ezért kis súly. Minél távolabbi zónák között történik a kiegyenlítés, annál nagyobb a súly (40%, 150%); a maradék teljes egészében kitett (100%)."
+ },
+ {
+  "id": "w05-11",
+  "week": 5,
+  "tetel": [
+   6
+  ],
+  "difficulty": 2,
+  "question": "Normális eloszlásnál hogyan viszonyul a 97,5%-os ES a 99%-os VaR-hoz, és mi az FRTB ES-re váltásának haszna?",
+  "options": [
+   "Gyakorlatilag egyenlők (\\(2{,}338\\sigma\\) vs. \\(2{,}326\\sigma\\)); vastag farok esetén viszont az ES nagyobb.",
+   "A 97,5%-os ES kb. fele a 99%-os VaR-nak, ezért az FRTB a tőkekövetelményt jelentősen csökkenti.",
+   "A 97,5%-os ES mindig nagyobb a 99,9%-os VaR-nál, ezért az FRTB a tőkekövetelményt megduplázza.",
+   "Gyakorlatilag egyenlők (\\(2{,}338\\sigma\\) vs. \\(2{,}326\\sigma\\)), ezért az ES-re váltásnak semmilyen eloszlásnál nincs hatása."
+  ],
+  "correct": 0,
+  "explanation": "Normális eloszlásnál \\(\\mathrm{ES}_{97{,}5\\%}=\\sigma\\,\\varphi(1{,}96)/0{,}025=2{,}338\\sigma\\), alig több a 99%-os VaR \\(2{,}326\\sigma\\)-jánál. Vastag szélű eloszlásnál viszont az ES a farok alakját is figyelembe veszi, ezért nagyobb lesz; emellett az ES koherens. A 99,9%-os normális VaR (\\(3{,}09\\sigma\\)) nagyobb a 97,5%-os ES-nél."
+ },
+ {
+  "id": "w05-12",
+  "week": 5,
+  "tetel": [
+   6
+  ],
+  "difficulty": 2,
+  "question": "Az előadás szerint miért nem alkalmazzák a magyar bankok a piaci kockázat belső modelljét?",
+  "options": [
+   "Mert a magyar szabályozás nem engedi a belső modell használatát a kereskedési könyv tételeire.",
+   "Mert a belső modell csak hitelkockázatra alkalmazható, piaci kockázatra kizárólag a sztenderd módszer.",
+   "Mert a belső modell nem kezeli a deviza- és árukockázatot, ezért mellette a sztenderd is kötelező.",
+   "Mert a szorzók és a stresszelt VaR miatt a belső modelles tőke a sztenderdnek többszöröse lehet."
+  ],
+  "correct": 3,
+  "explanation": "A belső modelles tőke \\(\\max(\\mathrm{VaR},3\\overline{\\mathrm{VaR}})+\\max(\\mathrm{sVaR},3\\overline{\\mathrm{sVaR}})\\); a szemináriumi Richter-pozíciónál ez kb. 17,8 M Ft a sztenderd 2,9 M Ft helyett (a pozíció kb. 97%-a, illetve 16%-a). Engedéllyel akár egyetlen kockázati faktorra is alkalmazható, de a magyar gyakorlatban nem éri meg."
+ },
+ {
+  "id": "w05-13",
+  "week": 5,
+  "tetel": [
+   7
+  ],
+  "difficulty": 2,
+  "question": "Miért adja az SA-CCR szinte mindig a legkisebb partnerkockázati kitettséget a CRR2 módszerei közül?",
+  "options": [
+   "Mert nem alkalmazza az 1,4-es alfa-szorzót, amely a másik két CRR2-módszerben szerepel a kitettségben.",
+   "Mert csak a pozitív piaci értékű ügyleteket veszi figyelembe, a negatív értékűeket a nettósításból elhagyja.",
+   "Mert elismeri a fedezetet és a letétet, a jövőbeli kitettséget is nettósítja, és a negatív RC csökkenti a PFE-t.",
+   "Mert a felügyeleti delta helyett az ügyletek névértékével számol, ami az opcióknál kisebb kitettséget ad."
+  ],
+  "correct": 2,
+  "explanation": "Az SA-CCR-ben \\(\\mathrm{RC}=\\max\\{\\mathrm{CMV}-\\mathrm{VM}-\\mathrm{NICA};\\ \\mathrm{TH}+\\mathrm{MTA}-\\mathrm{NICA};\\ 0\\}\\), a PFE az add-onok fedezeti halmazonkénti nettósított aggregálásából jön, és negatív RC esetén \\(m<1\\). Minél több nettósítási és letéti megállapodás van, annál nagyobb az előnye. Az 1,4-es szorzó mindhárom CRR2-módszerben szerepel."
+ },
+ {
+  "id": "w05-14",
+  "week": 5,
+  "tetel": [
+   6,
+   7
+  ],
+  "difficulty": 2,
+  "question": "Egy bank long részvénypozícióját azonos részvényre szóló short határidős ügylettel teljesen fedezi. Mi marad a sztenderd módszer szerinti piaci kockázati követelményből?",
+  "options": [
+   "A részvénykockázat nettósítás után eltűnik, de a fiktív kötvény miatt általános kamatkockázati követelmény marad.",
+   "Semmi, mert a fedezett pozíció kockázatmentes, így minden pozíciókockázati követelmény nulla.",
+   "A teljes részvénykockázati követelmény megmarad, mert a határidős ügylet nem nettósítható a részvénypozícióval.",
+   "Csak egyedi részvénykockázati követelmény marad, mert a long és short tételek bruttó összege nem nulla."
+  ],
+  "correct": 0,
+  "explanation": "A short határidős = short részvény + long fiktív kötvény. A short részvénylábat a long részvénnyel nettósítjuk, így a részvény általános és egyedi követelménye is eltűnik (ugyanannak a részvénynek a long és short tételei a bruttó pozícióban sem adódnak össze); a long fiktív kötvény viszont a lejárata szerinti zónában általános kamatkockázati követelményt kap."
+ },
+ {
+  "id": "w05-15",
+  "week": 5,
+  "tetel": [
+   6
+  ],
+  "difficulty": 3,
+  "question": "1500 db Richter-részvény (18,3 M Ft) belső modelles tőkekövetelménye: az előző napi 10 napos 99%-os VaR 9,614%, az utolsó 60 nap átlaga 9,887%; a stresszelt VaR (előző napi és 60 napos átlag is) 22,60%; \\(m_c=m_s=3\\). Mekkora a tőkekövetelmény?",
+  "options": [
+   "kb. 5,90 M Ft (a pozíció 32,21%-a)",
+   "kb. 17,84 M Ft (a pozíció 97,46%-a)",
+   "kb. 5,43 M Ft (a pozíció 29,66%-a)",
+   "kb. 2,93 M Ft (a pozíció 16%-a)"
+  ],
+  "correct": 1,
+  "explanation": "\\(\\max(9{,}614\\%;\\,3\\cdot9{,}887\\%)+\\max(22{,}60\\%;\\,3\\cdot22{,}60\\%)=29{,}66\\%+67{,}80\\%=97{,}46\\%\\), azaz \\(0{,}9746\\cdot18{,}3\\approx17{,}84\\) M Ft. Az 5,90 M Ft a szorzók elhagyása (\\(9{,}614\\%+22{,}60\\%\\)), az 5,43 M Ft a stresszelt VaR elhagyása (1996-os képlet), a 2,93 M Ft a sztenderd módszer (8% általános + 8% egyedi)."
+ },
+ {
+  "id": "w05-16",
+  "week": 5,
+  "tetel": [
+   6
+  ],
+  "difficulty": 3,
+  "question": "Egy 359 M Ft piaci értékű long kötvény (Macaulay-) átlagideje 9,34 év, hozama (IRR) 3,00%. Mekkora a súlyozott pozíciója a futamidő-alapú módszerben?",
+  "options": [
+   "kb. 23,47 M Ft",
+   "kb. 27,67 M Ft",
+   "kb. 32,55 M Ft",
+   "kb. 22,79 M Ft"
+  ],
+  "correct": 3,
+  "explanation": "\\(D^*=9{,}34/1{,}03=9{,}068\\) év > 3,6, tehát 3. zóna, \\(\\Delta y=0{,}7\\) százalékpont: \\(359\\cdot9{,}068\\cdot0{,}007\\approx22{,}79\\) M Ft. A 23,47 M Ft a Macaulay-átlagidővel (\\(D\\) a \\(D^*\\) helyett), a 27,67 M Ft a 2. zóna 0,85, a 32,55 M Ft az 1. zóna 1,0 százalékpontos hozamváltozásával adódna."
+ },
+ {
+  "id": "w05-17",
+  "week": 5,
+  "tetel": [
+   7
+  ],
+  "difficulty": 3,
+  "question": "Ha a bank 1000 db MOL-callt írt volna ki (\\(\\Gamma=0{,}00124\\), \\(S=1670\\) Ft, részvénykockázati súly 8%), mekkora lenne a gammakövetelmény?",
+  "options": [
+   "kb. 11 066 Ft",
+   "kb. 22 133 Ft",
+   "kb. 1 729 118 Ft",
+   "kb. 138 329 Ft"
+  ],
+  "correct": 0,
+  "explanation": "Gammahatás \\(=\\tfrac12\\Gamma(wS)^2\\cdot N=\\tfrac12\\cdot0{,}00124\\cdot(0{,}08\\cdot1670)^2\\cdot1000=\\tfrac12\\cdot0{,}00124\\cdot133{,}6^2\\cdot1000\\approx11\\,066\\) Ft; kiírt opciónál ez negatív, így az abszolút értéke után kell tőke (vett opciónál 0 lenne). A 22 133 Ft az \\(\\tfrac12\\) elhagyása, az 1 729 118 Ft a kockázati súly elhagyása (\\(\\Delta S=S\\)), a 138 329 Ft a súly négyzetre emelésének elmaradása (\\(w\\,S^2\\) a \\((wS)^2\\) helyett)."
+ },
+ {
+  "id": "w05-18",
+  "week": 5,
+  "tetel": [
+   7
+  ],
+  "difficulty": 3,
+  "question": "Az előadás SA-CCR-példájában a nettósítási halmaz piaci értéke \\(\\mathrm{CMV}=18\\,321\\,704\\) Ft, \\(\\mathrm{VM}=0\\), a nettó független fedezet \\(\\mathrm{NICA}=1\\,295\\,800\\) Ft, az aggregált add-on 4 545 722 Ft (a \\(\\mathrm{TH}+\\mathrm{MTA}-\\mathrm{NICA}\\) tag kisebb). Mekkora az EAD?",
+  "options": [
+   "kb. 21,6 M Ft",
+   "kb. 30,2 M Ft",
+   "kb. 32,0 M Ft",
+   "kb. 23,8 M Ft"
+  ],
+  "correct": 1,
+  "explanation": "\\(\\mathrm{RC}=\\max\\{18\\,321\\,704-0-1\\,295\\,800;\\ \\mathrm{TH}+\\mathrm{MTA}-\\mathrm{NICA};\\ 0\\}=17\\,025\\,904\\) Ft; pozitív RC mellett \\(m=1\\), így \\(\\mathrm{PFE}=4\\,545\\,722\\) Ft. \\(\\mathrm{EAD}=1{,}4\\cdot(17\\,025\\,904+4\\,545\\,722)=1{,}4\\cdot21\\,571\\,626\\approx30{,}2\\) M Ft. A 21,6 M Ft az 1,4-es szorzó, a 32,0 M Ft a fedezet (NICA) levonásának, a 23,8 M Ft a PFE elhagyásával adódna."
+ },
+ {
+  "id": "w06-01",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 1,
+  "question": "Mi a működési kockázat bázeli definíciója, és mi tartozik bele?",
+  "options": [
+   "Emberek, belső folyamatok és rendszerek hibás működéséből eredő veszteség kockázata; a külső események és a jogi kockázat nem része.",
+   "Minden olyan veszteség kockázata, amely nem piaci vagy hitelkockázat, így a stratégiai és a reputációs kockázat is ide tartozik.",
+   "Emberek, folyamatok, rendszerek hibáiból vagy külső eseményekből eredő veszteség kockázata; a jogi része, a stratégiai és reputációs nem.",
+   "A bank üzleti stratégiájának és vezetői döntéseinek hibájából eredő veszteség kockázata; a modell- és az IKT-kockázat külön kategória."
+  ],
+  "correct": 2,
+  "explanation": "Bázeli Bizottság (2001): az emberek, a belső folyamatok és rendszerek nem megfelelő vagy hibás működéséből, illetve külső eseményekből eredő veszteség kockázata. Beleértendő a jogi (dokumentációs), a modell- és az IKT-kockázat; nem része a stratégiai és a reputációs kockázat (bár a felügyelet a reputációs kockázatot a működési kockázatok között keresi)."
+ },
+ {
+  "id": "w06-02",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 1,
+  "question": "Hogyan számítjuk a működési kockázat tőkekövetelményét az alapmutató módszerrel (BIA)?",
+  "options": [
+   "A bruttó jövedelem utolsó három éves átlagának 8%-aként, a negatív éveket is beszámítva.",
+   "Üzletáganként a bruttó jövedelem 12, 15 vagy 18%-ának összegeként, mind a 8 üzletágra.",
+   "Az elmúlt 10 év átlagos éves működési veszteségének 15-szöröseként, korrekció nélkül.",
+   "A bruttó jövedelem utolsó három éves átlagának 15%-aként, a negatív éveket kihagyva."
+  ],
+  "correct": 3,
+  "explanation": "\\(K_{\\text{BIA}}=15\\%\\cdot\\overline{GI}\\), ahol \\(\\overline{GI}\\) a bruttó jövedelem utolsó három évének átlaga (negatív évek nélkül); előfeltétele nincs. Az üzletági 12/15/18%-os súlyozás a sztenderd módszer (STA), a 15-szörös veszteségátlag az SMA veszteségkomponense (LC)."
+ },
+ {
+  "id": "w06-03",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 1,
+  "question": "Melyik üzletágak kapják a legmagasabb, 18%-os \\(\\beta\\)-súlyt a sztenderd módszerben (STA)?",
+  "options": [
+   "Vállalati pénzügyek, kereskedés és értékesítés, fizetés és elszámolás.",
+   "Lakossági banki tevékenység, vagyonkezelés, lakossági brókertevékenység.",
+   "Kereskedelmi banki tevékenység, ügynöki szolgáltatás és letétkezelés.",
+   "Kereskedés és értékesítés, kereskedelmi banki tevékenység, vagyonkezelés."
+  ],
+  "correct": 0,
+  "explanation": "18%: vállalati pénzügyek (corporate finance), kereskedés és értékesítés (trading and sales), fizetés és elszámolás (payment and settlement); 15%: kereskedelmi banki tevékenység, ügynöki szolgáltatás (letétkezelés); 12%: lakossági banki tevékenység, vagyonkezelés, lakossági brókertevékenység. A súlyok a 8 üzletág bruttó jövedelmére vonatkoznak."
+ },
+ {
+  "id": "w06-04",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 1,
+  "question": "Milyen paraméterekkel számol az AMA (fejlett mérési módszer), és hogyan adódik belőle a tőke?",
+  "options": [
+   "10 napos, 99%-os percentilis; tőke \\(=\\mathrm{VaR}_{99\\%}\\), a várható veszteséggel együtt.",
+   "1 éves, 99,9%-os percentilis; tőke \\(=\\mathrm{VaR}_{99{,}9\\%}-EL\\), a várható veszteséget tartalék fedezi.",
+   "1 éves, 99,9%-os percentilis; tőke \\(=\\mathrm{VaR}_{99{,}9\\%}+EL\\), a nem várt veszteséget tartalék fedezi.",
+   "1 éves, 97,5%-os ES; tőke \\(=\\mathrm{ES}_{97{,}5\\%}\\), a bruttó jövedelem 15%-ával csökkentve."
+  ],
+  "correct": 1,
+  "explanation": "Az AMA belső modell: az éves aggregált veszteségeloszlás 99,9%-os percentilise; a várható veszteséget (EL) tartalékképzés (árazás) fedezi, a tőke a nem várt veszteségre szolgál: \\(\\mathrm{VaR}_{99{,}9\\%}-EL\\). Feltétele a belső (3 év) és külső adat, a szcenárióelemzés és a validáció; a biztosítás figyelembe vehető."
+ },
+ {
+  "id": "w06-05",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 1,
+  "question": "Ha a veszteségesemények száma \\(T\\) év alatt \\(\\lambda\\) intenzitású Poisson-folyamatot követ, mennyi a darabszám várható értéke és szórásnégyzete?",
+  "options": [
+   "Várható érték \\(\\lambda T\\), szórásnégyzet \\(\\lambda^2T\\).",
+   "Várható érték \\(\\lambda T\\), szórásnégyzet \\(\\sqrt{\\lambda T}\\).",
+   "Várható érték \\(1/(\\lambda T)\\), szórásnégyzet \\(\\lambda T\\).",
+   "Várható érték \\(\\lambda T\\), szórásnégyzet \\(\\lambda T\\)."
+  ],
+  "correct": 3,
+  "explanation": "\\(P(N=n)=e^{-\\lambda T}(\\lambda T)^n/n!\\), és \\(E(N)=\\mathrm{Var}(N)=\\lambda T\\). \\(\\lambda\\) becslése az évi átlagos eseményszám (pl. 10 év alatt 12 esemény: \\(\\lambda=1{,}2\\)). Ha a megfigyelt szórásnégyzet eltér az átlagtól, más eloszlás illik jobban."
+ },
+ {
+  "id": "w06-06",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 1,
+  "question": "A Bázel II eseménytípusai közül melyikbe tartozik a SocGen 2008-as vesztesége (Kerviel fiktív fedezeti ügyletekkel takart, fedezetlen indexhatáridős pozíciói)?",
+  "options": [
+   "Külső csalás.",
+   "Végrehajtás, teljesítés és folyamatkezelés.",
+   "Belső csalás.",
+   "Ügyfelek, termékpolitika és üzleti gyakorlat."
+  ],
+  "correct": 2,
+  "explanation": "Belső csalás: szándékos cselekmény, amelyben legalább egy fél a szervezet munkatársa (pl. pozíciók szándékos hamis jelentése, rogue trading). A veszteség piaci mozgásból fakadt, mégis működési kockázat, mert csalás és kontrollhiba okozta. Külső csalásnál harmadik fél a tettes; a végrehajtási kategória nem szándékos hibákat (adatbevitel, dokumentáció) takar."
+ },
+ {
+  "id": "w06-07",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 1,
+  "question": "Milyen két problémával néz szembe a működési kockázatot biztosító biztosító?",
+  "options": [
+   "Erkölcsi kockázat (lazább kontrollok) és kontraszelekció (a rossz kontrollú bankok biztosítanak inkább).",
+   "Partnerkockázat (a bank nem fizeti a díjat) és piaci kockázat (a díj reálértéke változik).",
+   "Modellkockázat (rossz súlyossági eloszlás) és likviditási kockázat (a nagy kár azonnali kifizetése).",
+   "Rendszerkockázat (sok bank egyszerre károsodik) és devizakockázat (a kár más devizában jelentkezik)."
+  ],
+  "correct": 0,
+  "explanation": "Erkölcsi kockázat: a biztosított lazább kontrollokat alkalmaz – ellenszere az önrész, az arányos önrészesedés és a kártérítési limit. Kontraszelekció: a rossz kontrollú bankok biztosítanak inkább – ellenszere a kontrollok vizsgálata és a tapasztalat alapján változó díj. A működési veszteség jellemzően egyetlen bankot sújt, nem a rendszert."
+ },
+ {
+  "id": "w06-08",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 2,
+  "question": "Miért vonjuk le a várható veszteséget (EL) az AMA-ban számított 99,9%-os VaR-ból?",
+  "options": [
+   "Mert a várható veszteséget a biztosító teljes egészében megtéríti, így az nem terheli a bank tőkéjét.",
+   "Mert a várható veszteséget tartalékképzés (árazás) fedezi, a tőke a nem várt veszteségre szolgál.",
+   "Mert a 99,9%-os VaR a várható veszteséget kétszer tartalmazza: a gyakoriságban és a súlyosságban is.",
+   "Mert a várható veszteséget a bruttó jövedelemből már levonták, így a BIA-val összhangban kell maradni."
+  ],
+  "correct": 1,
+  "explanation": "A tőkekövetelmény a nem várt veszteség fedezete: a várható (átlagos) éves veszteség a normál üzletmenet költsége, amelyet árazással és tartalékkal fedezünk. A szemináriumi példában az EL (kb. 40 M Ft) a milliárdos nagyságrendű VaR-hoz képest elhanyagolható. A biztosítás feltételekkel csökkentheti a tőkét, de nem ezért vonjuk le az EL-t."
+ },
+ {
+  "id": "w06-09",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 2,
+  "question": "A veszteségesemények számának adataiban az átlag nagyobb a szórásnégyzetnél. Melyik gyakorisági eloszlás illik jobban a Poisson helyett?",
+  "options": [
+   "Negatív binomiális eloszlás (binomiális akkor illik, ha az átlag kisebb a szórásnégyzetnél).",
+   "Lognormális eloszlás, mert a veszteségek darabszáma is jobbra ferde eloszlású.",
+   "Binomiális eloszlás (negatív binomiális akkor illik, ha az átlag kisebb a szórásnégyzetnél).",
+   "Továbbra is a Poisson, mert az átlag és a szórásnégyzet eltérése csak mintavételi hiba."
+  ],
+  "correct": 2,
+  "explanation": "A Poisson-eloszlásnál \\(E(N)=\\mathrm{Var}(N)\\). Ha az átlag nagyobb a szórásnégyzetnél, a binomiális eloszlás illik jobban (szórásnégyzete \\(np(1-p)<np\\)); ha kisebb (pl. mert maga \\(\\lambda\\) is bizonytalan), a negatív binomiális. A lognormális eloszlás a súlyosság (kárnagyság) tipikus modellje, nem a darabszámé."
+ },
+ {
+  "id": "w06-10",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 2,
+  "question": "Mi a nyilvános külső veszteségadatok fő torzítása, és hogyan használhatók mégis?",
+  "options": [
+   "Csak a kis veszteségek kerülnek nyilvánosságra, ezért elsősorban a gyakoriság becslésére használjuk őket.",
+   "Más bankok veszteségei függetlenek a mi kockázatunktól, ezért csak a várható veszteség becslésére jók.",
+   "A nyilvános adatok torzítatlanok, de kevés van belőlük, ezért kizárólag szcenárióelemzésben használhatók.",
+   "Csak a nagy veszteségek kerülnek nyilvánosságra, ezért inkább a relatív súlyosság becslésére használjuk őket."
+  ],
+  "correct": 3,
+  "explanation": "A belső adat kevés, különösen a ritka nagy veszteségekre, ezért külső adatokra (konzorciumok, adatszolgáltatók) is szükség van. A nyilvános források torzítottak, mert csak a nagy veszteségek jutnak nyilvánosságra, ezért főleg a relatív súlyosság becslésére jók; a méretkorrekció pl. \\(L_A=L_B\\,(\\text{bevétel}_A/\\text{bevétel}_B)^{0{,}23}\\)."
+ },
+ {
+  "id": "w06-11",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 2,
+  "question": "Miben tér el az alternatív sztenderd módszer (ASA) a sztenderd módszertől (STA)?",
+  "options": [
+   "Minden üzletágban, nem csak a lakossági és a kereskedelmi banki ágban, a hitelállomány 0,035-szörösét súlyozza.",
+   "A lakossági és a kereskedelmi banki üzletágban egységes 18%-os \\(\\beta\\)-súlyt alkalmaz a bruttó jövedelemre.",
+   "A lakossági és a kereskedelmi banki üzletágban a bruttó jövedelem helyett a hitelállomány 0,035-szörösét súlyozza.",
+   "Az STA szerinti tőkét a bank saját veszteségtörténetével korrigálja egy belső veszteség-szorzóval (ILM)."
+  ],
+  "correct": 2,
+  "explanation": "\\(K_{\\text{ASA}}=\\sum_{i\\ne\\text{RB,CB}}\\beta_i\\overline{GI}_i+\\beta_{\\text{RB}}\\,m\\,\\overline{LA}_{\\text{RB}}+\\beta_{\\text{CB}}\\,m\\,\\overline{LA}_{\\text{CB}}\\), \\(m=0{,}035\\): a lakossági (RB, 12%) és kereskedelmi banki (CB, 15%) üzletágban a hitelállomány (LA) helyettesíti a bruttó jövedelmet, a többi üzletág az STA szerint marad. A veszteségtörténettel való korrekció (ILM) az SMA-ra jellemző."
+ },
+ {
+  "id": "w06-12",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 2,
+  "question": "Az SMA-ban a belső veszteség-szorzó \\(ILM=\\ln\\big(e-1+(LC/BIC)^{0{,}8}\\big)\\). Melyik állítás igaz rá?",
+  "options": [
+   "Ha \\(LC=BIC\\), akkor \\(ILM=1\\); az átlagosnál nagyobb veszteségtörténet esetén \\(ILM>1\\).",
+   "Ha \\(LC=BIC\\), akkor \\(ILM=0\\), így egy átlagos veszteségtörténetű bank működési tőkekövetelménye nulla.",
+   "Az ILM a bruttó jövedelem növekedésével nő, a bank veszteségtörténetétől viszont független.",
+   "Átlagnál nagyobb veszteségeknél \\(ILM<1\\), mert a bank ezekre már tartalékot képzett."
+  ],
+  "correct": 0,
+  "explanation": "\\(LC=BIC\\) esetén \\(\\ln(e-1+1)=\\ln e=1\\). Ha \\(LC>BIC\\) (az elmúlt 10 év átlagos vesztesége a mérethez képest nagy), \\(ILM>1\\), és a tőke, \\(BIC\\cdot ILM\\), nő; kisebb veszteségeknél \\(ILM<1\\). Kis banknál (\\(BI<1\\) Mrd EUR), illetve ha a felügyelet így dönt, \\(ILM=1\\)."
+ },
+ {
+  "id": "w06-13",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 2,
+  "question": "Vastag farkú súlyossági eloszlásnál mi okozza jellemzően a szélsőséges éves aggregált működési veszteséget?",
+  "options": [
+   "Sok közepes kár egybeesése, ezért a gyakoriság (\\(\\lambda\\)) a döntő.",
+   "Lényegében egyetlen nagy egyedi kár: \\(P(S>x)\\approx\\lambda\\,P(X>x)\\).",
+   "A veszteségek számának szélső értéke, mert a Poisson-eloszlás vastag farkú.",
+   "A várható veszteség, mert vastag faroknál az EL a 99,9%-os percentilis fölé kerül."
+  ],
+  "correct": 1,
+  "explanation": "Vastag farkú (pl. \\(s=3\\) paraméterű lognormális) súlyosságnál a nagy éves veszteség ritka, nagy egyedi kárból ered, ezért \\(P(S>x)\\approx\\lambda P(X>x)\\) – a szemináriumi példában ebből a 99,9%-os kvantilis kb. 2,6 Mrd Ft, miközben az EL csak kb. 40 M Ft. Ezért érdemes a nagy kárt biztosítással átadni, a gyakori kis károkat tartalékkal és kontrollokkal kezelni."
+ },
+ {
+  "id": "w06-14",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 2,
+  "question": "Miért nehezebb a működési kockázatot számszerűsíteni és kezelni, mint a piaci vagy a hitelkockázatot (Hull)?",
+  "options": [
+   "Mert a működési veszteségek gyakoriak és kicsik, ezért a 99,9%-os percentilis elvileg sem becsülhető belőlük.",
+   "Mert a működési veszteségek mindig az egész bankrendszert egyszerre sújtják, ezért egyáltalán nem diverzifikálhatók.",
+   "Mert a működési kockázatra nem kötelező tőkét tartani, ezért a bankok nem gyűjtenek róla veszteségadatot.",
+   "Mert az üzletvitel velejárója, piaci termékekkel nehezen csökkenthető, és ritka, nagy veszteségek jellemzik."
+  ],
+  "correct": 3,
+  "explanation": "A piaci és a hitelkockázatot a bank tudatosan vállalja, és piaci termékekkel csökkentheti; a működési kockázat az üzletvitel velejárója. Kis valószínűségű, nagy veszteségek jellemzik (mint a biztosítóknál a katasztrófakárt), jellemzően egyetlen bankot sújtva, így kevés a belső adat. Bázel II óta tőkefedezet képzése kötelező."
+ },
+ {
+  "id": "w06-15",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 3,
+  "question": "Üzletági bruttó jövedelmek (md USD): vállalati pénzügyek 5,5; kereskedés és értékesítés 2,8; lakossági banki 25,3; kereskedelmi banki 33; fizetés és elszámolás 0,5; ügynöki szolgáltatás 0,8; vagyonkezelés 14,4; lakossági bróker 22,3. Mekkora a tőkekövetelmény a sztenderd módszerrel (STA)?",
+  "options": [
+   "kb. 15,69 md USD",
+   "kb. 12,79 md USD",
+   "kb. 14,09 md USD",
+   "kb. 18,83 md USD"
+  ],
+  "correct": 2,
+  "explanation": "\\(K_{\\text{STA}}=0{,}18\\cdot(5{,}5+2{,}8+0{,}5)+0{,}15\\cdot(33+0{,}8)+0{,}12\\cdot(25{,}3+14{,}4+22{,}3)=1{,}584+5{,}07+7{,}44\\approx14{,}09\\) md USD. A 15,69 a BIA (\\(0{,}15\\cdot104{,}6\\)), a 12,79 az ASA eredménye (hitelállomány-alapú lakossági és kereskedelmi banki tag), a 18,83 az egységes 18%-os súly."
+ },
+ {
+  "id": "w06-16",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 3,
+  "question": "Egy rendszer meghibásodásainak száma \\(N\\sim\\mathrm{Poisson}(\\lambda=20)\\) évente, egy veszteség nagysága lognormális: \\(\\ln X\\) normális, \\(m=10\\) várható értékkel és \\(s=3\\) szórással (Ft). Mekkora az éves aggregált veszteség várható értéke?",
+  "options": [
+   "kb. 0,44 M Ft",
+   "kb. 39,7 M Ft",
+   "kb. 1,98 M Ft",
+   "kb. 4,68 Mrd Ft"
+  ],
+  "correct": 1,
+  "explanation": "\\(E(X)=e^{m+s^2/2}=e^{10+4{,}5}\\approx1{,}98\\) M Ft, és független \\(N\\), \\(X_i\\) mellett \\(E(S)=\\lambda E(X)=20\\cdot1{,}98\\approx39{,}7\\) M Ft. A 0,44 M Ft a mediánnal (\\(20\\cdot e^{10}\\)), az 1,98 M Ft egyetlen veszteséggel (\\(\\lambda\\) nélkül), a 4,68 Mrd Ft az egyedi veszteség 99,9%-os kvantilisével (\\(20\\cdot234\\) M Ft) számolna."
+ },
+ {
+  "id": "w06-17",
+  "week": 6,
+  "tetel": [
+   13
+  ],
+  "difficulty": 3,
+  "question": "SMA: az üzleti mutató \\(BI=5{,}5\\) Mrd EUR, az elmúlt 10 évben a működési veszteségek 3, 7, 15, 65, 85, 150, 250 és 300 M EUR voltak (a többi évben nem volt veszteség). Mekkora a tőkekövetelmény, ha az ILM-et a képlet szerint számoljuk?",
+  "options": [
+   "kb. 795,0 M EUR",
+   "kb. 996,8 M EUR",
+   "kb. 817,6 M EUR",
+   "kb. 927,6 M EUR"
+  ],
+  "correct": 3,
+  "explanation": "\\(BIC=0{,}12+0{,}15\\cdot(5{,}5-1)=0{,}795\\) Mrd EUR. Az átlagos éves veszteség \\(875/10=87{,}5\\) M EUR, \\(LC=15\\cdot87{,}5=1312{,}5\\) M EUR, \\(LC/BIC=1{,}651\\), \\(ILM=\\ln(e-1+1{,}651^{0{,}8})=1{,}167\\); tőke \\(=795\\cdot1{,}167\\approx927{,}6\\) M EUR. A 795,0 az \\(ILM=1\\) eset, a 996,8 a 8 eseményre (nem 10 évre) osztott átlagból, a 817,6 a hibás \\(BIC=0{,}12\\cdot5{,}5=0{,}66\\) Mrd EUR-ból adódna."
+ }
+]

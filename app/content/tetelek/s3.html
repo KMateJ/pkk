@@ -1,0 +1,162 @@
+<section id="s3" data-title="Részvény- és portfólió-VaR" data-weeks="1–2. hét">
+<h2>3. tétel: Részvény- és portfólió-VaR</h2>
+<p class="lead">Piaci kockázat. Részvény és részvényportfólió kockáztatott értékének számítása, analitikus és historikus módszerekkel.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>Piaci kockázat (BIS-definíció), a VaR-számítás logikája: leképezés → tényezőeloszlás → P/L-eloszlás.</li>
+<li>Részvénypozíció leképezése: lineáris, a kockázati tényező a hozam.</li>
+<li>Egyedi részvény analitikusan (delta-normál): feltevések, VaR és ES százalékban és forintban, lognormális változat, \(\sqrt{T}\).</li>
+<li>Egyedi részvény historikusan: percentilis, ES tört súllyal.</li>
+<li>Portfólió delta-normál: kovarianciamátrix, \(\sigma_p=\sqrt{\mathbf w^{\mathsf T}C\mathbf w}\), diverzifikáció; minimális VaR-ú portfólió.</li>
+<li>Portfólió historikusan: forgatókönyvek a mai pozíciókkal; exponenciális súlyozás, volatilitás-skálázás.</li>
+<li>A modell ellenőrzése: utótesztelés (binomiális és Kupiec-teszt, bázeli zónák), stresszelt VaR.</li>
+<li>Szemináriumi eredmények (MOL, OTP, Richter, 2022–2025) és értelmezésük.</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan képezzük le a részvénypozíciót? Milyen feltevésekkel és képletekkel számol a delta-normál módszer egyedi részvényre?</summary>
+<div class="a">
+<p class="def"><strong>Leképezés.</strong> \(V=n\cdot S\) (\(n\): darabszám), \(\Delta V\approx V\cdot r\): a pozíció értékváltozása a hozam lineáris függvénye, a kockázati tényező a (effektív vagy log)hozam. Külföldi részvénynél a devizaárfolyam is tényező; indexnél a gyakorlatban az indexre képezünk le.</p>
+<p><strong>Feltevések:</strong> a napi hozam normális, független és azonos eloszlású; \(\mu\) és \(\sigma\) a referenciaidőszak (szemináriumon 3 év napi adata) átlaga és szórása; a pozíció a horizonton változatlan.</p>
+<p>\[ \mathrm{VaR}_\%=-\left(\mu+N^{-1}(1-\alpha)\,\sigma\right),\qquad \mathrm{ES}_\%=-\mu+\sigma\,\frac{e^{-Y^2/2}}{\sqrt{2\pi}\,(1-\alpha)},\qquad \mathrm{VaR}_{\mathrm{Ft}}=V\cdot\mathrm{VaR}_\% \]</p>
+<p>\(Y=N^{-1}(\alpha)\); \(\mu\), \(\sigma\): a napi hozam várható értéke és szórása.</p>
+<ul>
+<li><strong>Gyors képlet</strong> (\(\mu=0\)): VaR = szorzó · pozícióméret · szórás. Hull: 10 M USD Microsoft, napi \(\sigma=2\%\): 1 napos 99%-os VaR = 465 300 USD, 10 napos \(\approx\) 1 471 300 USD.</li>
+<li><strong>Lognormális (GBM) változat:</strong> \(S^*=S_0\exp\left[(\mu-\sigma^2/2)T+N^{-1}(1-\alpha)\sigma\sqrt{T}\right]\), \(\mathrm{VaR}=n(S_0-S^*)\); egy napra gyakorlatilag azonos a normálissal.</li>
+<li><strong>Időtáv:</strong> \(\mathrm{VaR}_T=\mathrm{VaR}_1\sqrt{T}\) csak delta-normál módszernél, független napi hozamokra helyes.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan számítjuk a historikus VaR-t és ES-t egyedi részvényre? Mi a módszer feltevése?</summary>
+<div class="a">
+<ol>
+<li>Napi záróárakból (\(n+1\) nap) \(n\) napi hozam; mindegyik kimenet \(1/n\) valószínűségű.</li>
+<li>\(\mathrm{VaR}_\%\) = a hozamok \((1-\alpha)\)-percentilisének ellentettje (szemináriumon PERCENTILIS.KIZÁR, interpolál); forintban \(\times S\) (egy részvény).</li>
+<li>ES: a legrosszabb \(n(1-\alpha)\) megfigyelés átlaga; ha ez nem egész, az utolsó tört súlyt kap. A szemináriumon \(n=748\), \(1\%=7{,}48\) nap:</li>
+</ol>
+<p>\[ \mathrm{ES}=\frac{L_{(1)}+\dots+L_{(7)}+0{,}48\,L_{(8)}}{7{,}48} \]</p>
+<p>(\(L_{(k)}\): a \(k\)-adik legnagyobb veszteség). Hull konvenciója: 500 forgatókönyvből a 99%-os VaR az 5. legrosszabb, az ES a 4 legrosszabb átlaga.</p>
+<ul>
+<li><strong>Feltevés:</strong> eloszlásra nem élünk feltevéssel, de feltesszük, hogy a jövőben csak az történhet, ami a referenciaidőszakban (stacionaritás).</li>
+<li><strong>Előny:</strong> a vastag farok megjelenik. <strong>Hátrány:</strong> adatigényes, a mintában nem szereplő esemény kimarad, magas kvantilisnél kevés megfigyelésen múlik (standard hiba \(\frac{1}{f(x)}\sqrt{q(1-q)/n}\)).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat (1. szeminárium, 3.): Számítsa ki a MOL, az OTP és a Richter 1 napos 99%-os VaR-ját és ES-ét százalékban és forintban historikus és delta-normál módszerrel (effektív hozamok, 2022–2025)!</summary>
+<div class="a">
+<p>Adatok: 748 napi effektív hozam; mai árfolyamok (2025. 09. 08.): MOL 2 880, OTP 29 940, Richter 10 380 Ft. Delta-normál: \(\hat\mu\) és \(\hat\sigma\) a hozamok átlaga és szórása, szorzók 2,326 és 2,665.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>MOL</th><th>OTP</th><th>Richter</th></tr></thead>
+<tbody>
+<tr><td>Historikus VaR (%)</td><td>3,106</td><td>4,264</td><td>3,337</td></tr>
+<tr><td>Historikus VaR (Ft)</td><td>89,5</td><td>1 276,6</td><td>346,4</td></tr>
+<tr><td>Historikus ES (%)</td><td>5,799</td><td>5,354</td><td>4,269</td></tr>
+<tr><td>Historikus ES (Ft)</td><td>167,0</td><td>1 603,0</td><td>443,1</td></tr>
+<tr><td>\(\hat\mu\) / \(\hat\sigma\) (napi, %)</td><td>0,019 / 1,294</td><td>0,179 / 1,574</td><td>0,049 / 1,306</td></tr>
+<tr><td>Delta-normál VaR (%)</td><td>2,993</td><td>3,483</td><td>2,989</td></tr>
+<tr><td>Delta-normál VaR (Ft)</td><td>86,2</td><td>1 042,8</td><td>310,3</td></tr>
+<tr><td>Delta-normál ES (%)</td><td>3,431</td><td>4,017</td><td>3,432</td></tr>
+<tr><td>Delta-normál ES (Ft)</td><td>98,8</td><td>1 202,6</td><td>356,2</td></tr>
+</tbody>
+</table></div>
+<p>Számítási minta (MOL, delta-normál): \(\mathrm{VaR}_\%=-(0{,}00019-2{,}326\cdot 0{,}01294)=2{,}993\%\), forintban \(2880\cdot 2{,}993\%=86{,}2\) Ft.</p>
+<p class="def"><strong>Eredmény.</strong> A historikus VaR mindhárom részvénynél nagyobb a delta-normálnál, az ES-ben még nagyobb a különbség (MOL: 5,80% vs. 3,43%): a vizsgált 3 évben az extrém hozamok gyakoribbak voltak, mint normális eloszlásnál (vastag farok), a normális feltevés alulbecsül.</p>
+<p class="note">A megoldásfájlban a delta-normál ES forintértéke egy korábbi napi árfolyammal (2025. 09. 04.) van szorozva (100,3 / 1 230,3 / 358,0 Ft); a táblázat a mai árfolyammal számolt értéket mutatja.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Vezesse le a részvényportfólió delta-normál VaR-ját! Hogyan jelenik meg a diverzifikáció?</summary>
+<div class="a">
+<p class="def"><strong>Lineáris modell.</strong> \(\Delta P=\sum_i\delta_i\Delta x_i\) (\(\delta_i\): az \(i\)-edik részvénybe fektetett összeg, \(\Delta x_i\): napi hozama). Normális tényezőhozamok lineáris kombinációja normális, ezért a portfólió hozama is normális:</p>
+<p>\[ \sigma_P^2=\sum_i\sum_j\rho_{ij}\delta_i\delta_j\sigma_i\sigma_j=\boldsymbol\delta^{\mathsf T}C\boldsymbol\delta,\qquad \sigma_p=\sqrt{\mathbf w^{\mathsf T}C\mathbf w},\quad \mu_p=\mathbf w^{\mathsf T}\boldsymbol\mu,\qquad \mathrm{VaR}_\%=-\left(\mu_p+N^{-1}(1-\alpha)\sigma_p\right) \]</p>
+<p>\(w_i=V_i/V\): súlyok (effektív hozam portfólión belül additív), \(C\): kovarianciamátrix; \(\mathrm{VaR}_{\mathrm{Ft}}=V\cdot\mathrm{VaR}_\%\). Ez Markowitz portfólióelméletének kiterjesztése.</p>
+<ul>
+<li><strong>Diverzifikáció:</strong> két eszközre \(\sigma_{X+Y}=\sqrt{\sigma_X^2+\sigma_Y^2+2\rho\sigma_X\sigma_Y}\le\sigma_X+\sigma_Y\); az egyedi VaR-ok akkor és csak akkor adódnak össze, ha \(\rho=1\), egyébként a portfólió VaR-ja kisebb.</li>
+<li><strong>Előadás példája</strong> (2012. 09. 11.): 38 MOL, 110 OTP, 27 Richter, súlyok 0,32 / 0,20 / 0,48; napi szórások 2,00% / 2,20% / 1,14%, a portfólióé 1,21%. A 10 napos 99%-os VaR 194 152 Ft (diverzifikáció nélkül 260 206 Ft), ami meghaladja a 150 000 Ft-os limitet: a portfóliót át kell alakítani.</li>
+<li><strong>Minimális VaR-ú portfólió:</strong> \(\min_{\mathbf w}\left[-\mathbf w^{\mathsf T}\boldsymbol\mu+N^{-1}(\alpha)\sqrt{\mathbf w^{\mathsf T}C\mathbf w}\right]\), \(\sum w_i=1\). A megoldás a hatékony határon van (adott szórásnál a nagyobb várható hozam kisebb VaR-t ad), ahol a határ meredeksége \(N^{-1}(\alpha)\); \(\mu=0\) esetén a minimális varianciájú portfólió.</li>
+<li><strong>Felbontás:</strong> komponens VaR \(C_i=\delta_i\,\partial\mathrm{VaR}/\partial\delta_i\), \(\partial\mathrm{VaR}/\partial\delta_i=N^{-1}(\alpha)(C\boldsymbol\delta)_i/\sigma_P\); Euler-tétel: \(\sum_iC_i=\mathrm{VaR}\).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a historikus módszert részvényportfólióra és továbbfejlesztéseit (súlyozás, volatilitás-skálázás)!</summary>
+<div class="a">
+<p class="def"><strong>Alapeljárás.</strong> \(n+1\) nap adatából \(n\) forgatókönyv: az \(i\)-edik forgatókönyvben minden részvény a mai árfolyamról az \(i\)-edik napi hozammal mozdul el (\(v_n\,v_i/v_{i-1}\)), és a <em>mai</em> portfóliót értékeljük újra:</p>
+<p>\[ \Delta V^{(i)}=\sum_jV_j\,r_{j,i}=V\sum_jw_jr_{j,i} \]</p>
+<p>A tényezők együttes eloszlása (a korreláció is) becslés nélkül megjelenik. A VaR a \(\Delta V^{(i)}\) eloszlás \((1-\alpha)\)-percentilisének ellentettje.</p>
+<ul>
+<li><strong>Exponenciális súlyozás</strong> (Boudoukh–Richardson–Whitelaw): \(w_i=\lambda^{n-i}(1-\lambda)/(1-\lambda^n)\), \(i=n\) a legfrissebb. A veszteségeket a legrosszabbtól sorba rendezve kumuláljuk a súlyokat; ahol a kumulált súly eléri \(1-\alpha\)-t, ott a VaR. \(\lambda\to1\): egyenlő súlyok; szeminárium \(\lambda=0{,}98\), Hull 0,995. Hátrány: kisebb hatásos mintaméret.</li>
+<li><strong>Volatilitás-skálázás</strong> (Hull–White): a múltbeli változást a mai és az akkori becsült (pl. EWMA) volatilitás arányával skálázzuk: \(v_n\left[v_{i-1}+(v_i-v_{i-1})\sigma_{n+1}/\sigma_i\right]/v_{i-1}\); így a VaR a mintában előforduló legnagyobb veszteségnél is nagyobb lehet.</li>
+<li><strong>Feltevés:</strong> a referenciaidőszak eloszlása stacionárius, jó előrejelzése a következő napnak; \(T\) napos VaR-hoz \(T\) napos hozamok (vagy bootstrap) kellenek.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat (2. szeminárium, 1.): A portfólió mindhárom részvényből (MOL, OTP, Richter) 1000 darabot tartalmaz. Számítsa ki az 1 napos 99%-os VaR-t historikusan, exponenciális súlyozással (\(\lambda=0{,}98\)) és delta-normál módszerrel! Melyik a minimális VaR-ú portfólió?</summary>
+<div class="a">
+<p>Portfólióérték: \(1000\cdot(2880+29\,940+10\,380)=43{,}2\) M Ft; súlyok: MOL 6,67%, OTP 69,31%, Richter 24,03%.</p>
+<ol>
+<li><strong>Historikus:</strong> 748 forgatókönyv, \(V^{(i)}=\sum_jV_j(1+r_{j,i})\); az 1%-os percentilis 41 670 Ft (egy-egy darabra, mai érték 43 200) \(\Rightarrow\mathrm{VaR}=3{,}54\%\), azaz kb. 1,53 M Ft.</li>
+<li><strong>Súlyozott historikus:</strong> \(w_1=0{,}98^0\cdot 0{,}02/(1-0{,}98^{748})\approx 0{,}02\) a legfrissebb napra; a kumulált súly a 42 232 Ft-os értéknél éri el az 1%-ot \(\Rightarrow\mathrm{VaR}=2{,}24\%\) (kb. 0,97 M Ft): az utóbbi időszak nyugodtabb volt.</li>
+<li><strong>Delta-normál:</strong> napi szórások 1,294% / 1,574% / 1,306%, korrelációk MOL–OTP 0,29, MOL–Richter 0,35, OTP–Richter 0,21; \(\sigma_p=1{,}232\%\), \(\mu_p=0{,}137\%\); \(\mathrm{VaR}_\%=-(0{,}00137-2{,}326\cdot 0{,}01232)=2{,}73\%\) (kb. 1,18 M Ft).</li>
+<li><strong>Minimális VaR</strong> (saját számítás Solverrel a szemináriumi becslésekből, rövidre eladás megengedve): MOL 35,2%, OTP 26,5%, Richter 38,4%, VaR = 2,24% (\(\sigma_p=0{,}995\%\), \(\mu_p=0{,}073\%\)). A minimális varianciájú portfólió (36,8 / 24,1 / 39,1%) szórása csak alig kisebb, de várható hozama kisebb (0,069%).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> Historikus 3,54% \(\gt\) delta-normál 2,73% \(\gt\) súlyozott 2,24%. A jelenlegi portfólió az OTP-re koncentrál (69%), a diverzifikáltabb minimális VaR-ú portfólió VaR-ja kb. 2,24%. Mivel \(\mu\gt 0\), a minimális VaR-ú portfólió a hatékony határon, a minimális varianciájú portfólió felett van.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan teszteljük vissza a VaR-modellt? Mi a stresszelt VaR?</summary>
+<div class="a">
+<p class="def"><strong>Utótesztelés.</strong> Megszámoljuk, hány napon volt a tényleges veszteség nagyobb az előző napra számított VaR-nál (túllépés). Helyes modellnél a túllépés valószínűsége naponta \(p=1-\alpha\), így \(n\) nap alatt a túllépések \(K\) száma \(\mathrm{Bin}(n,p)\); \(m\): a megfigyelt túllépések száma.</p>
+<ul>
+<li><strong>Egyoldalú (binomiális) teszt:</strong> \(P(K\ge m)=\sum_{k=m}^{n}\binom{n}{k}p^k(1-p)^{n-k}\); ha 5% alatti, a modellt (alulbecslés miatt) elvetjük.</li>
+<li><strong>Kupiec-teszt</strong> (kétoldalú likelihood-hányados próba): \[ LR=-2\ln\left[(1-p)^{n-m}p^m\right]+2\ln\left[(1-m/n)^{n-m}(m/n)^m\right]\sim\chi^2_1 \] a számláló a feltételezett \(p\)-vel, a nevező a megfigyelt aránnyal (\(m/n\)) számolt likelihood; elvetés, ha \(LR\gt 3{,}84\).</li>
+<li><strong>Bázeli zónák</strong> (1 napos 99%-os VaR, 250 nap, várható 2,5 túllépés): zöld 0–4 (\(k=3\)), sárga 5–9 (\(k\) 4-ig nő), piros 10+ (modell-újrakalibrálás). Halmozódás esetén a napi veszteségek nem függetlenek.</li>
+</ul>
+<p><strong>Stresszelt VaR (Bázel II.5):</strong> a jelenlegi portfólióra különösen stresszes 250 napos (12 hónapos) időszak adataiból számolt VaR. Oka, hogy a 2003–2006-os nyugodt időszak adataiból számolt VaR-ok túl alacsonyak voltak, és a válság kitörése után is azok maradtak. Az sVaR legalább akkora, mint a VaR, kevesebb túllépést ad, nem utótesztelhető.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat (2. szeminárium, 2.): A bank a Richter árfolyamát GBM-nek tekintve minden nap az előző egy év adataiból becsülte a másnapi loghozam paramétereit, és 99%-os 1 napos VaR-t számolt. Értékelje az utótesztet, és határozza meg a stresszelt VaR-t!</summary>
+<div class="a">
+<ol>
+<li>Minden napra: \(\hat\mu\), \(\hat\sigma\) az előző 250 napi loghozamból; a VaR-küszöb (loghozamban) \(\hat\mu+N^{-1}(0{,}01)\hat\sigma\), százalékos veszteségként \(\mathrm{VaR}_\%=1-\exp\left(\hat\mu+N^{-1}(0{,}01)\hat\sigma\right)\).</li>
+<li>Túllépés, ha a másnapi tényleges loghozam a küszöb alatt van: \(n=751\) nap, \(m=10\) túllépés (1,33%; várható \(751\cdot 1\%=7{,}5\)).</li>
+<li>Binomiális teszt: \(P(K\ge 10)=0{,}224\gt 5\%\Rightarrow\) nem vetjük el.</li>
+<li>Kupiec-teszt: \(LR=0{,}755\lt 3{,}84\Rightarrow\) nem vetjük el.</li>
+<li>Stresszelt VaR: a teljes (2005 óta meglévő) idősor minden 250 napos ablakára számolt VaR közül a legnagyobb – a 2009. 09. 11-én végződő, a 2008–2009-es válságot tartalmazó ablakból: a küszöb \(-7{,}27\%\) loghozam. A 751 nap legrosszabb napi loghozama \(-6{,}21\%\) (2022. 12. 27.), így ezt a küszöböt egyszer sem lépte túl az árfolyam.</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> A GBM-alapú VaR-modell a vizsgált 3 évben elfogadható (10 túllépés, mindkét teszt elfogad), bár a túllépések aránya kissé a várt felett van. A stresszelt VaR (7,27%) kb. 2,4-szerese a mostani kb. 3%-os VaR-nak, túllépés nélkül.</p>
+<p class="note">A megoldásfájl 1 stresszelt VaR-kiütést mutat, de ez abból adódik, hogy az utolsó nap hozamát egy üres cellával (0) veti össze; valódi túllépés nincs.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Miért nagyobb a historikus VaR a delta-normálnál?</strong> Vastag farok: a megfigyelt extrém hozamok gyakoribbak, mint normális eloszlásnál.</li>
+<li><strong>Effektív vagy loghozam a portfólió-VaR-hoz?</strong> Effektív, mert az portfólión belül additív (súlyozott átlag); a loghozam időben additív.</li>
+<li><strong>Mikor adódnak össze az egyedi VaR-ok?</strong> Csak tökéletes pozitív korrelációnál; egyébként a portfólió VaR-ja kisebb.</li>
+<li><strong>Átváltható-e a historikus 1 napos VaR 10 naposra \(\sqrt{10}\)-zel?</strong> Csak közelítésként; korrekten 10 napos hozamokkal (vagy bootstrap-pel) kell számolni.</li>
+<li><strong>Mit jelent, ha nagyon kevés a túllépés?</strong> A VaR túlbecsült (feleslegesen sok tőke); ezt a \(P(K\le m)\) vagy a kétoldalú Kupiec-teszt mutatja ki.</li>
+<li><strong>Mit tesztel a hipotetikus és mit a tényleges P/L?</strong> A VaR változatlan portfóliót feltételez, ezért elméletileg a változatlan összetételű portfólió hipotetikus P/L-je a helyes; a szabályozó mindkettőt látni akarja.</li>
+<li><strong>Miért nem utótesztelhető a stresszelt VaR?</strong> Mert nem a következő nap eloszlását, hanem egy múltbeli stresszidőszakét írja le.</li>
+</ul>
+</div>
+</details>
+</section>

@@ -1,0 +1,166 @@
+<section id="s6" data-title="Piaci tőke: részvény, kötvény" data-weeks="5. hét">
+<h2>6. tétel: Piaci tőke: részvény, kötvény</h2>
+<p class="lead">A piaci kockázatok tőkekövetelményének számítása részvények és kötvények esetén.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>Keret: tőkemegfelelés, kereskedési könyv, a piaci kockázati tőkekövetelmény elemei, \(\mathrm{RWA}_{\text{piaci}}=12{,}5\cdot K\); a két módszer (sztenderd, belső modell).</li>
+<li>A sztenderd módszer lépései: lebontás, nettósítás, súlyozás; általános és egyedi pozíciókockázat; az eszközosztályok között nincs diverzifikáció.</li>
+<li>Részvények: általános kockázat a nettó, egyedi kockázat a bruttó pozíció 8%-a (előadási OTP-példa).</li>
+<li>Kötvények: egyedi kockázat 0–8%; általános kamatkockázat lejárati és futamidő-alapú módszerrel – a súlyozott pozíció levezetése a módosított átlagidőből, a kiegyenlítés szabályai.</li>
+<li>Belső modell: 10 napos 99%-os VaR, \(\sqrt{10}\)-skálázás, 60 napos átlag × szorzó, stresszelt VaR; visszamérés és a szorzó.</li>
+<li>Kitekintés: az FRTB hatása részvényre és kötvényre (97,5%-os stresszelt ES, likviditási horizont, SBM + DRC).</li>
+<li>Szemináriumi feladatok: Richter-pozíció háromféle tőkekövetelménye; hétkötvényes portfólió a futamidő-alapú módszerrel (\(K\approx 18{,}07\) M Ft).</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen keretben számítjuk a piaci kockázat tőkekövetelményét? Milyen elemekből áll, és milyen módszerek választhatók?</summary>
+<div class="a">
+<p class="def"><strong>Alapelv.</strong> A szavatoló tőkének a hitel-, a piaci és a működési kockázat együttes követelményét kell fedeznie. A piaci kockázatra (a kereskedési könyv tételeire) a tőkekövetelményt közvetlenül számoljuk, és 12,5-del szorozva RWA-egyenértékké alakítjuk:</p>
+<p>\[ \text{Szavatoló tőke}\ \ge\ 8\%\cdot\big(\mathrm{RWA}_{\text{hitel}}+12{,}5\cdot K_{\text{piaci}}+12{,}5\cdot K_{\text{működési}}\big),\qquad 12{,}5=\frac{1}{0{,}08} \]</p>
+<ul>
+<li><strong>Kereskedési könyv:</strong> kereskedési szándékkal tartott pozíciók (30 napon belüli nyereségszerzés vagy ügyfélkiszolgálás), napi valós értékeléssel. A lejáratig tartott tételek a banki könyvbe kerülnek, és hitelkockázati tőkét kapnak.</li>
+<li><strong>Pozíciókockázat:</strong> <em>általános</em> – a piac egészének mozgása (részvénypiac, hozamgörbe, devizaárfolyam, áruár); <em>egyedi</em> – a kibocsátóhoz kötött ármozgás, ezért csak részvénynél és hitelviszonyt megtestesítő papírnál van. Emellett opciós (gamma, vega), partner-, CVA- és nagykockázati követelmény.</li>
+<li><strong>Sztenderd módszer:</strong> jogszabályban rögzített súlyok és számítási szabályok, eszközosztályonként.</li>
+<li><strong>Belső modell:</strong> VaR-alapú (10 nap, 99%, szorzó; Bázel II.5-től stresszelt VaR is), felügyeleti engedéllyel, akár egyetlen kockázati faktorra; az előadás szerint a magyar gyakorlatban nem alkalmazzák, mert nem éri meg.</li>
+<li><strong>Generációk:</strong> 1996-os kiegészítés (VaR + egyedi kockázati többlet) → Bázel II.5 (stresszelt VaR, IRC, CRM) → FRTB (CRR3; a piaci kockázati rész 2030-tól).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a sztenderd módszer lépéseit és a részvénypozíciók tőkekövetelményét! Miért a nettó pozíció az általános és a bruttó az egyedi kockázat alapja?</summary>
+<div class="a">
+<p class="def"><strong>Lépések.</strong> (1) <em>Lebontás</em>: minden pozíciót alaptermék-pozíciókra bontunk (kötvény → pénzáramok, határidős ügylet → alaptermék + fiktív kötvény, opció → delta-egyenérték). (2) <em>Nettósítás</em>: ugyanabban az instrumentumban (pl. ugyanabban a részvényben) a long és short pozíciókat összevonjuk. (3) <em>Súlyozás</em>: a nettó, illetve bruttó pozíciókat a felügyeleti súllyal szorozzuk. Az eszközosztályok követelményei összeadódnak, korrelációt, diverzifikációt a módszer nem ismer el.</p>
+<p>Részvényekre, ahol \(L_j\), illetve \(S_j\) a \(j\)-edik részvény (kibocsátó) nettósított long, illetve short pozíciójának piaci értéke:</p>
+<p>\[ K_{\text{ált}}=8\%\cdot\Big|\sum_j L_j-\sum_j S_j\Big|,\qquad K_{\text{egyedi}}=8\%\cdot\Big(\sum_j L_j+\sum_j S_j\Big) \]</p>
+<ul>
+<li><strong>Általános kockázat – nettó:</strong> a piac egészének elmozdulása a long és a short pozíciókat ellentétesen érinti, így ezek hatása kioltja egymást (pl. long OTP és short Richter pozíció piaci kockázata).</li>
+<li><strong>Egyedi kockázat – bruttó:</strong> különböző kibocsátók egyedi ármozgásai nem oltják ki egymást (a long OTP és a short Richter egyedi kockázata összeadódik), ezért a kibocsátónkénti nettó pozíciók abszolút értéke számít. Egyetlen részvénynél a bruttó és a nettó pozíció egybeesik.</li>
+<li><strong>Korlátok:</strong> minden részvény ugyanazt a súlyt kapja, függetlenül a volatilitásától; az eszközosztályok között nincs diverzifikáció; a módszer kevéssé kockázatérzékeny – ezt kívánja javítani az FRTB.</li>
+</ul>
+<p><strong>Előadási példa:</strong> 100 db OTP, 1 855 000 Ft: általános 148 400 Ft + egyedi 148 400 Ft = 296 800 Ft.</p>
+<p class="note">Tipp: a bruttó pozíciót a részvényenként már nettósított pozíciókból képezzük; ugyanannak a részvénynek a long és short tételei nem adódnak össze.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan számítjuk a kötvények tőkekövetelményét? Vezesse le a futamidő-alapú módszer súlyozott pozícióját, és ismertesse a kiegyenlítés szabályait!</summary>
+<div class="a">
+<p class="def"><strong>Egyedi kockázat:</strong> a kibocsátó hitelminőségétől függően a pozíció 0–8%-a (állampapír: 0%). <strong>Általános kamatkockázat:</strong> a hozamgörbe elmozdulásának hatása, két választható módszerrel (lejárati vagy futamidő-alapú), devizánként külön számolva.</p>
+<p><strong>A súlyozott pozíció levezetése.</strong> A kötvényár elsőrendű (átlagidő-alapú) közelítése a hozamváltozásra:</p>
+<p>\[ \Delta P\approx -D^{*}\,P\,\Delta y,\qquad D^{*}=\frac{D}{1+y}\qquad\Rightarrow\qquad \text{súlyozott pozíció}=P\cdot D^{*}\cdot\Delta y_{\text{zóna}} \]</p>
+<p>\(P\): a pozíció piaci értéke; \(D\): átlagidő (duration); \(D^*\): módosított átlagidő; \(y\): a kötvény hozama (IRR); \(\Delta y_{\text{zóna}}\): a felügyelet által feltételezett hozamváltozás. A súlyozott pozíció tehát a feltételezett hozamsokk okozta árfolyamhatás.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Zóna</th><th>Módosított átlagidő</th><th>Feltételezett hozamváltozás</th></tr></thead>
+<tbody>
+<tr><td>1.</td><td>legfeljebb 1 év</td><td>1,0 százalékpont</td></tr>
+<tr><td>2.</td><td>1–3,6 év</td><td>0,85 százalékpont</td></tr>
+<tr><td>3.</td><td>3,6 év felett</td><td>0,7 százalékpont</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Kiegyenlítés</strong> (kiegyenlített = a súlyozott long és short közül a kisebbik): először zónán belül, majd a szomszédos zónák (1–2., 2–3.) maradékai között, végül az 1. és a 3. zóna között; ami ezután marad, nyitott pozíció.</p>
+<p>\[ K_{\text{ált}}=2\%\cdot\sum_{z}\text{kiegy.}_{z}+40\%\cdot\big(\text{kiegy.}_{1\text{--}2}+\text{kiegy.}_{2\text{--}3}\big)+150\%\cdot\text{kiegy.}_{1\text{--}3}+100\%\cdot\text{maradék} \]</p>
+<p>A kiegyenlített pozíció csak a hozamgörbe alakjának változására érzékeny (párhuzamos eltolódásnál a long és a short hatása kioltja egymást), ezért kis súlyt kap; minél távolabbi zónák között történik a kiegyenlítés, annál nagyobb a súly.</p>
+<p><strong>Lejárati módszer:</strong> a pozíciók a hátralévő lejárat szerint sávokba kerülnek (3 zónában), sávonkénti kockázati súllyal; a kiegyenlítés súlyai: sávon belül 10%, zónán belül 40% (1. zóna), 30% (2.), 30% (3.), szomszédos zónák között 40%, az 1. és 3. zóna között 150%, a maradék 100%. Előadási példa: a 2026/D állampapír csak long pénzáramokat ad, így általános kamatkockázata (18 398 Ft) teljes egészében nyitott maradék; egyedi kockázata 0.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a belső modellen alapuló tőkekövetelményt! Milyen feltevésekre épül, mi a szorzó és a stresszelt VaR szerepe?</summary>
+<div class="a">
+<p>\[ K_t=\max\big(\mathrm{VaR}_{t-1};\ m_c\cdot\overline{\mathrm{VaR}}_{60}\big)+\max\big(\mathrm{sVaR}_{t-1};\ m_s\cdot\overline{\mathrm{sVaR}}_{60}\big) \]</p>
+<ul>
+<li>\(\mathrm{VaR}_{t-1}\): az előző napi 10 napos, 99%-os VaR; \(\overline{\mathrm{VaR}}_{60}\): az utolsó 60 kereskedési nap VaR-jainak átlaga; \(\mathrm{sVaR}\): ugyanez stresszidőszakra kalibrálva; \(m_c, m_s\ge 3\): felügyeleti szorzók. Az 1996-os változatban csak az első tag szerepelt, plusz egyedi kockázati többlet (SRC).</li>
+<li><strong>Időskálázás:</strong> \(\mathrm{VaR}_{10}=\sqrt{10}\cdot\mathrm{VaR}_1\) – független, azonos eloszlású napi hozamokat feltételez. Szokásosan a \(\max\) második argumentuma a nagyobb, így \(m_c=3\) mellett a tőke kb. \(3\sqrt{10}\approx 9{,}5\)-szerese az átlagos 1 napos VaR-nak.</li>
+<li><strong>A VaR-modell</strong> (pl. egy részvényre delta-normál módszerrel, loghozamokból): \(\mathrm{VaR}_1=-\big(\hat\mu+N^{-1}(0{,}01)\,\hat\sigma\big)\cdot P\), ahol \(\hat\mu\), \(\hat\sigma\) az utolsó 250 napi loghozam átlaga és szórása, \(P\) a pozíció értéke. Feltevés: normális, időben stabil hozameloszlás. Kötvénynél a VaR átlagidőből vagy pénzáram-leképezésből (cash-flow mapping) számolható.</li>
+<li><strong>Stresszelt VaR</strong> (Bázel II.5): egy folytonos 12 hónapos (250 napos) stresszidőszak adataira kalibrált VaR; azt az időszakot kell választani, amely a bank <em>aktuális</em> portfóliójára a legkedvezőtlenebb. Oka: a válság előtti nyugodt időszak adataiból számolt VaR túl alacsony volt. A tőkét legalább megduplázta.</li>
+<li><strong>Visszamérés és szorzó:</strong> az 1 napos 99%-os VaR-t az utolsó 250 nap tényleges eredményével vetik össze (helyes modellnél várhatóan 2,5 túllépés). 0–4 túllépés: \(m_c=3\); 5, 6, 7, 8, 9 túllépés: 3,4; 3,5; 3,65; 3,75; 3,85; 10 vagy több: Hull szerint 4, az előadás szerint a modellt újra kell kalibrálni.</li>
+</ul>
+<p class="note">Tipp: a szorzót az előadás „büntetőszorzónak” nevezi: óvatossági ráhagyás a modell hibáira (vastag szél, \(\sqrt{10}\)-szabály). A stresszelt VaR miatt egyetlen részvényre a belső modell a sztenderd tőke többszörösét adhatja (lásd a Richter-feladatot).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan változtatja meg az FRTB a részvények és kötvények tőkekövetelményét?</summary>
+<div class="a">
+<ul>
+<li><strong>Belső modell:</strong> a 99%-os VaR helyett 97,5%-os <em>stresszelt</em> expected shortfall (a stresszidőszakot 2007-ig visszamenőleg kell keresni), átfedő 10 napos változásokból, likviditási horizonttal (pl. nagy kapitalizációjú részvényár 10 nap, befektetési minősítésű vállalati hitelfelár 40 nap, egyéb hitelfelár 120 nap); szorzó \(m_c\ge 1{,}5\); engedély kereskedési deszkenként.</li>
+<li>Normális eloszlásnál (\(\varphi\): a standard normális sűrűségfüggvény):
+\[ \mathrm{ES}_c=-\mu+\sigma\,\frac{\varphi\big(N^{-1}(c)\big)}{1-c},\qquad c=97{,}5\%:\ \ \frac{\varphi(1{,}96)}{0{,}025}=2{,}338 \]
+ez alig több, mint a 99%-os VaR 2,326-os szorzója; vastag szélű eloszlásnál viszont az ES jóval nagyobb.</li>
+<li><strong>Sztenderd módszer (SBM + DRC + RRAO):</strong> részvénynél a delta-érzékenység × részvénykockázati súly (EQU); kötvénynél külön általános kamatláb- (GIRR) és hitelfelár-kockázat (CSR); a hirtelen csődre (DRC) a részvény és a kötvény is csődkori kitettséget (JTD) ad (LGD: részvény 100%, elsőbbségi követelés 75%, alárendelt 100%), minősítéstől függő súllyal.</li>
+<li><strong>Előadási példa</strong> (OTP-részvény, 2026/D kötvény, EUR-pozíciók): részvény 1 855 000 × 70% = 1 298 500, DRC 1 855 000 × 15% = 278 250, GIRR 19 365, CSR 10 206, deviza 474 Ft → összesen 1 606 795 Ft a jelenlegi 315 198 Ft helyett.</li>
+<li><strong>Egyszerűsített sztenderd módszer</strong> (CRR3, kis kereskedési könyv): \(1{,}3\,K_{\text{kamat}}+3{,}5\,K_{\text{részvény}}+1{,}2\,K_{\text{deviza}}+1{,}9\,K_{\text{áru}}\), a jelenlegi követelményekből.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: 1500 db Richter-részvény (záróár 12 200 Ft, 2026.10.08.) – sztenderd, VaR + stresszelt VaR, illetve ES alapú tőkekövetelmény</summary>
+<div class="a">
+<p><strong>Adatok</strong> (5. szeminárium, 1. feladat): pozíció \(1500\cdot 12\,200=18\,300\,000\) Ft; napi záróárak 2005-től; az utolsó 250 napban a tényleges hozam 2-szer lépte túl az előző napi 99%-os VaR-t; \(m_c=m_s=3\), az FRTB-számításban \(m_c=1{,}5\).</p>
+<ol>
+<li><strong>Sztenderd módszer:</strong> általános 8% × 18,3 M = 1 464 000 Ft; egyedi 8% × 18,3 M = 1 464 000 Ft (egyetlen long pozíció: bruttó = nettó); együtt 2 928 000 Ft, a pozíció 16%-a.</li>
+<li><strong>VaR (delta-normál, utolsó 250 nap):</strong> \(\mathrm{VaR}_1=-(\hat\mu-2{,}326\,\hat\sigma)=3{,}040\%\); 10 napra \(\times\sqrt{10}\): 9,614% (1 759 310 Ft). Az utolsó 60 nap 10 napos VaR-jainak átlaga 9,887%.</li>
+<li><strong>Stresszidőszak:</strong> 2008.10.01.–2009.10.02., a 2008-as válság (Lehman-csőd) utáni év – a minta legvolatilisebb szakasza, egy long részvénypozícióra a legkedvezőtlenebb. \(\mathrm{sVaR}_1=7{,}147\%\), 10 napra 22,60% (4 135 749 Ft). Rögzített ablak, ezért a 60 napos átlag is 22,60%.</li>
+<li><strong>Szorzó:</strong> 2 túllépés → zöld zóna, \(m_c=3\).</li>
+<li><strong>Belső modelles tőke:</strong> \(\max(9{,}614\%;\ 3\cdot 9{,}887\%)+\max(22{,}60\%;\ 3\cdot 22{,}60\%)=29{,}66\%+67{,}80\%=97{,}46\%\) → 17 835 093 Ft.</li>
+<li><strong>ES (97,5%, normális eloszlás):</strong> \(\mathrm{ES}_1=-(\hat\mu-2{,}338\,\hat\sigma)=3{,}055\%\); a stresszelt 1 napos ES 7,182%, 10 napos 22,71%, 60 napos átlaga 22,88% → \(\max(22{,}71\%;\ 1{,}5\cdot 22{,}88\%)=34{,}32\%\) → 6 279 980 Ft.</li>
+<li><strong>A teljes FRTB-számításhoz még kell:</strong> likviditási horizont (nagy kapitalizációjú részvény: 10 nap, így itt nincs kaszkád-korrekció), átfedő 10 napos hozamok, deszk szintű súlyozott ES (WES), a nem modellezhető faktorok pótléka (NMC), DRC (a részvény JTD-je, LGD 100%), deszkenkénti visszamérés és P&amp;L-hozzárendelési teszt.</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> Sztenderd 2,93 M Ft (16%), VaR + sVaR alapú belső modell 17,84 M Ft (97,5%), FRTB-szerű stresszelt ES 6,28 M Ft (34,3%). Egyetlen részvényre a belső modell – főleg a stresszelt VaR háromszorosa miatt – a sztenderd tőke hatszorosát adja.</p>
+<p class="note">A szemináriumi Excel a sztenderd módszernél a 8%-os tételt (1 464 000 Ft) mutatja; az általános és az egyedi követelmény együtt 2 928 000 Ft.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: hét HUF-kötvénypozíció általános kamatkockázati tőkekövetelménye a futamidő-alapú módszerrel</summary>
+<div class="a">
+<p><strong>Adatok</strong> (5. szeminárium, 3. feladat; a két fiktív kötvény határidős ügyletek lebontásából ered):</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Pozíció</th><th>Érték (Ft)</th><th>IRR</th><th>D</th><th>D*</th><th>Irány</th><th>Zóna</th><th>Súlyozott (ezer Ft)</th></tr></thead>
+<tbody>
+<tr><td>Kötvény1</td><td>250 000 000</td><td>0,50%</td><td>0,40</td><td>0,398</td><td>long</td><td>1.</td><td>995,0</td></tr>
+<tr><td>Kötvény2</td><td>359 000 000</td><td>3,00%</td><td>9,34</td><td>9,068</td><td>long</td><td>3.</td><td>22 787,8</td></tr>
+<tr><td>Kötvény3</td><td>75 000 000</td><td>0,60%</td><td>0,75</td><td>0,746</td><td>short</td><td>1.</td><td>559,1</td></tr>
+<tr><td>Fiktív kötvény</td><td>153 000 000</td><td>1,20%</td><td>1,50</td><td>1,482</td><td>long</td><td>2.</td><td>1 927,6</td></tr>
+<tr><td>Fiktív kötvény</td><td>95 000 000</td><td>1,50%</td><td>2,40</td><td>2,365</td><td>short</td><td>2.</td><td>1 909,4</td></tr>
+<tr><td>Kötvény4</td><td>134 500 000</td><td>2,20%</td><td>5,30</td><td>5,186</td><td>short</td><td>3.</td><td>4 882,5</td></tr>
+<tr><td>Kötvény5</td><td>53 628 000</td><td>0,60%</td><td>0,85</td><td>0,845</td><td>short</td><td>1.</td><td>453,1</td></tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li><strong>Súlyozás:</strong> \(D^*=D/(1+\mathrm{IRR})\), a zóna \(D^*\) szerint; súlyozott pozíció = érték · \(D^*\) · \(\Delta y\) (1,0 / 0,85 / 0,7 százalékpont). Pl. Kötvény2: \(359\ \text{M}\cdot 9{,}068\cdot 0{,}007=22{,}79\) M Ft.</li>
+<li><strong>Zónán belül</strong> (ezer Ft): 1. zóna long 995,0 – short 1 012,3 → kiegyenlített 995,0, maradék short 17,2; 2. zóna long 1 927,6 – short 1 909,4 → kiegyenlített 1 909,4, maradék long 18,3; 3. zóna long 22 787,8 – short 4 882,5 → kiegyenlített 4 882,5, maradék long 17 905,3. Összesen 7 786,9 × 2% = 155,7.</li>
+<li><strong>Zónák között:</strong> az 1. zóna short (17,2) és a 2. zóna long (18,3) maradéka → kiegyenlített 17,2 × 40% = 6,9. A 2. és 3. zóna maradéka is long, az 1. zónában pedig nem maradt pozíció, így további kiegyenlítés nincs.</li>
+<li><strong>Nyitott maradék:</strong> 1,0 (2. zóna) + 17 905,3 (3. zóna) = 17 906,3 × 100%.</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(K=155{,}7+6{,}9+17\,906{,}3\approx 18\,069\) ezer Ft, azaz kb. 18,07 millió Ft. A követelményt szinte teljesen a 3. zóna fedezetlen long pozíciója (a 9,34 éves átlagidejű Kötvény2) adja: ami ott kiegyenlítetlen, 100%-os súlyt kap, a kiegyenlített rész csak 2%-ot.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Miért 12,5 a szorzó az RWA-ban?</strong> \(12{,}5=1/0{,}08\): így a közvetlenül számolt piaci tőkekövetelmény az RWA-egyenérték 8%-a, és összeadható a hitelkockázati RWA-val.</li>
+<li><strong>Mit nem ismer el a sztenderd módszer?</strong> A diverzifikációt az eszközosztályok között és a volatilitáskülönbségeket (minden részvény 8%-ot kap); a belső modell ezeket figyelembe veszi.</li>
+<li><strong>Miért kap a kiegyenlített kötvénypozíció kis súlyt?</strong> Mert a long és a short pozíció a hozamgörbe párhuzamos eltolódására ellentétesen reagál; csak a görbe alakjának változása (pl. a zónán belüli eltérő hozammozgás) okoz veszteséget.</li>
+<li><strong>Mi a különbség a lejárati és a futamidő-alapú módszer között?</strong> A lejárati módszer a hátralévő lejárat szerinti sávokba sorol, sávsúlyokkal és sávon belüli 10%-os kiegyenlítéssel; a futamidő-alapú a módosított átlagidőből közvetlenül számolja a hozamsokk árfolyamhatását, és zónán belül 2%-os kiegyenlítési súlyt alkalmaz.</li>
+<li><strong>Hány túllépésnél nő a szorzó?</strong> 5 túllépéstől (250 napból): 3,4; 3,5; 3,65; 3,75; 3,85; 10-től 4 (Hull). Helyes 99%-os modellnél a várható túllépésszám 2,5.</li>
+<li><strong>Mi az IRC, és miért vezették be?</strong> Incremental risk charge: a kereskedési könyvi hitelérzékeny termékekre (pl. vállalati kötvény) 1 éves, 99,9%-os VaR nemteljesítésre és minősítésváltozásra, pozíciónkénti likviditási horizonttal (legalább 3 hónap) – hogy a kötvényt ne érje meg pusztán a kisebb tőke miatt a kereskedési könyvben tartani.</li>
+<li><strong>Hogyan választjuk ki a stresszidőszakot?</strong> Folytonos 12 hónap, amely a jelenlegi portfólióra a legnagyobb VaR-t adja; a gyakorlatban jellemzően a 2008–2009-es válság időszaka.</li>
+<li><strong>Miért nem alkalmazzák Magyarországon a belső modellt?</strong> A szorzók (3 + 3) és a stresszelt VaR miatt a tőke a sztenderdnek többszöröse lehet (Richter: 17,8 M Ft a 2,9 M Ft helyett) – az előadás szerint nem éri meg.</li>
+</ul>
+</div>
+</details>
+</section>

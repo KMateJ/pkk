@@ -1,0 +1,127 @@
+<section id="s10" data-title="Merton-modell, PD" data-weeks="7–8. hét">
+<h2>10. tétel: Merton-modell, PD</h2>
+<p class="lead">Hitelkockázat. PD meghatározás, strukturált modellek, Merton modell.</p>
+
+<details class="q" open>
+<summary>A tétel bemutatásának vázlata</summary>
+<div class="a">
+<ol>
+<li>A PD meghatározásának három útja (historikus/minősítés, felárak, strukturális modellek) és összevetésük.</li>
+<li>A strukturális modellek alapgondolata: a nemfizetés a vállalati eszközérték alakulásából következik.</li>
+<li>Merton-modell: kifizetések lejáratkor, részvény = vételi opció, hitel = PV(D) − eladási opció; BSM-értékelés.</li>
+<li>A feltevések és kritikájuk.</li>
+<li>A csődvalószínűség levezetése: valós világ (DD, EDF) és kockázatsemleges világ (\(N(-d_2)\)); hitelfelár.</li>
+<li>Kalibráció: két egyenlet (BSM + Itô-lemma), numerikus megoldás; a KMV-modell gyakorlati elemei.</li>
+<li>Feladat: Hull-példa (\(A_0=12{,}40\), \(\sigma_A=21{,}23\%\), PD = 12,7%); folytonos és diszkrét hozam.</li>
+</ol>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen módszerekkel határozható meg a csődvalószínűség? Hasonlítsa össze őket!</summary>
+<div class="a">
+<ul>
+<li><strong>Historikus, minősítésalapú becslés:</strong> a hitelminősítők (S&amp;P, Moody's, Fitch) kumulatív csődráta-táblái és átmenetmátrixai, illetve pénzügyi mutatókból képzett belső minősítés (pl. Altman Z-score). Valós világbeli, ciklussemleges (TTC) PD; hosszú idősor, egyszerű, de ritkán változik, csak minősített cégekre van, és az azonos minősítésű cégek PD-je azonos.</li>
+<li><strong>Felárakból (aktuáriusi szemlélet):</strong> kötvényhozam-felár vagy CDS-spread, \(\bar\lambda\approx s/(1-R)\). Kockázatsemleges PD; piaci alapú, gyorsan reagál, de a likviditási és kockázati prémium miatt felülbecsli a valós PD-t, és a megtérülést fel kell tenni.</li>
+<li><strong>Strukturális modellek (Merton, KMV):</strong> a részvény piaci értékéből és volatilitásából, opcióárazással. Vállalatspecifikus, a piaci információt gyorsan követő (PIT) becslés; de csak tőzsdei cégekre, az eszközérték nem figyelhető meg, a tőkeszerkezet leegyszerűsített.</li>
+</ul>
+<p><strong>Melyiket mire?</strong> Kockázatsemleges PD az árazáshoz és a csődköltség jelenértékéhez, valós PD a hitel-VaR-hoz és a forgatókönyv-elemzéshez. A Merton-modell a kettő eltérését is megmagyarázza: kockázatsemleges világban az eszközérték csak \(r\lt\mu_A\) ütemben nő, ezért gyakrabban esik a csődpont alá.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a strukturális modellek lényege? Mutassa be a Merton-modell felépítését, a részvény és a hitel opciós értelmezését!</summary>
+<div class="a">
+<p class="def"><strong>Strukturális modell:</strong> közvetlenül a vállalat eszközértékének alakulását modellezi, és ebből vezeti le a nemfizetést. Prototípusa a Merton-modell (1974), amely a vállalat egészének értékalakulásából opcióárazással vezeti le a részvény és a kockázatos hitel értékét, a csődtávolságot és a csődvalószínűséget.</p>
+<p>Jelölés: \(A_t\) eszközérték, \(E_t\) a saját tőke piaci értéke (kapitalizáció), \(B_t\) a hitel értéke, \(D\) az egyetlen, \(T\)-ben lejáró zérókupon-hitel névértéke; mérlegazonosság: \(A_t=E_t+B_t\). Az eszközérték geometriai Brown-mozgás:</p>
+<p>\[ dA_t=\mu_A\,A_t\,dt+\sigma_A\,A_t\,dW_t \]</p>
+<ul>
+<li>Lejáratkor, ha \(A_T\ge D\): a hitelezők \(D\)-t, a részvényesek \(A_T-D\)-t kapnak; ha \(A_T\lt D\): csőd, a hitelezők a teljes \(A_T\)-t kapják (költség nélküli felszámolás), a részvényesek semmit (korlátozott felelősség).</li>
+<li>\(E_T=\max(A_T-D,0)\): long call a vállalat eszközeire, kötési ár a hitel névértéke, lejárat a hitel lejárata.</li>
+<li>\(B_T=\min(A_T,D)=D-\max(D-A_T,0)\): kockázatmentes kötvény + short put.</li>
+</ul>
+<p>\[ E_0=A_0N(d_1)-De^{-rT}N(d_2),\qquad B_0=De^{-rT}-\big[De^{-rT}N(-d_2)-A_0N(-d_1)\big]=De^{-rT}N(d_2)+A_0N(-d_1) \]</p>
+<p>\[ d_1=\frac{\ln(A_0/D)+(r+\sigma_A^2/2)\,T}{\sigma_A\sqrt{T}},\qquad d_2=d_1-\sigma_A\sqrt{T} \]</p>
+<p>A put értéke a hitelkockázat ára: ennyivel ér kevesebbet a hitel a kockázatmentes kötvénynél. Osztalékfizetés nélkül a vételi opciót nem érdemes lejárat előtt lehívni – a részvényeseknek nem éri meg a hitelt korábban visszafizetni.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen feltevésekre épül a Merton-modell? Melyik a legkevésbé reális?</summary>
+<div class="a">
+<ol>
+<li>az eszközérték geometriai Brown-mozgást követ;</li>
+<li>az eszközérték alakulása független a tőkeszerkezettől, speciálisan a hitelállomány nagyságától;</li>
+<li>az alaptermék (a vállalati eszközök) nem kereskedett, de léteznek rá szóló kereskedett származtatott értékpapírok (részvény, kötvény), így ezek árának konzisztensnek kell lennie;</li>
+<li>nincsenek tranzakciós költségek, a kereskedés folyamatos;</li>
+<li>a kockázatmentes kamatláb konstans;</li>
+<li>a tulajdonosok felelőssége korlátozott.</li>
+</ol>
+<p>A modell további egyszerűsítései: egyetlen zérókupon-hitel, nemfizetés csak lejáratkor, nincs osztalék, a felszámolás költségmentes és a teljes eszközérték kinyerhető.</p>
+<p><strong>Kritika:</strong> a (2) magas tőkeáttételnél nem tartható; a legkevésbé reális a (3): az eszközök piaci értéke legtöbbször meg sem állapítható pontosan, nemhogy kereskednének vele – ezért kell a kalibráció a részvényárból, és ezért a modell leginkább tőzsdén jegyzett cégekre alkalmazható. <strong>Kiterjesztések:</strong> csőd, ha az eszközérték bármikor egy korlát alá esik; több időpontban esedékes adósság; bonyolultabb tőkeszerkezet (KMV).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Vezesse le a csődvalószínűséget a Merton-modellben! Mi a csődtávolság, az EDF és a kockázatsemleges PD?</summary>
+<div class="a">
+<ol>
+<li><strong>Az eszközérték eloszlása</strong> (a GBM megoldása): \(A_T=A_0\exp\big[(\mu_A-\sigma_A^2/2)\,T+\sigma_A W_T\big]\), így
+\[ \ln A_T\sim N\big(\ln A_0+(\mu_A-\sigma_A^2/2)\,T;\ \sigma_A^2\,T\big) \]</li>
+<li><strong>Csőd, ha \(A_T\lt D\)</strong>, standardizálva:
+\[ \mathrm{PD}=P(\ln A_T\lt\ln D)=N\!\left[\frac{\ln D-\ln A_0-(\mu_A-\sigma_A^2/2)\,T}{\sigma_A\sqrt{T}}\right]=N(-\mathrm{DD}) \]</li>
+<li><strong>Csődtávolság</strong> (distance to default): \(\mathrm{DD}=\dfrac{\ln(A_0/D)+(\mu_A-\sigma_A^2/2)\,T}{\sigma_A\sqrt{T}}\) – hány szórásnyira van a várható (log)eszközérték a csődponttól. A valós világbeli csődvalószínűség: \(\mathrm{EDF}=1-N(\mathrm{DD})\).</li>
+<li><strong>Kockázatsemleges világ:</strong> \(\mu_A\to r\), ekkor \(\mathrm{DD}\to d_2\), és \(\mathrm{PD}=N(-d_2)\) – a call le nem hívásának kockázatsemleges valószínűsége.</li>
+<li><strong>Hitelfelár:</strong> a hitel hozama \(y=-\frac1T\ln(B_0/D)\), a felár \(y-r\); a csődveszteség jelenértéke a put értéke.</li>
+</ol>
+<p>A csőd annál valószínűbb, minél nagyobb \(D\), és minél kisebb \(A_0\) és \(\mu_A\). Mivel a valós eszközhozam \(\mu_A\gt r\), a kockázatsemleges PD nagyobb a valósnál. Az árazáshoz \(\mu_A\) nem kell, a valós PD-hez igen.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan kalibráljuk a modellt (KMV-eljárás)? Vezesse le a volatilitásokat összekapcsoló egyenletet!</summary>
+<div class="a">
+<p>Nem figyelhető meg: \(A_0\), \(\sigma_A\) (és \(\mu_A\)). Megfigyelhető: \(E_0\) (piaci kapitalizáció), \(\sigma_E\) (részvényvolatilitás), \(D\), \(T\), \(r\).</p>
+<ol>
+<li><strong>Első egyenlet (BSM):</strong> \(E_0=A_0N(d_1)-De^{-rT}N(d_2)\).</li>
+<li><strong>Második egyenlet (Itô-lemma):</strong> \(E=f(A,t)\), így \(dE=\dots\,dt+\dfrac{\partial E}{\partial A}\,\sigma_A A\,dW\). A részvény saját folyamatában a diffúziós tag \(\sigma_E E\,dW\); a kettőt egyenlővé téve, \(\partial E/\partial A=N(d_1)\) (a call deltája) behelyettesítésével:
+\[ \sigma_E\,E_0=N(d_1)\,\sigma_A\,A_0 \]</li>
+<li><strong>Megoldás:</strong> két nemlineáris egyenlet, két ismeretlen; numerikusan (Excel Solver: \(F^2+G^2\) minimalizálása, ahol \(F\), \(G\) a két egyenlet eltérése; R-ben a BS és BS_delta függvényekkel).</li>
+<li><strong>Kimenetek:</strong> \(d_1,d_2\) → kockázatsemleges \(\mathrm{PD}=N(-d_2)\); a hitel értéke \(B_0=A_0-E_0\); hitelfelár. Valós PD-hez \(\mu_A\) is kell.</li>
+</ol>
+<p><strong>KMV-modell</strong> (Kealhofer, McQuown, Vasicek; ma Moody's KMV): a Merton-modell gyakorlati változata, legfontosabb eleme a nagy, folyamatosan karbantartott nemfizetési adatbázis. Elemei: \(A_0\) és \(\sigma_A\) iteratív meghatározása \(E_0\)-ból és \(\sigma_E\)-ből; bonyolultabb tőkeszerkezet; csődpont (nemfizetési küszöb, \(\tilde D\)) és \(\mathrm{DD}=(A_0-\tilde D)/(\sigma_A A_0)\); az EDF elméletileg \(N(-\mathrm{DD})\), de a DD–EDF kapcsolatot empirikus adatokból becslik. Az EDF vállalatspecifikus, szemben a minősítésalapú becsléssel. A Merton-típusú modellek jól <em>rangsorolják</em> a cégeket csődvalószínűség szerint, ezért monoton transzformációval valós PD-vé alakíthatók (Moody's KMV, Kamakura).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Feladat: a részvények piaci értéke 3 M$, volatilitása 80%, a hitel 10 M$ névértékű, 1 év múlva lejáró zérókupon-kötvény, r = 5% – eszközérték, eszközvolatilitás, PD, a hitel értéke és hozama</summary>
+<div class="a">
+<p><strong>Adatok</strong> (8. handout 1. feladata = Hull 17.4. példa, előadás): \(E_0=3\), \(\sigma_E=0{,}8\), \(D=10\), \(T=1\), \(r=5\%\) (folytonos).</p>
+<ol>
+<li><strong>Egyenletrendszer:</strong> \(3=A_0N(d_1)-10\,e^{-0{,}05}N(d_2)\) és \(0{,}8\cdot 3=N(d_1)\,\sigma_A A_0\); Solverrel \(A_0=12{,}40\) (12,395), \(\sigma_A=21{,}23\%\).</li>
+<li><strong>\(d_1\), \(d_2\):</strong> \(d_1=\dfrac{\ln(12{,}395/10)+0{,}05+0{,}2123^2/2}{0{,}2123}=1{,}353\), \(d_2=1{,}353-0{,}212=1{,}141\); \(N(d_1)=0{,}912\), \(N(d_2)=0{,}873\).</li>
+<li><strong>Ellenőrzés:</strong> \(12{,}395\cdot 0{,}912-9{,}512\cdot 0{,}873=3{,}00\); \(0{,}912\cdot 0{,}2123\cdot 12{,}395=2{,}40=0{,}8\cdot 3\).</li>
+<li><strong>Kockázatsemleges PD:</strong> \(N(-d_2)=N(-1{,}141)=12{,}7\%\); a csődtávolság (Hull definíciójával \(d_2\)) 1,14 szórás.</li>
+<li><strong>A hitel értéke:</strong> \(B_0=A_0-E_0=9{,}395\approx 9{,}40\) M$; az ígért kifizetés jelenértéke \(10\,e^{-0{,}05}=9{,}51\); a put értéke \(\approx 0{,}117\). A várható veszteség \((9{,}51-9{,}40)/9{,}51\approx 1{,}2\%\); ezt a 12,7%-os PD-vel osztva az LGD kb. 9%, a megtérülés kb. 91% (Hull).</li>
+<li><strong>Hozam és felár:</strong> folytonos kamatozással \(y=-\ln(9{,}395/10)=6{,}24\%\), a felár \(y-r\approx 1{,}24\%\). A szemináriumi Excel diszkrét kamatozással közli: \(10/9{,}395-1=6{,}44\%\).</li>
+</ol>
+<p class="def"><strong>Eredmény.</strong> \(A_0=12{,}40\) M$, \(\sigma_A=21{,}23\%\), kockázatsemleges PD = 12,7%, \(B_0=9{,}40\) M$; a hitel hozama folytonosan 6,24% (felár 1,24%), diszkréten 6,44%.</p>
+<p class="note">A két hozamkonvenciót nem szabad keverni: a diszkrét 6,44%-ot a diszkrét kockázatmentes hozammal (\(e^{0{,}05}-1=5{,}13\%\)) kell összevetni. A valós PD-hez (EDF) \(\mu_A\) is kellene, ezt a feladat nem adja meg.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Gyakori kiegészítő kérdések</summary>
+<div class="a">
+<ul>
+<li><strong>Miért vételi opció a részvény?</strong> A korlátozott felelősség miatt a részvényes lejáratkor \(\max(A_T-D,0)\)-t kap: ha az eszközök a hitel alatt vannak, „nem hívja le” az opciót, átadja a céget a hitelezőknek.</li>
+<li><strong>Mi a put közgazdasági jelentése?</strong> A hitelezők által a részvényeseknek implicit módon kiírt csődbiztosítás; értéke a kockázatos és a kockázatmentes hitel értékének különbsége, vagyis a hitelfelár forrása.</li>
+<li><strong>Hogyan hat a PD-re és a felárra az eszközvolatilitás növekedése?</strong> A put értéke nő (pozitív vega), a hitel értéke csökken, a felár nő; a részvényesek (call) nyernek – ez a hitelezők és tulajdonosok érdekellentéte.</li>
+<li><strong>Miért nagyobb a kockázatsemleges PD a valósnál?</strong> Mert kockázatsemleges világban az eszközök várható hozama \(r\), a valóságban kockázati prémiummal \(\mu_A\gt r\); kisebb sodródással nagyobb az esély a csődpont alá kerülésre.</li>
+<li><strong>Mi a különbség a Merton-féle és a KMV-féle csődtávolság között?</strong> A Merton-féle a lejáratkori log-eszközérték standardizált távolsága a hitel névértékétől; a KMV-féle \((A_0-\tilde D)/(\sigma_A A_0)\) a csődponttól mért távolság az eszközérték szórásában – ennek közelítése, és az EDF-et empirikusan rendeli hozzá.</li>
+<li><strong>Miért kell a részvényvolatilitásból visszaszámolni?</strong> Az eszközök nem kereskedettek, ezért \(A_0\) és \(\sigma_A\) nem figyelhető meg; csak a részvény (a rájuk szóló opció) ára és volatilitása látható.</li>
+<li><strong>Mennyire jó a modell?</strong> Jól rangsorolja a vállalatokat csődvalószínűség szerint; abszolút szintje monoton transzformációval igazítható a valós PD-hez (Moody's KMV, Kamakura).</li>
+</ul>
+</div>
+</details>
+</section>
