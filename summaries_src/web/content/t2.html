@@ -1,0 +1,275 @@
+<section id="t2" data-title="Piaci kockázat" data-weeks="1–4. hét (+11.)">
+<h2>Piaci kockázat (definíció, jellemzők, mérés)</h2>
+<p class="lead">Ebből a témakörből a ZH a piaci kockázat definícióját és jellemzőit, a VaR-számítás lépéseit (leképezés, tényezőeloszlás, P/L-eloszlás) és módszereit (delta-normál, historikus, Monte Carlo), a részvény-, portfólió-, kötvény- és opció-VaR sajátosságait, valamint a modell visszamérését (backtest), a stresszelt VaR-t és a stressztesztet kéri. Minden módszernél a feltevések és a gyengeségek ismerete ad pontot.</p>
+
+<details class="q" open>
+<summary>Mi a piaci kockázat? Mutassa be a jellemzőit és kockázati faktorait!</summary>
+<div class="a">
+<p class="def"><strong>Definíció (BIS).</strong> A piaci kockázat a piaci árak mozgásából eredő pozícióveszteség kockázata („the risk of losses in positions arising from movements in market prices”). Az MNB ICAAP-kézikönyve szerint: a mérlegen belüli és kívüli pozíciókon a piaci árak (kötvény-, részvény-, áru-, devizaárfolyamok, kamatlábak) változásából fakadó veszteség jelenbeli és/vagy jövőbeli veszélye.</p>
+<p><strong>Kockázati faktorai (altípusai):</strong> kamatlábkockázat (a hozamgörbe pontjai), részvénykockázat, devizakockázat, árukockázat; opcióknál ezen felül a volatilitás (vega- és gammakockázat).</p>
+<p><strong>Jellemzői:</strong></p>
+<ul>
+<li>statisztikailag jól mérhető: sok, könnyen elérhető (napi) piaci adat áll rendelkezésre;</li>
+<li>főként a kereskedési könyv pozícióit érinti, amelyeket naponta piaci (valós) értéken értékelnek;</li>
+<li>rövid időtáv (1 vagy 10 nap), mert a pozíciók likvidek, gyorsan lezárhatók vagy fedezhetők;</li>
+<li>mérése VaR-ral, ES-sel (szabályozói paraméterek: 10 nap, 99%), kiegészítve stresszteszttel;</li>
+<li>a szabályozás általános (piaci szintű) és egyedi (a kibocsátóhoz kötött, csak részvény és kötvény) pozíciókockázatot különböztet meg;</li>
+<li>a pozíció értéke a tényezők lineáris (részvény, deviza, forward) vagy nemlineáris (opció) függvénye.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mutassa be a VaR meghatározásának logikai modelljét (a portfólió-VaR számításának lépéseit)!</summary>
+<div class="a">
+<p class="def"><strong>Lényeg.</strong> A portfóliót „szétszedjük”, majd „újra összerakjuk” (J.P. Morgan RiskMetrics): az üzlet termékekben gondolkodik, a kockázatkezelés kockázati tényezőkön értelmezett pozíciókban.</p>
+<ol>
+<li><strong>Leképezés (mapping):</strong> a pozíciókat „elemi piaci termékekre”, azaz kockázati tényezőkre vezetjük vissza, amelyek hozama csak „saját magától függ” és megfigyelhető (van rá adat). Kérdés: az értékváltozás a tényezőhozamok lineáris vagy nemlineáris függvénye? A VaR kulcsa a kockázati tényezőre való visszavezetés.</li>
+<li><strong>A kockázati tényezők eloszlása:</strong> ismert-e az eloszlás típusa (van rá függvény, pl. normális), vagy „szimulálunk” egy eloszlást? Becsüljük a paramétereket (szórások, korrelációk).</li>
+<li><strong>A pozíció P/L-eloszlása:</strong> a tényezőeloszlásokból, az együttmozgás (korrelációk) figyelembevételével; ennek megfelelő kvantilise a VaR.</li>
+</ol>
+<p>A módszerek abban különböznek, hogyan határozzák meg az eloszlásokat: <strong>analitikus</strong> (delta-normál, parametrikus, variancia–kovariancia), <strong>historikus</strong>, <strong>szimuláció</strong> (historikus szimuláció/bootstrap, Monte Carlo).</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Hogyan képezzük le a különböző instrumentumokat kockázati tényezőkre?</summary>
+<div class="a">
+<ul>
+<li><strong>Részvény:</strong> hazai devizában kifejezett azonnali pozíció, faktor a hozam (\(\Delta V\approx V\cdot r\)); külföldi részvénynél devizakockázat is. Indexnél elméletileg az összetevőkre bontanánk, a gyakorlatban az indexre képezünk le.</li>
+<li><strong>Deviza:</strong> a kockázatot a bázisdevizában mérjük, ezért a kockázati profil a riportálás devizájától függ (olasz állampapír: USD-alapú befektetőnek kamat- és EUR/USD-kockázat, EUR-alapúnak csak kamatkockázat).</li>
+<li><strong>Határidős ügylet:</strong> long forward = long alaptermék + short kötvény. Devizaforward értéke \(f=SQ-PK\), tehát három tényezőre képeződik le: azonnali árfolyam (\(S\)), devizakamat (\(Q\): deviza-diszkontfaktor), forintkamat (\(P\): forint-diszkontfaktor; \(K\): kötési árfolyam).</li>
+<li><strong>Kötvény:</strong> a pénzáramlásokat elemi (zérókupon) kötvényekként a hozamgörbe pontjaira képezzük le (vagy egyetlen hozamra, duration alapján); faktor a hozam abszolút változása.</li>
+<li><strong>Opció:</strong> az alaptermék árának nemlineáris függvénye. Két út: (1) teljes értékelés (pl. Black–Scholes: \(S,\sigma,r,T\)) Monte Carlo-szimulációval vagy egzakt kvantilis-leképezéssel; (2) „görög betűk” szerinti leképezés (\(S, S^2,\sigma,r,t\)), delta(-gamma)-normál közelítéssel.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Hasonlítsa össze a VaR-számítás fő módszereit (historikus, delta-normál, Monte Carlo)!</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th></th><th>Historikus</th><th>Delta-normál (analitikus)</th><th>Monte Carlo</th></tr></thead>
+<tbody>
+<tr><td>Eloszlás</td><td>a múltbeli tényezőváltozások empirikus (együttes) eloszlása</td><td>normális, becsült várható értékkel, szórásokkal, korrelációkkal</td><td>tetszőleges feltételezett eloszlás vagy folyamat</td></tr>
+<tr><td>Fő feltevés</td><td>a jövő olyan, mint a referenciaidőszak (stacionaritás)</td><td>független, azonos eloszlású normális hozamok, lineáris leképezés</td><td>a választott modell és paraméterei helyesek</td></tr>
+<tr><td>Előny</td><td>nincs eloszlásfeltevés, a vastag farok és a korrelációk becslés nélkül megjelennek</td><td>gyors, zárt képlet, egyszerű \(\sqrt{T}\)-skálázás</td><td>rugalmas: nem normális eloszlás, nemlineáris és útfüggő pozíció is</td></tr>
+<tr><td>Hátrány</td><td>adatigényes; ami a mintában nem szerepel, kimarad; magas kvantilisnél pontatlan</td><td>vastag faroknál alulbecsül; nemlineáris pozícióra nem alkalmas</td><td>számításigényes, mintavételi hiba, modellkockázat</td></tr>
+</tbody>
+</table></div>
+<p><strong>Bootstrap (historikus szimuláció):</strong> visszatevéses mintavétel a historikus adatokból, eloszlásfeltevés nélkül; mindig egész napokat (az összes tényező aznapi hozamvektorát) húzunk, így az együttes eloszlás megmarad.</p>
+<p class="note">Tipp: a módszerek csak abban különböznek, hogyan írják fel a kockázati tényező (és a P/L) eloszlását.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Hogyan számítjuk egy részvényportfólió VaR-ját delta-normál módszerrel? Mi a diverzifikáció hatása?</summary>
+<div class="a">
+<p>\[ \Delta P=\sum_{i=1}^n\delta_i\,\Delta x_i,\qquad \sigma_P^2=\sum_{i=1}^n\sum_{j=1}^n\rho_{ij}\,\delta_i\delta_j\,\sigma_i\sigma_j=\boldsymbol{\delta}^{\mathsf T}C\,\boldsymbol{\delta},\qquad \mathrm{VaR}_T=N^{-1}(\alpha)\,\sigma_P\sqrt{T} \]</p>
+<p>\(\delta_i\): az \(i\)-edik részvénybe fektetett összeg; \(\Delta x_i\): napi hozama, szórása \(\sigma_i\); \(\rho_{ij}\): korrelációk; \(C\): kovarianciamátrix; a várható napi változást 0-nak vesszük. Súlyokkal: \(\sigma_p=\sqrt{\mathbf w^{\mathsf T}C\,\mathbf w}\), \(\mathrm{VaR}_{\%}=-\left(\mu_p+N^{-1}(1-\alpha)\,\sigma_p\right)\), \(\mathrm{VaR}=V\cdot\mathrm{VaR}_{\%}\).</p>
+<ul>
+<li>Két eszközre: \(\sigma_{X+Y}=\sqrt{\sigma_X^2+\sigma_Y^2+2\rho\,\sigma_X\sigma_Y}\); normális tényezőhozamok mellett a portfólió hozama is normális (Markowitz kiterjesztése).</li>
+<li><strong>Diverzifikáció:</strong> az egyes tényezőkön mért VaR-ok akkor és csak akkor adódnak össze, ha a tényezők tökéletesen korrelálnak; \(\rho\lt 1\) esetén a portfólió VaR-ja kisebb, azaz diverzifikációval a maximális veszteség is csökkenthető.</li>
+<li>Példa (Hull): 10 millió USD Microsoft és 5 millió USD AT&amp;T, \(\rho=0{,}3\): az egyedi 10 napos 99%-os VaR-ok összege 1,471 + 0,368 millió USD, a portfólióé 1,620 millió USD.</li>
+<li>Szegmensek VaR-jainak összevonása: \(\mathrm{VaR}_{\mathrm{teljes}}=\sqrt{\sum_i\sum_j\rho_{ij}\mathrm{VaR}_i\mathrm{VaR}_j}\).</li>
+<li>Korlát: az 1 napos VaR \(\sqrt{T}\)-s átváltása csak delta-normál módszernél, független napok mellett helyes.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mutassa be a historikus szimulációt és továbbfejlesztéseit!</summary>
+<div class="a">
+<p class="def"><strong>Eljárás.</strong> \(n+1\) nap adatából \(n\) forgatókönyv: az \(i\)-edik forgatókönyvben minden piaci változó a mai \(v_n\) értékről az \(i\)-edik napi százalékos változással mozdul el: \(v_n\,v_i/v_{i-1}\) (kamatlábaknál, felárnál abszolút változással: \(v_n+v_i-v_{i-1}\)). A mai portfóliót minden forgatókönyvben újraértékeljük; a VaR a veszteségeloszlás kvantilise (500 forgatókönyvből a 99%-os VaR az 5. legrosszabb), az ES a nála rosszabbak átlaga.</p>
+<ul>
+<li>Nincs eloszlásfeltevés, a tényezők együttes eloszlása (korrelációk) becslés nélkül megjelenik; feltevés: a referenciaidőszak eloszlása stacionárius, és jó előrejelzése a következő napnak (a jövőben csak az történhet, ami a múltban).</li>
+<li><strong>Megfigyelések súlyozása:</strong> exponenciálisan csökkenő súlyok, \(w_i=\lambda^{n-i}(1-\lambda)/(1-\lambda^n)\) (\(i=n\) a legfrissebb); a legrosszabbtól kumulált súly ott éri el \(1-\alpha\)-t, ahol a VaR van (szeminárium: \(\lambda=0{,}98\), Hull: 0,995).</li>
+<li><strong>Volatilitás-skálázás:</strong> a múltbeli változásokat a mai és az akkori becsült volatilitás arányával (\(\sigma_{n+1}/\sigma_i\)) skálázzuk.</li>
+<li><strong>Bootstrap:</strong> egész napok visszatevéses húzása; \(T\) napos hozam = \(T\) kihúzott napi loghozam összege. A VaR konfidenciaintervallumára is használható.</li>
+<li><strong>Szélsőérték-elmélet (EVT):</strong> egy magas \(u\) küszöb feletti veszteségek általánosított Pareto-eloszlást követnek (\(\xi\): alak-, \(\beta\): skálaparaméter, ML-becslés); a farok így extrapolálható, 500 adatból is becsülhető pl. 99,9%-os VaR: \[ \mathrm{VaR}_q=u+\frac{\beta}{\xi}\left\{\left[\frac{n}{n_u}(1-q)\right]^{-\xi}-1\right\} \] (\(n_u\): a küszöb feletti megfigyelések száma).</li>
+<li>Gyengeség: adatigényes, a mintában nem szereplő esemény kimarad, magas kvantilisnél nagy a becslési hiba.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Ismertesse a Monte Carlo-szimuláció lépéseit a VaR számításánál! Hogyan állítunk elő korrelált kockázati tényezőket?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A Monte Carlo-szimuláció numerikus módszer, amely a P/L-eloszlást ismert vagy becsült eloszlásból generált nagyszámú véletlen szám segítségével állítja elő.</p>
+<ol>
+<li>a portfólió mai értékelése;</li>
+<li>mintavétel a tényezőváltozások (\(\Delta x_i\)) többdimenziós eloszlásából (korrelált húzások);</li>
+<li>a piaci változók értéke az időtáv végén;</li>
+<li>a portfólió újraértékelése, \(\Delta P\) kiszámítása;</li>
+<li>sokszori ismétlés: \(\Delta P\) eloszlásának megfelelő percentilise a VaR (1000 futásnál az 1%-os percentilis a 10. legrosszabb eset), az ES a nála rosszabb kimenetek átlaga.</li>
+</ol>
+<p><strong>Cholesky-felbontás:</strong> \(C=LL^{\mathsf T}\) (\(L\) alsó háromszögmátrix); ha \(\mathbf u\sim N(\mathbf 0,I)\), akkor \(\mathbf x=\boldsymbol\mu+L\mathbf u\) kovarianciamátrixa \(C\). Két változóra: \(x_1=u_1\), \(x_2=\rho\,u_1+\sqrt{1-\rho^2}\,u_2\), így \(\mathrm{corr}(x_1,x_2)=\rho\).</p>
+<ul>
+<li>Előny: nem normális eloszlás (pl. többváltozós \(t\), kopula empirikus peremeloszlásokkal), nemlineáris és útfüggő termékek is kezelhetők (teljes újraértékelés).</li>
+<li>Hátrány: számításigény, mintavételi hiba, modellkockázat.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mi a marginális, az inkrementális és a komponens VaR? Mire használjuk őket?</summary>
+<div class="a">
+<ul>
+<li><strong>Marginális VaR:</strong> \(\partial\mathrm{VaR}/\partial x_i\), a portfólió VaR-jának érzékenysége az \(i\)-edik részportfólió (\(x_i\): mérete) növelésére; jól diverzifikált portfólióban a CAPM-bétával rokon. Delta-normál esetben \(\partial\mathrm{VaR}/\partial\delta_i=N^{-1}(\alpha)\,(C\boldsymbol\delta)_i/\sigma_P\).</li>
+<li><strong>Inkrementális VaR:</strong> a portfólió VaR-jának változása, ha az \(i\)-edik részportfóliót elhagyjuk (VaR vele mínusz VaR nélküle).</li>
+<li><strong>Komponens VaR:</strong> \(C_i=x_i\,\partial\mathrm{VaR}/\partial x_i\). Mivel a VaR elsőfokúan homogén, az Euler-tétel szerint \(\sum_i C_i=\mathrm{VaR}\): a teljes VaR maradék nélkül szétosztható. Kis részportfóliónál a komponens VaR közelíti az inkrementálisat.</li>
+<li><strong>Felhasználás:</strong> kockázati költségvetés (risk budgeting), tőke- és limitallokáció, a kockázat forrásainak és a fedezési lehetőségeknek az azonosítása.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Hogyan számítható egy kötvény VaR-ja duration (és konvexitás) alapján? Melyek a módszer gyengeségei?</summary>
+<div class="a">
+<p class="def"><strong>Leképezés egyetlen hozamra.</strong> Macaulay-átlagidő \(D=\sum_i t_i v_i/P\) (\(v_i\): a \(t_i\)-beli pénzáramlás jelenértéke); módosított átlagidő \(D^*=-\frac{1}{P}\frac{dP}{dr}=\frac{D}{1+r}\) (folytonos kamatozásnál \(D^*=D\)); konvexitás \(C=\frac{1}{P}\frac{d^2P}{dr^2}\).</p>
+<p>\[ \Delta P\approx -D^*P\,\Delta r+\tfrac12\,C\,P\,(\Delta r)^2, \qquad \sigma\!\left(\frac{\Delta P}{P}\right)=D^*\sigma(\Delta r), \qquad \mathrm{VaR}=\left|N^{-1}(1-\alpha)\right|\cdot D^*\cdot P\cdot\sigma(\Delta r)\cdot\sqrt{h} \]</p>
+<p>\(\sigma(\Delta r)\): a hozam abszolút (bázispontos) napi változásának szórása; \(h\): az időtáv napokban.</p>
+<ul>
+<li>Példa (Hull): \(P=94{,}213\), \(D=2{,}653\), \(C=7{,}570\); +2%-os hozamemelkedésnél a duration szerint \(-4{,}999\), konvexitással \(-4{,}856\), pontosan \(-4{,}859\) az árváltozás.</li>
+<li><strong>Gyengeségek:</strong> (1) lineáris közelítés: elhanyagolja a konvexitást, nagy hozamváltozásnál és hosszú futamidőnél pontatlan; (2) egyetlen tényező: vízszintes hozamgörbét és csak párhuzamos eltolódást feltételez, holott a görbe eleje változékonyabb; (3) csak rövid horizontra jó, mert a futamidő rövidülését figyelmen kívül hagyja (egy 1 éves elemi kötvény 1 éves VaR-ja valójában 0).</li>
+</ul>
+<p class="note">Figyelem: a handout és a képletgyűjtemény \(D^*\)-gal a (negatív) félrugalmasságot jelöli, ott \(\Delta P/P=D^*\Delta r\).</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Mi a cash-flow mapping? Ismertesse lépéseit a kötvény-VaR számításánál!</summary>
+<div class="a">
+<p class="def"><strong>Lényeg.</strong> A kamatozó kötvényt elemi (zérókupon) kötvények portfóliójának tekintjük; a kockázati tényezők a kifizetési időpontokhoz tartozó hozamgörbe-pontok. Szórás- és korrelációadat azonban csak standard lejáratokra (RiskMetrics-csúcspontok, vertices; Hull: 1, 3, 6 hónap, 1, 2, 5, 7, 10, 30 év) van, ezért minden pénzáramlást a két szomszédos csúcspontra osztunk szét úgy, hogy a jelenértéke és a kockázata (varianciája) ne változzon.</p>
+<ol>
+<li>a hozam interpolálása (\(r_t\)) és a pénzáramlás jelenértéke: \(\mathrm{PV}=c/(1+r_t)^t\);</li>
+<li>a volatilitás interpolálása (\(\sigma_t\));</li>
+<li>felosztás: \(a\cdot\mathrm{PV}\) a \(t_1\), \((1-a)\cdot\mathrm{PV}\) a \(t_2\) csúcspontra, ahol \(a\) a varianciát megőrzi: \[ \sigma_t^2=a^2\sigma_1^2+(1-a)^2\sigma_2^2+2\rho\,a(1-a)\,\sigma_1\sigma_2 \]</li>
+<li>a másodfokú egyenlet \([0,1]\)-be eső gyökét választjuk;</li>
+<li>csúcspontonként összegezzük a pozíciókat, majd delta-normál VaR: \(\mathrm{VaR}=\left|N^{-1}(1-\alpha)\right|\sqrt{\mathbf x^{\mathsf T}\Sigma\,\mathbf x}\,\sqrt{h}\), \(\Sigma_{kl}=\rho_{kl}\sigma_k\sigma_l\).</li>
+</ol>
+<ul>
+<li>Példa (Hull): 10 000 USD 6,5 év múlva, \(\mathrm{PV}=6\,540\), \(a=0{,}074\): 484 USD az 5 éves, 6 056 USD a 7 éves csúcspontra.</li>
+<li>A felosztás nem egyértelmű: a szemináriumon a jelenérték és az átlagidő megőrzése a feltétel.</li>
+<li>Alternatíva: főkomponens-elemzés (PCA) – néhány korrelálatlan faktor: párhuzamos eltolódás, elfordulás, görbület (Hull: az első faktor a variancia 87,3%-át, az első kettő 95,6%-át magyarázza).</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Hogyan számítható egy opció VaR-ja egzakt módon (kvantilis-leképezéssel)? Mik a módszer korlátai?</summary>
+<div class="a">
+<p class="def"><strong>Egzakt módszer.</strong> Ha az alaptermék GBM-et követ, és a pozíció \(\tau\)-beli értéke az alaptermék árának monoton függvénye, akkor a kvantilisek egymásra képeződnek: az alaptermék küszöbértékét behelyettesítjük a \(\tau\)-beli Black–Scholes-értékbe.</p>
+<p>\[ S^*=S_0\,e^{(\mu-\sigma^2/2)\tau+\sigma\sqrt{\tau}\,N^{-1}(1-\alpha)},\qquad \mathrm{VaR}=c_0-c_\tau(S^*),\qquad c_\tau(S^*)=\mathrm{BS}(S^*,X,\sigma,r,T-\tau) \]</p>
+<p>\(c_0\): az opció mai értéke; \(X\): kötési árfolyam; \(T-\tau\): a hátralévő futamidő; \(\mu\): az alaptermék valós várható hozama.</p>
+<ul>
+<li>Növekvő értékfüggvénynél (long call, short put) az alaptermék alsó, csökkenőnél (long put, short call) a felső kvantilisét (\(N^{-1}(\alpha)\)) kell behelyettesíteni.</li>
+<li>A modellen belül pontos: bármely időtávra érvényes, az időbeli értékvesztést (théta) és a teljes nemlinearitást is tartalmazza.</li>
+<li>Példa (handout): \(S_0=X=1000\), \(\mu=20\%\), \(\sigma=30\%\), \(r=10\%\), \(T=2\) év, \(\tau=1\) év, 95%: \(S^*=712{,}9\), \(c_0=259{,}8\), \(c_\tau(S^*)=29{,}0\), VaR = 230,7.</li>
+<li><strong>Korlátok:</strong> csak egy kockázati tényezőnél és monoton pozíciónál működik. Nem monoton pozíciónál (pl. terpesz) a legrosszabb kimenetek az eloszlás belsejében vannak; ilyenkor és több tényezőnél teljes újraértékelés (Monte Carlo) kell.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Ismertesse az opciós pozíciók VaR-jának közelítő módszereit (delta-normál, delta-gamma)! Miért pontatlan a normalitás feltevése?</summary>
+<div class="a">
+<ul>
+<li><strong>Delta-normál:</strong> \(\Delta P\approx\Delta\cdot dS=S\Delta\cdot\Delta x\); egy opcióra \(\mathrm{VaR}=\left|N^{-1}(1-\alpha)\right|\cdot\Delta\cdot S\cdot\sigma\sqrt{\tau}\); több alaptermékre \(\Delta P\approx\sum_i S_i\delta_i\Delta x_i\), és innen úgy számolunk, mint egy lineáris portfóliónál.</li>
+<li><strong>Delta-gamma:</strong> \(dc\approx\Delta\,dS+\tfrac12\Gamma\,dS^2\), \(dS\sim N(0,S\sigma)\) (\(\sigma\): a VaR időtávjára vett volatilitás, pl. \(\sigma\sqrt{\tau}\)); \(E(dc)=\tfrac12\Gamma S^2\sigma^2\). Az előadás képlete (95%): \[ \mathrm{VaR}(dc)=1{,}645\cdot\sqrt{\Delta^2S^2\sigma^2+\tfrac12\left[\Gamma S^2\sigma^2\right]^2},\qquad \Delta=N(d_1),\quad \Gamma=\frac{N'(d_1)}{S\sigma\sqrt{T}} \]</li>
+<li>Mindkettő csak az árfolyamváltozást veszi figyelembe (a kamat, a volatilitás és az idő hatását elhanyagolja).</li>
+<li><strong>Nem normális P/L:</strong> \(dc\) egy normális változó másodfokú függvénye, ezért ferde. Pozitív gammájú (long opciós) pozíció P/L-eloszlása jobbra ferde, a normális feltevésű VaR túl magas; negatív gammájúé (short opciós) balra ferde, a VaR túl alacsony. Javítás: Cornish–Fisher-sorfejtés (a kvantilis ferdeség- és csúcsosságkorrekciója).</li>
+<li><strong>Teljes újraértékelés:</strong> Monte Carlo vagy historikus szimuláció – tetszőleges eloszlás, több tényező, útfüggő (pl. ázsiai) opció is.</li>
+<li>Rövid időtávon a közelítések jók; hosszú időtávon a Taylor-közelítés és a théta elhagyása nagy hibát okoz (handout, 1 év: egzakt 230,7, delta-normál 371,5).</li>
+</ul>
+<p class="note">Példa a 0 delta veszélyére: a Barings (1995) Nikkei 225-re szóló short terpesze induláskor közel 0 deltájú volt, így közel 0 VaR-t mutatott, miközben erősen negatív gammájú volt.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Mi az utótesztelés (backtesting)? Milyen statisztikai tesztekkel ellenőrizhető a VaR-modell?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Az utótesztelés a VaR-modell jóságának visszamérése: hány napon volt a tényleges veszteség nagyobb az aznapra számított VaR-nál (túllépés, kivétel, exception). A VaR-t (a) a tényleges portfólió értékváltozásával, (b) a változatlan összetételű portfólió hipotetikus értékváltozásával vetjük össze; elméletileg (b) a helyes, a szabályozó mindkettőt látni akarja.</p>
+<p>Helyes modellnél egy napon a túllépés valószínűsége \(p=1-\alpha\), így \(n\) nap alatt a túllépések \(K\) száma binomiális eloszlású; \(m\): a megfigyelt túllépések száma.</p>
+<ul>
+<li><strong>Egyoldalú (binomiális) teszt:</strong> \[ P(K\ge m)=\sum_{k=m}^{n}\binom{n}{k}p^k(1-p)^{n-k} \] ha ez 5% alatti, a modellt (alulbecslés miatt) elvetjük; túl kevés túllépésre \(P(K\le m)\).</li>
+<li><strong>Kétoldalú Kupiec-teszt:</strong> \[ -2\ln\left[(1-p)^{n-m}p^m\right]+2\ln\left[(1-m/n)^{n-m}(m/n)^m\right]\sim\chi^2_1 \] elvetés, ha \(\gt 3{,}84\).</li>
+<li><strong>Halmozódás (bunching):</strong> ha a túllépések csoportosulnak, a napi veszteségek nem függetlenek.</li>
+<li><strong>A teszt hibái:</strong> elsőfajú hiba a jó modell elutasítása (mérések szerint kb. 11%), másodfajú a rossz modell elfogadása (15–35%).</li>
+</ul>
+<p class="note">Sok túllépés: a VaR alulbecsült (kevés a tőke); nagyon kevés: túlbecsült. A magasabb szintű VaR és az ES nehezebben utótesztelhető.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Mutassa be a szabályozói utótesztelést és a bázeli közlekedési lámpa (traffic light) zónákat!</summary>
+<div class="a">
+<p class="def"><strong>Szabály.</strong> A belső modellt használó banknak negyedévente az 1 napos 99%-os VaR-t az előző 250 kereskedési nap tényleges P/L-jével kell összevetnie. Ha túl sok a túllépés, nő a tőkekövetelményben a 60 napos átlagos VaR-t szorzó \(k\) érték.</p>
+<div class="scroll"><table>
+<thead><tr><th>Zóna</th><th>Túllépések (250 napból)</th><th>Következmény</th></tr></thead>
+<tbody>
+<tr><td>zöld</td><td>0–4</td><td>\(k=3\)</td></tr>
+<tr><td>sárga</td><td>5–9</td><td>\(k\) 4-ig nő (Hull: 3,4; 3,5; 3,65; 3,75; 3,85)</td></tr>
+<tr><td>piros</td><td>10 vagy több</td><td>modell-újrakalibrálás</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Helyes modellnél a túllépések száma Binomiális(250; 0,01), várható értéke \(250\cdot 1\%=2{,}5\).</li>
+<li>Egy jó modell is 10,8% eséllyel kerül a zöld zónán kívülre, ez összhangban van a kb. 11%-os elsőfajú hibával.</li>
+</ul>
+<p class="note">Az előadás szerint piros zónában modell-újrakalibrálás (Magyarországon csak 25 túllépésnél); Hull szerint 10 vagy több túllépésnél \(k=4\).</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Mi a stresszelt VaR (sVaR)? Miért vezették be, és hogyan számítjuk?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A stresszelt VaR a bank jelenlegi portfóliójára nézve különösen kedvezőtlen, folytonos 250 napos (12 hónapos) stresszidőszak adataiból számított VaR (10 nap, 99%).</p>
+<ul>
+<li><strong>Indok:</strong> a 2003–2006-os alacsony volatilitású időszak adataiból számolt VaR-ok túl alacsonyak voltak, és a válság kitörése után is azok maradtak, mert a szokásos VaR az előző 1–4 év adataira épül. Ezért a Bázel II.5 a szokásos VaR mellett stresszelt VaR-t is előír.</li>
+<li><strong>Számítás:</strong> historikus szimulációnál 251 napból 250 forgatókönyv (az 1 napos 99%-os sVaR a 2. és a 3. legrosszabb veszteség közötti félúton lévő érték); delta-normál módszernél a volatilitásokat és korrelációkat a stresszidőszakból becsüljük.</li>
+<li>A stresszidőszakot bankonként a saját portfólióhoz kell keresni (nem feltétlenül 2008).</li>
+<li>Az sVaR legalább akkora, mint a VaR, így a VaR mellé téve legalább megduplázza (gyakran megháromszorozza) a piaci kockázati tőkekövetelményt.</li>
+<li>Stresszelt mérték nem utótesztelhető; múltbeli adatokra épül, ezért az előretekintő stressztesztet nem helyettesíti.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mi a stresszteszt? Hasonlítsa össze a VaR-ral, és sorolja fel a szcenáriók előállításának módjait!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A stresszteszt extrém, de elképzelhető (plausible) piaci mozgások (szcenáriók) hatásának vizsgálata a portfólióra. A szcenárióelemzés a portfólió újraértékelése egy vagy több kockázati tényező meghatározott együttes változására; a fordított stresszteszt azokat a szcenáriókat keresi, amelyek a bukáshoz (adott nagyságú veszteséghez) vezetnek.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>VaR / ES</th><th>Stresszteszt</th></tr></thead>
+<tbody>
+<tr><td>Nézőpont</td><td>visszatekintő: a múltbeli mozgásokból következtet</td><td>előretekintő: a referenciaidőszakban nem szereplő nagy mozgásokat is vizsgál</td></tr>
+<tr><td>Körülmények</td><td>normál piaci körülmények</td><td>extrém, de hihető helyzetek</td></tr>
+<tr><td>Valószínűség</td><td>objektív (statisztikai) valószínűség, kvantilis</td><td>a szcenárió valószínűsége nem ismert vagy szubjektív</td></tr>
+<tr><td>Eredmény</td><td>egy kvantilis, utótesztelhető</td><td>veszteség az adott szcenárióban, nem utótesztelhető</td></tr>
+</tbody>
+</table></div>
+<p><strong>Szcenáriók:</strong></p>
+<ul>
+<li>egyedi változók stresszelése (pl. 100 bp párhuzamos hozamgörbe-eltolódás, részvényindex \(\pm\)10%, főbb deviza \(\pm\)6%);</li>
+<li>historikus szcenáriók (pl. 1987. október 19., 2008. szeptember 15.);</li>
+<li>hipotetikus, a felső vezetés által generált szcenáriók („mi romolhat el?”);</li>
+<li>fordított stresszteszt.</li>
+</ul>
+<p>A stresszteszt a VaR kiegészítése: a belső modellt használó bankoktól a szabályozók szigorú stressztesztelést várnak el, az eredményeket a 2. pillérben értékelik. Nagy mozgásoknál teljes újraértékelés kell.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Mire használható a kockáztatott érték (VaR)? Sorolja fel felhasználási területeit példákkal!</summary>
+<div class="a">
+<ul>
+<li><strong>Letéti (margin) követelmények</strong> derivatívoknál, az árváltozások fedezetére, VaR-alapú módszertanokkal (pl. BUX határidős kontraktus).</li>
+<li><strong>Tőkeallokáció:</strong> <em>gazdasági tőke</em> (economic capital) – a bank saját módszereivel, a különböző pozíciók kockázataiból adódó veszteségek fedezésére számolt tőke, a belső limitek alapja; <em>szabályozói tőke</em> – a kereskedési könyvre a CRR (575/2013/EU) szerint sztenderd modellel, belső (VaR-) modellel, illetve az FRTB szerint.</li>
+<li><strong>Limitstruktúra:</strong> VaR-limitek és limitkihasználtság. Ellenpélda: London Whale (JPMorgan, 2012, legalább 6,2 milliárd USD veszteség) – a VaR- és egyéb limiteket több mint 300-szor lépték túl, majd egy engedékenyebb, táblázatkezelési hiba miatt a kockázatot a felére becslő VaR-modellre váltottak.</li>
+<li><strong>Hozam/kockázat elemzés (RORAC):</strong> kockázattal korrigált tőkearányos eredmény = eredmény / VaR. Példa: két 2 milliárd Ft-os portfólió – „A”: 260 MFt eredmény, VaR (99%, 10 nap) 320 MFt: ROA 13%, RORAC 81,3%; „B”: 200 MFt, VaR 225 MFt: ROA 10%, de RORAC 88,9%, tehát kockázattal korrigálva „B” a jobb.</li>
+<li><strong>Nem kereskedési portfóliók kockázata:</strong> vállalati kockázatkezelés (ERM), cash flow at risk (CFaR).</li>
+</ul>
+<p class="note">A VaR elterjedése: a JPMorgan elnöke (Weatherstone) napi „4:15-ös” jelentést kért a teljes kockázatról; a RiskMetrics 1994-ben vált nyilvánossá.</p>
+</div>
+</details>
+</section>

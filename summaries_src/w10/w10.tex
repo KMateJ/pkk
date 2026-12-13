@@ -1,0 +1,254 @@
+\input{../preamble.tex}
+\begin{document}
+\hetadatok{10}{2026.11.24.}{Vállalati kockázatkezelés, ERM és Cash-flow at Risk}{Misik Sándor (MVM) -- vállalati kockázatkezelés}{ERM, CFaR, EaR}
+
+\section{Vállalati kockázatkezelés: fogalmak, kockázattípusok, eszközök}
+\textbf{Kockázat}: valamekkora valószínűséggel bekövetkező negatív esemény. \textbf{Kockázatkezelés}: a kockázatok felmérésére,
+megértésére és kezelésére törekvő tevékenység. Elméletben a részvényest csak a szisztematikus kockázat érdekli, a gyakorlatban a vállalat
+a \emph{teljes} kockázattal foglalkozik: a stabil eredmény és a fennmaradás (csőd elkerülése) fontos, és a csődköltségek miatt a
+vezetés akkor szolgálja a részvényesi érdeket, ha a teljes kockázatot kezeli (1.\ előadás).
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{4.2cm}X@{}}
+\toprule
+\textbf{Kockázattípus} & \textbf{Kockázatkezelési eszköz / megoldás} \\
+\midrule
+1. Működési kockázat & eszközök rendszeres karbantartása, munkavállalók képzése, biztosítás \\
+2/A. Partnerkockázat & partnerlimitek felállítása, garanciák, hitelbiztosítás \\
+2/B. Piaci: devizakockázat & határidős és opciós devizaügyletek (FX swap, CCS) \\
+2/B. Piaci: kamatkockázat & kamatderivatívák (IRS) \\
+2/B. Piaci: árupiaci kockázat & árupiaci származékos ügyletek \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Szervezet} (tipikus nagyvállalat): vezérigazgató (CEO) $\to$ gazdasági igazgató (CFO), alatta kontrolling, számvitel, treasury
+és kockázatkezelés (piaci kockázat, partnerkockázat). \textbf{ERM} (Enterprise Risk Management) célja a szervezet és a menedzsment
+kockázattudatosságának kialakítása, növelése, a kockázatok teljes körű számbavétele és rangsorolása.
+
+\section{Devizaárfolyam-kockázat}
+\begin{defbox}[A devizakockázat három kategóriája]
+\begin{enumerate}[leftmargin=1.4em]
+  \item \textbf{Tranzakciós} (transactional): az idegen devizában könyvelt bevétel vagy költség rögzítése és elszámolása közötti
+  kockázat, valamint a devizás mérlegtételek átértékelése (a vállalat árbevétele és/vagy költsége eltér a beszámolási devizától).
+  \item \textbf{Átértékelési} (translational): a külföldi leányvállalatok mérlegtételeinek és eredményének átszámítása a saját devizára.
+  \item \textbf{Közgazdasági} (economic): a devizaárfolyamra érzékeny jövedelmezőség, pl.\ az EBITDA vagy a cash-flow devizakockázata.
+\end{enumerate}
+\end{defbox}
+\textbf{Devizapiac:} elsősorban OTC (bankközi), hatalmas forgalommal, többnyire nagyon likvid, szűk bid/ask különbözettel. Tőzsdén
+bárkivel köthetünk, OTC-n csak azzal, akinél partnerlimitünk van -- ezért a képernyőn a legjobb vételi ár meghaladhatja a legjobb
+eladásit (pl.\ EURHUF 312,06 / 311,97), és a ténylegesen elérhető legjobb ár a limitektől függ. \emph{Jegyzés}: a bázisdeviza az, amit
+jegyeznek, a számláló (változó) deviza az, amiben jegyeznek: EURUSD $=1{,}15$ jelentése 1 EUR $=1{,}15$ USD (tankönyvi jelöléssel
+USD/EUR $=1{,}15$).
+
+\textbf{Árfolyamelméletek.}
+\begin{itemize}
+  \item Fedezett kamatparitás: $F_{\mathrm{HUF/EUR}}=S_{\mathrm{HUF/EUR}}\cdot\frac{1+r_{\mathrm{HUF}}}{1+r_{\mathrm{EUR}}}$;
+  fedezetlen kamatparitás: $F_{\mathrm{HUF/EUR}}=E(S_{\mathrm{HUF/EUR}})$.
+  \item Abszolút vásárlóerő-paritás: $E(S_{\mathrm{HUF/EUR}})=P_{\mathrm{HUF}}/P_{\mathrm{EUR}}$. Big Mac-példa: 1620 Ft / 4,5 EUR
+  $=360$ HUF/EUR a 410-es piaci árfolyammal szemben $\Rightarrow$ a forint a Big Mac-index szerint alulértékelt; az arbitrázs (itthon
+  venni, Bécsben eladni) a forint iránti keresletet növelné, amíg az árfolyam 360-ra nem esik. Relatív vásárlóerő-paritás:
+  $E(S_{\mathrm{HUF/EUR}})=S_{\mathrm{HUF/EUR}}\cdot\frac{1+\pi_{\mathrm{HUF}}}{1+\pi_{\mathrm{EUR}}}$ ($\pi$: infláció).
+  \item Mikrostruktúra, \emph{order flow} („forró krumpli”): az ügyféltől átvett pozíciót az árjegyzők egymásnak adják tovább, ezért a
+  bankközi forgalom többszöröse az ügyfélforgalomnak (az előadás példájában 10 millió EUR ügyfélforgalomra 28 millió EUR összforgalom
+  jut). Az order flow a kezdeményező fél szerint előjelezett forgalom (MNB-tanulmány, 2005).
+\end{itemize}
+
+\textbf{Fedezési eszközök.} \emph{Határidős ügylet}: a jövőbeli devizás pénzáramlás fixálása (probléma lehet a magas
+kamatkülönbözet). \emph{Opció}: egy árfolyamszint felett/alatt véd, cserébe fix költsége (díja) van. \emph{FX swap}: egy azonnali és egy
+ellentétes irányú határidős ügylet. \emph{Devizacsere-ügylet} (cross currency swap, CCS): kamat- és devizacsere egyben (két eltérő
+devizájú és kamatozású kötvény cseréje); legalább 3 swap együttese: pay fix/receive float EUR IRS + pay float EUR/receive float USD
+\emph{bázisswap} (float--float, pl.\ EURIBOR a dollár SOFR ellen) + pay float/receive fix USD IRS.
+
+\begin{keybox}[Tranzakciós fedezés példa (60 napos fizetési határidő):]
+GBP vállalat 1 M USD árbevétele 06.15-én (árfolyam 1,25 USD/GBP $\Rightarrow$ 0,8 M GBP követelés), USD-eladás 2 hónapos határidőre
+1,26-on ($\to$ 0,794 M GBP). 08.15-én az árfolyam 1,21: a követelés $1/1{,}21=0{,}826$ M GBP ($+0{,}026$ M árfolyamnyereség), a fedezeti
+ügylet 1,26-os eladás és 1,21-es visszavétel ($-0{,}033$ M). Összesen kb.\ $-6{,}3$ ezer GBP (a dián kerekítve $-6800$): a fedezett
+pozíció eredménye független a teljesítéskori árfolyamtól, csak a bekerülési (1,25) és a határidős (1,26) árfolyam különbsége marad.
+\end{keybox}
+\textbf{Átértékelési kockázat (IFRS, IAS 21).} Egyedi beszámoló: a \emph{monetáris} eszközök/források (pénzeszköz, hitel, kötvény,
+lízing) periódusvégi árfolyamon, az átértékelés az eredményben (P/L); a \emph{nem monetáris} tételek (saját tőke, részesedés, készlet,
+befektetett eszköz) bekerüléskori árfolyamon, átértékelés nélkül. Konszolidált beszámoló: minden eszköz és forrás periódusvégi
+árfolyamon, az átértékelés az egyéb átfogó eredménybe (OCI) kerül; az eredménytételek átlagárfolyamon (a periódusvégi és az
+átlagárfolyam különbözete szintén OCI); részesedések és osztalékok bekerüléskori árfolyamon. Fedezés: \emph{net investment hedge} --
+az eszközzel azonos devizájú kötvény, vagy derivatíva (CCS, forward).
+
+\textbf{FX swap példa (szintetikus forinthitel).} Közvetlen HUF-hitel költsége $k_{\mathrm{HUF}}$; helyette EUR-hitel + FX swap
+(spot EUR eladás/HUF vétel, forward EUR vétel/HUF eladás), amelynek költsége $k^*_{\mathrm{HUF}}=k_{\mathrm{EUR}}+r_{\mathrm{HUF}}-r_{\mathrm{EUR}}$;
+ha $k_{\mathrm{HUF}}>k^*_{\mathrm{HUF}}$, a szintetikus forrás olcsóbb (a tőkeösszeg árfolyamkockázatát a swap határidős lába fedezi).
+
+\section{Kamatkockázat-kezelés}
+\begin{itemize}
+  \item \textbf{Fix vagy változó?} Az elmúlt évtizedek alapján ritkán érte meg fixálni a vállalati kamatköltséget (a forward görbék
+  rendre a később megvalósult kamatok felett voltak), érdemes volt LIBOR-alapú kamaton tartani a hiteleket -- de ez nem garancia.
+  \item \textbf{Fix--float arány} (kiszámíthatóság vs.\ költség), fő meghatározója az üzletág: ha az árbevétel gyengén függ az
+  inflációtól (kamatkörnyezettől) és hosszú távú finanszírozás kell, a fix forrásokat érdemes felülsúlyozni (pl.\ K+F, hosszú távú ipari
+  projektek); ha az árbevétel erősen függ az inflációtól és rövid távú a finanszírozás, a változó kamat indokolt (pl.\ kereskedelem).
+  Ezután sávot kell kijelölni a fix arányra. A hozamgörbe \emph{szintje} (relatíve magas) a float, \emph{alakja} (negatív
+  term-prémium) a fixálás mellett szól.
+  \item \textbf{Kamatcsere-ügylet} (interest rate swap, IRS): egyik lába rövid referencia-kamatláb (régen LIBOR, ma O/N kamatok), a
+  másik fix; felfogható egy fix és egy változó kamatozású kötvény cseréjeként (az egyikben long, a másikban short pozíció), így is
+  árazható. Változó kamatozású hitel + pay fix/receive float IRS $=$ szintetikus fix kamatfizetés.
+\end{itemize}
+
+\section{A súlyozott átlagos tőkeköltség (WACC) a gyakorlatban}
+\begin{defbox}[WACC és a saját tőke költsége]
+\[\mathrm{WACC}=w\cdot k_E+(1-w)\cdot k_D\,(1-T),\qquad k_E=R_f+\beta\cdot\mathrm{ERP},\qquad
+\mathrm{NPV}=\sum_t\frac{\mathrm{FCFF}_t}{(1+\mathrm{WACC})^t}\]
+$w$: a saját tőke aránya; $k_E$: saját tőke költsége (CoE); $k_D$: idegen tőke adózás előtti költsége (CoD); $(1-T)$: adópajzs;
+$R_f$: kockázatmentes hozam; ERP (MRP): piaci kockázati prémium; $\beta$: a részvény kockázata a piaci átlaghoz képest (a részvény- és
+az indexhozam-prémium regressziós egyenesének meredeksége). Felhasználás: új projektek, beruházások értékelése, mérlegben lévő üzletek
+értékvesztés-vizsgálata (impairment), bármilyen fundamentális értékelés.
+\end{defbox}
+\begin{itemize}
+  \item \textbf{Hibák:} túl alacsony WACC $\to$ NPV $>0$, belevágunk egy értékromboló projektbe (nem termeli ki a hitelezők és tulajdonosok
+  elvárt hozamát); túl magas WACC $\to$ NPV $<0$, lemaradunk egy értékteremtő projektről (a versenytársakat erősítjük).
+  \item \textbf{Megközelítések:} \emph{bottom-up} -- helyi állampapírhozam és helyi részvénypiaci adatokból becsült béta; \emph{top-down} --
+  csoportszintű WACC + országkockázati prémium: $\mathrm{WACC(ország)}=\mathrm{WACC(csoport)}+\mathrm{CRP}$.
+  \item \textbf{Kockázatmentes hozam:} állampapírhozam; 10 éves (a finanszírozás lejárati szerkezete alapján relevánsabb), de
+  elsődleges a projekt futamideje, a 20 éves hozamot kevésbé torzítják a jegybanki QE-k. Csődkockázat nélkül: állampapírhozam mínusz
+  CDS-felár (pl.\ 10 éves USD 0,8\% $-$ USD CDS 0,2\% $=0{,}6\%$). Helyi (saját devizás állampapír) vagy szintetikus (USD/EUR állampapír
+  + inflációs különbözet + CDS (CRP) különbözet).
+  \item \textbf{ERP:} 100+ év átlaga (USD) kb.\ 5\%; az implicit ERP becslések 1,5--9\% között szórnak.
+  \textbf{Béta:} az időtáv nem egyértelmű, gyakori a heti adatokon mért 2 éves béta (Bloomberg alapbeállítás). A társcégek (peerek)
+  részvénybétájából eszközbétát számolunk, majd a saját tőkeszerkezettel vissza: $\beta_E=\beta_A\big(1+\tfrac{D}{E}(1-t)\big)$.
+\end{itemize}
+
+\section{Enterprise Risk Management (ERM) és kockázati étvágy}
+\begin{defbox}[ERM (COSO, 2004) -- Hull 24. fejezet]
+Holisztikus, a teljes szervezetre kiterjedő kockázatkezelés („silók” helyett): folyamat, amelyet az igazgatóság, a menedzsment és a
+munkatársak működtetnek, a stratégiaalkotásban és az egész szervezetben alkalmaznak, hogy azonosítsák a szervezetet érintő lehetséges
+eseményeket, és a kockázatot a \emph{kockázati étvágyon} belül tartsák, észszerű biztosítékot nyújtva a célok eléréséhez. Elemei: az
+igazgatóság bevonása, a stratégia része, a kedvezőtlen események azonosítása, a kockázati étvágy meghatározása és betartása, a célok
+elérésének támogatása. Egy eseményre vett teljes kitettség nagyobb vagy kisebb is lehet, mint a kockázattípusonként mért részek.
+\end{defbox}
+\begin{itemize}
+  \item \textbf{Top-down vs.\ bottom-up:} felülről a szervezet kockázati étvágyát definiálják és ebből üzletági limiteket képeznek;
+  alulról az üzletágak kockázatait mérik és aggregálják. Mindkettő kell: az első határozza meg az étvágyat, a második ellenőrzi, hogy a
+  vállalt kockázatok összhangban vannak-e vele.
+  \item \textbf{Kockázati étvágy} (risk appetite): mennyi kockázatot vállal a szervezet stratégiai céljai érdekében. Mennyiségi része a
+  legrosszabb esetre vállalt veszteség (vállalati szintű VaR vagy ES adott horizonttal és megbízhatósági szinttel; pl.\ AA minősítés
+  megőrzése: az 50 milliárd \$-t meghaladó éves veszteség valószínűsége legfeljebb 0,03\%), minőségi része a hírnév-, minősítési,
+  megfelelési és jogi kockázat. Fontos eleme a koncentráció korlátozása (egy adósra, ágazatra, piaci változóra).
+\end{itemize}
+\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+\textbf{Alapkezelő kockázati étvágya} (Hull 24.1): a portfólió $\beta$ hányadát a piacba, $1-\beta$ hányadát kockázatmentesen fekteti,
+így $\mu_P=(1-\beta)R_F+\beta R_M$, $\sigma_P=\beta\sigma_M$. Normális hozamot feltételezve a $p$ valószínűséggel meghaladott $R$
+hozamhoz ($N\big((R-\mu_P)/\sigma_P\big)=1-p$) tartozó béta
+\[\beta=\frac{R-R_F}{R_M-R_F+N^{-1}(1-p)\,\sigma_M}.\]
+Handout: $p=90\%$, $R=-20\%$, $R_M=11{,}92\%$, $\sigma_M=17{,}63\%$ (S\&P 500, 1970--2013), $R_F=3\%$ $\Rightarrow$
+$\beta=\frac{-0{,}23}{0{,}0892-1{,}2816\cdot0{,}1763}=1{,}68$ (a vagyon 168\%-a a piacon, 68\% kockázatmentes hitelből).
+Hull: $p=95\%$, $R=-10\%$, $R_M=12{,}45\%$, $\sigma_M=16{,}88\%$, $R_F=2\%$ $\Rightarrow\beta=0{,}69$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{etvagy.pdf}
+\captionof{figure}{A handout-példa: a 10\%-os hozamkvantilis a $-20\%$-os étvágyat $\beta^*=1{,}68$-nál éri el.}
+\end{minipage}
+\begin{itemize}
+  \item \textbf{Bowman-paradoxon:} a legtöbb ágazatban negatív a kapcsolat a vállalatok kockázata és hozama között; a bajban lévő
+  cégek gyakran kevésbé indokolt kockázatot vállalnak. A hatékony határ fölé jellemzően a cég versenyelőnyére épülő stratégiai befektetések kerülnek.
+  \item \textbf{Kockázati kultúra:} a döntések fegyelmezett mérlegelése a rövid távú profit és a közép-, hosszú távú kockázat között;
+  a bónuszok halasztása és visszakövetelhetősége (clawback) ezt segíti.
+  \item \textbf{Kockázatok azonosítása:} historikus és újonnan kialakuló szcenáriók; kognitív torzítások: vágyvezérelt gondolkodás,
+  lehorgonyzás (anchoring), elérhetőség (availability), reprezentativitás, a feltételes valószínűség megfordítása, elsüllyedt költség.
+  \item \textbf{Stratégiai kockázatkezelés} -- válaszok egy azonosított kockázatra: elkerülés (kilépés), csökkentés, a tervek
+  módosítása, megosztás/biztosítás, elfogadás.
+\end{itemize}
+
+\section{Cash-flow at Risk (CFaR) és Earnings at Risk (EaR)}
+\begin{defbox}[Definíció: kockáztatott pénzáramlás (CFaR) és kockáztatott eredmény (EaR)]
+A CFaR egy adott jövőbeli időszak (pl.\ év) pénzáramlásának a várható (vagy tervezett) értékétől való elmaradása, amelyet a kockázati
+tényezők (árfolyam, kamatláb, árupiaci ár) változása miatt adott megbízhatósági szinten nem lépünk túl:
+\[\mathrm{CFaR}_{\alpha}(t)=E[CF_t]-q_{1-\alpha}(CF_t),\]
+ahol $q_{1-\alpha}(CF_t)$ a $t$.\ időszaki pénzáramlás eloszlásának $(1-\alpha)$-kvantilise (95\%-on az 5\%-os kvantilis). Az EaR
+ugyanez a számviteli eredményre (pl.\ éves nyereség, EBITDA). A \emph{szemináriumi megoldás} CFaR-ként (az EaR-feladatban VaR-ként)
+magát a $q_{1-\alpha}(CF_t)$ kvantilist közli, a várható értéket külön.
+\end{defbox}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{2.0cm}XX@{}}
+\toprule
+ & \textbf{VaR (piaci kockázat)} & \textbf{CFaR / EaR (vállalati kockázat)} \\
+\midrule
+Mért változó & állomány: a pozíció \emph{piaci értékének} változása & folyam: egy időszak \emph{pénzáramlása} vagy eredménye \\
+Horizont & rövid (1--10 nap): a pozíció lezárásához szükséges idő & hosszú (negyedév, év, több év): tervezési horizont,
+periódusonként külön érték \\
+Feltevés & a pozíció a horizonton változatlan, piaci áron likvidálható & a működés folytatódik, a működési kitettség nem zárható le \\
+Módszer & analitikus, historikus szimuláció, MC a piaci árakra & a pénzáramlást hajtó kockázati tényezők \emph{pályáinak} szimulációja
+(MC vagy bootstrap), majd a CF-modell kiértékelése \\
+Eloszlás & rövid távon közel normális lehet & nemlineáris CF-függvény, hosszú horizont: ferde, nem normális \\
+Felhasználó & bankok, kereskedési könyv, tőkekövetelmény & nem pénzügyi vállalatok: treasury, ERM, fedezési stratégia,
+likviditástervezés \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{A számítás lépései:} (1) pénzáramlás-modell: mely tételek mely kockázati tényezőktől függenek (kitettségtérkép); (2) a tényezők
+sztochasztikus modellje (pl.\ lognormális, volatilitás, korreláció, trend); (3) korrelált szimuláció Cholesky-felbontással;
+(4) periódusonkénti pénzáramlás minden pályán; (5) periódusonkénti eloszlás $\to$ várható érték, kvantilis, CFaR; (6) fedezési
+stratégiák összevetése (CFaR fedezéssel és nélküle). \emph{Bootstrap} változat: a historikus (együttes) havi változásokat
+visszatevéssel mintavételezzük -- megőrzi a tapasztalati eloszlást, vastag farkakat és korrelációt, de függetlenséget feltételez.
+
+\begin{defbox}[Cholesky-dekompozíció (képletgyűjtemény)]
+Szimmetrikus, pozitív definit mátrix felbontása két, egymás transzponáltjaként adódó háromszögmátrix szorzatára: $\Sigma=LL^\top$.
+Ha $u\sim N(0,I)$ független standard normálisok, akkor $x=Lu$ kovarianciamátrixa $\Sigma$. Két változóra ($u_1,u_2$ független):
+\[x_1=u_1,\qquad x_2=\rho\,u_1+\sqrt{1-\rho^2}\,u_2\quad\Rightarrow\quad \mathrm{corr}(x_1,x_2)=\rho,\ \ \mathrm{Var}(x_2)=1;\qquad
+L=\begin{pmatrix}1&0\\ \rho&\sqrt{1-\rho^2}\end{pmatrix}.\]
+\end{defbox}
+
+\textbf{Szemináriumi példa (CFaR handout 2.\ feladat).} Német vállalat 100 M USD változó kamatozású hitele (SOFR + 2\%, évente fizetve,
+5 év, egy összegben törlesztve), EURUSD $=1{,}1$, 12 havi SOFR $=4\%$. A teljes összeget (90,91 M EUR) beruházza: évi 8\%-os, EUR-ban
+fix annuitás $=90{,}91\cdot0{,}08/(1-1{,}08^{-5})=22{,}77$ M EUR. Nettó pénzáramlás EUR-ban:
+$CF_t=22{,}77-(\mathrm{SOFR}_{t-1}+2\%)\cdot100/S_t$, az 5.\ évben még $-100/S_5$ ($S_t$: EURUSD; a $t$.\ évi kamatot az év eleji SOFR
+határozza meg). Kockázati tényezők: EURUSD és SOFR trend nélküli, kétváltozós normális loghozammal ($\sigma_S=10\%$, $\sigma_r=5\%$,
+$\rho=0{,}5$); a megoldásban az éves loghozam várható értéke $-\sigma^2/2$, így $E[S_t]=S_0$ és $E[\mathrm{SOFR}_t]=\mathrm{SOFR}_0$.
+\begin{center}
+\includegraphics[width=0.94\linewidth]{cfar.pdf}
+\captionof{figure}{A szemináriumi példa 1.\ és 5.\ évi nettó pénzáramlásának eloszlása (saját szimuláció a szemináriumi megoldás
+feltevéseivel, $10^6$ futás, $\rho=0{,}5$). Mindkét eloszlás balra ferde, nem normális.}
+\end{center}
+\begin{minipage}[t]{0.43\linewidth}\vspace{4pt}\centering\small\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+M EUR & 1. & 2. & 3. & 4. & 5. év\\\midrule
+\multicolumn{6}{@{}l}{\footnotesize\emph{$q_{5\%}(CF_t)$, szemináriumi megoldás (1000 futás):}}\\
+$\rho=0{,}5$ & 16,25 & 15,97 & 15,59 & 15,44 & $-116{,}6$\\
+$\rho=-0{,}5$ & 16,31 & 15,80 & 15,38 & 15,11 & $-122{,}8$\\\midrule
+\multicolumn{6}{@{}l}{\footnotesize\emph{$E[CF_t]-q_{5\%}(CF_t)$, saját, $10^6$ futás:}}\\
+$\rho=0{,}5$ & 0,95 & 1,30 & 1,59 & 1,85 & 41,1\\
+$\rho=0$ & 0,95 & 1,42 & 1,81 & 2,15 & 41,4\\
+$\rho=-0{,}5$ & 0,95 & 1,54 & 2,01 & 2,42 & 41,8\\
+$E[CF_t]$, $\rho=0{,}5$ & 17,26 & 17,21 & 17,17 & 17,12 & $-78{,}5$\\\bottomrule
+\end{tabular}\\[3pt]
+\raggedright{\footnotesize\color{szurke} 1000 futásnál nagy a mintavételi hiba: $10^6$ futással az 5.\ évi $q_{5\%}$ $-119{,}6$, ill.\ $-120{,}4$.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+\begin{itemize}
+  \item A CFaR az idővel nő (a kvantilis évről évre lejjebb kerül, a tényezők bizonytalansága $\sqrt{t}$-vel nő); az 5.\ évet a dolláros tőketörlesztés árfolyamkockázata uralja.
+  \item \textbf{Korreláció:} pozitív $\rho$ mellett a magasabb SOFR (drágább kamat) jellemzően erősebb euróval jár, ami csökkenti a
+  kamat euróértékét: természetes fedezet, kisebb CFaR; negatív $\rho$ felerősíti a kockázatot. Az 1.\ évben a kamat már ismert
+  ($4\%+2\%$), ott csak az árfolyam számít ($\rho$-tól független).
+  \item \textbf{Nem normális:} a CF az árfolyam reciprokának (és a SOFR-nek) nemlineáris függvénye $\to$ ferde eloszlás.
+\end{itemize}
+\end{minipage}
+
+\textbf{EaR bootstrap példa (handout 3.\ feladat).} Magyar olajimportőr havonta 1 M hordót ad el fix 40 ezer Ft/hordó áron, a
+beszerzés piaci dolláráron történik, havi működési költség 50 M Ft. Éves nyereség:
+$\Pi=\sum_{m=1}^{12}\big[10^6\cdot40\,000-10^6\cdot P_m\cdot X_m-50\cdot10^6\big]$ Ft ($P_m$: olajár USD/hordó, $X_m$: USDHUF). Az
+1999 óta meglévő havi adatokból az olajár és az USDHUF \emph{ugyanazon havi} változásait együtt mintavételezzük (így marad meg a
+korreláció), a mai szintből 12 havi pályákat építünk; az eloszlásból $E[\Pi]$ és $\mathrm{EaR}_{95\%}=E[\Pi]-q_{5\%}(\Pi)$.
+Szemináriumi megoldás (a forintos olajár, $P_mX_m$ havi hozamainak mintavételezése, 1000 pálya): $E[\Pi]\approx-30{,}8$, a VaR-ként
+közölt $q_{5\%}\approx-229{,}6$ Mrd Ft (futásonként eltér).
+
+\begin{keybox}[Lényeg:]
+\begin{itemize}
+  \item Megjelenő kockázatok: működési, partner- és piaci (deviza, kamat, áru) kockázat; a devizakockázat tranzakciós, átértékelési
+  és közgazdasági. Eszközök: forward, opció, FX swap, CCS (deviza), IRS és fix--float arány (kamat), limitek, garancia, biztosítás.
+  \item Paritások: $F=S\,(1+r_{\mathrm{HUF}})/(1+r_{\mathrm{EUR}})$ (fedezett), $F=E(S)$ (fedezetlen), $E(S)=P_{\mathrm{HUF}}/P_{\mathrm{EUR}}$
+  (abszolút PPP). WACC $=w\,k_E+(1-w)\,k_D(1-T)$, $k_E=R_f+\beta\,\mathrm{ERP}$, $\beta_E=\beta_A(1+\frac{D}{E}(1-t))$.
+  \item ERM: holisztikus; a kockázati étvágyból (top-down) képez limiteket, alulról (bottom-up) ellenőriz; alapkezelőnél
+  $\beta=(R-R_F)/(R_M-R_F+N^{-1}(1-p)\sigma_M)$.
+  \item CFaR $=E[CF_t]-q_{1-\alpha}(CF_t)$: a jövőbeli \emph{pénzáramlás} elmaradása hosszú, periódusonkénti horizonton, a hajtó
+  tényezők (Cholesky-val korrelált) szimulációjával; a VaR a \emph{piaci érték} rövid távú vesztesége.
+\end{itemize}
+\end{keybox}
+
+\forrasok{Misik Sándor: Vállalati kockázatkezelés (előadás, 2026.11.24.; a félévi tervben 12.01-re volt ütemezve); CFaR handout (10.
+handout); Hull: 24. fejezet (Enterprise Risk Management); Képletgyűjtemény (Cholesky); PKK 1. előadás (kockázat a vállalatoknál).}
+\end{document}

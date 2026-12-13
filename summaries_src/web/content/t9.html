@@ -1,0 +1,217 @@
+<section id="t9" data-title="IRRBB" data-weeks="11. hét">
+<h2>Banki könyv kamatlábkockázata (IRRBB keretrendszer, NII, EVE, IRRBB kezelés eszközei, transzferárazás)</h2>
+<p class="lead">A ZH ebből a témakörből az IRRBB definícióját és helyét (banki könyv, accrual eredmény, 2. pillér), a mérési módszereket (NII, EVE, DV01 – mintazh 5. kérdés), a kamatkockázat forrásait, a kezelés eszközeit (AFS-portfólió, kamatswap, fedezeti elszámolás) és a forrás-transzferárazás (FTP) elveit kéri. A NII és az EVE összehasonlítása (időtáv, szemlélet, képlet) szinte biztos pont.</p>
+
+<details class="q" open>
+<summary>Mi a banki könyvi kamatlábkockázat (IRRBB)? A bázeli keretrendszer melyik pillérében kezelik?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Az IRRBB (interest rate risk in the banking book) a nem kereskedési (banki) könyvi tevékenységből eredő kamatlábkockázat: a kamatlábak változása a bank eredményére (earnings) és gazdasági értékére (jelenértékére, economic value) is hat.</p>
+<ul>
+<li>Lefed minden olyan eszközt és forrást, amely időarányos, elhatárolás alapú eredményt (accrual P&amp;L) termel; a piaci értékeléssel (marked-to-market, MtM) eredményt termelő tételeket nem.</li>
+<li>A szokásos üzleti tevékenység (betétgyűjtés, hitelezés) során keletkezik.</li>
+<li>A hitelintézetek fontos pénzügyi kockázata, amelyet a <strong>2. pillér</strong> (felügyeleti felülvizsgálat) keretében kezelnek: a bank saját belső eljárásában (ICAAP) méri és fedezi tőkével, a felügyelet ezt értékeli, és minimum feletti tőkét írhat elő. (Az 1. pillér minimális tőkekövetelménye a hitel-, piaci és működési kockázatra vonatkozik.)</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a különbség a kereskedési és a banki könyv, illetve az accrual és a piaci (MtM) értékelés között?</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th></th><th>Kereskedési könyv</th><th>Banki könyv</th></tr></thead>
+<tbody>
+<tr><td>Tartalom</td><td>kereskedési szándékkal tartott pozíciók: rövid távú nyereségszerzés, árjegyzés, ügyfélkiszolgálás</td><td>lejáratig tartott tételek, amelyekkel a bank aktívan nem kereskedik (hitelek, betétek, befektetési portfólió)</td></tr>
+<tr><td>Eredmény</td><td>piaci értékelés (MtM): az értékváltozás azonnal az eredményben</td><td>accrual: a kamat időarányosan kerül az eredménybe; az AFS-papírok piaci értékváltozása az OCI-ban (tőkében)</td></tr>
+<tr><td>Kamatkockázat</td><td>piaci kockázati tőkekövetelmény (1. pillér)</td><td>IRRBB (2. pillér); a banki könyvre hitelkockázati tőke</td></tr>
+</tbody>
+</table></div>
+<p>Az eltérő tőkeszámítás szabályozói arbitrázsra adott lehetőséget, ezért az FRTB szerint a besorolás a keletkezéskor dől el, átsorolás csak rendkívüli esetben, tőkeelőny nélkül lehetséges.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be az IRRBB-keretrendszert: milyen célokat szolgál, milyen mérőszámokkal és hogyan irányítják?</summary>
+<div class="a">
+<ul>
+<li><strong>Két cél:</strong> eredménystabilitás (rövid táv, mérőszáma a NII) és a gazdasági érték védelme (hosszú táv, mérőszáma az EVE); a Treasury mindkettőt együtt kezeli.</li>
+<li><strong>Mérőszámok:</strong> NII (interest rate exposure, IRE), EVE (economic value sensitivity, EVS), DV01; az OCI DV01 az AFS-portfólió miatti tőkekockázatot méri.</li>
+<li><strong>Eszköz:</strong> belső kamat-transzferárazás (interest rate transfer pricing, ITP): a betéti és a hitelezési egység kamatkockázatát a Treasuryhez transzferálják, a Treasury a nettó pozíciót naponta kezeli.</li>
+<li><strong>Irányítás:</strong> a limiteket a kockázatvállalási keretrendszerhez (Risk Appetite Framework) igazítva az ALCO (eszköz-forrás bizottság) állapítja meg.</li>
+<li><strong>Folyamat:</strong> módszertan (viselkedési betétmodellezés: lefutás és béta; szerződéses betétek; maradványkockázatok; mérlegduráció) → mérés (NII, EVE, DV01) → kezelés (befektetési portfólió, AFS-fedezetek, transzferárazás) → monitoring (kockázatvállalási nyilatkozat, menedzsmentlimitek).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be röviden a banki könyvi kamatlábkockázat mérésének módszereit!</summary>
+<div class="a">
+<p class="src">Mintazh, 5. kérdés (8 pont)</p>
+<ul>
+<li><strong>NII</strong> (net interest income at risk, interest rate exposure – nettó kamatjövedelem-kitettség): az előrejelzett kamatbevételek és -ráfordítások kamatlábváltozás miatti megváltozását méri. Az egyéves időszak kitettségeire (átlagos állományaira) alkalmazza a különböző kamatszcenáriókat, és az egyéves időszak pénzáramlására számítja ki a hatást; sztenderd szcenárió: a hozamgörbe adott bázisponttal (±100 bp) párhuzamos eltolódása felfelé és lefelé, illetve a görbe alakjának változása. \(\mathrm{NII}=\mathrm{NIR}_{\text{sokk}}-\mathrm{NIR}_{\text{bázis}}\) (NIR: nettó kamatbevétel). Számviteli (accrual), rövid távú eredménykockázat.</li>
+<li><strong>EVE</strong> (economic value of equity – a saját tőke gazdasági értéke): a kamatlábváltozás hatását méri a saját tőke gazdasági (piaci) értékére; \(\mathrm{EVE}=PV(\text{eszközök})-PV(\text{kötelezettségek})\), minden termék teljes élettartamára vonatkozó pénzáramlásokat diszkontálva. Itt is hozamgörbe-szcenáriókat vizsgálunk (párhuzamos eltolódás, vagy a görbe különböző pontjain eltérő változás); a \(\Delta\)EVE az alapszcenárió és két sokkszcenárió EVE-jének különbsége. Hosszú távú, értékalapú mérőszám.</li>
+<li><strong>DV01</strong> (dollar value of 1 bp): az EVE mellett a kamatozó termékek piaci értékének változását méri, ha a hozamgörbe 1 bázisponttal elmozdul: \(\mathrm{DV01}=\left(PV_{-1\mathrm{bp}}-PV_{+1\mathrm{bp}}\right)/2\). Az EVE-vel ellentétben mind a kereskedési, mind a banki könyv termékeire alkalmazzák (a Markets Treasury ezzel méri a kezelt kockázatot; OCI DV01: az AFS-portfólióra).</li>
+</ul>
+<p class="note">Tipp: mindhárom mérőszámnál írja le, mit mér, milyen időtávon és milyen sokkal (NII: 1 év, ±100 bp; EVE: teljes élettartam, ±100 bp; DV01: 1 bp).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hasonlítsa össze a NII és az EVE mutatót!</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th></th><th>NII (nettó kamatjövedelem)</th><th>EVE (saját tőke gazdasági értéke)</th></tr></thead>
+<tbody>
+<tr><td>Mit mér?</td><td>rövid távú kockázat az eredményre: a nettó kamatbevétel (NIR) adózás előtti változása</td><td>hosszú távú kockázat a franchise-értékre (tőkére): a saját tőke gazdasági értékének változása</td></tr>
+<tr><td>Szemlélet</td><td>számviteli (accrual) eredmény</td><td>gazdasági érték (jelenérték)</td></tr>
+<tr><td>Időtáv</td><td>1 (–2) év; havonta mérik</td><td>a termékek teljes élettartama (szerződéses vagy feltételezett); havonta mérik</td></tr>
+<tr><td>Képlet</td><td>\(\mathrm{NIR}_{\text{sokk}}-\mathrm{NIR}_{\text{bázis}}\)</td><td>\(\mathrm{EVE}_{\text{sokk}}-\mathrm{EVE}_{\text{bázis}}\)</td></tr>
+<tr><td>Fő tényezők</td><td>átlagos állomány, sokk mérete, futamidő és átárazási gyakoriság, (betéti) béta</td><td>duráció, az eszközök és források piaci értéke, diszkontráták, futamidő és átárazási gyakoriság</td></tr>
+<tr><td>Sztenderd sokk</td><td>±100 bp párhuzamos</td><td>±100 bp párhuzamos</td></tr>
+</tbody>
+</table></div>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan számítjuk a NII-t, és mik a fő meghatározó tényezői?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A NII jövedelemalapú mutató: a banki könyv kamatkitettsége miatti lehetséges számviteli (accrual) eredményváltozás. \(\mathrm{NIR}=\) az eszközök kamatbevételei \(+\) a források (előjeles) kamatfizetései; \(\mathrm{NII}=\mathrm{NIR}_{\text{sokk}}-\mathrm{NIR}_{\text{bázis}}\), mérlegsoronként számolva és aggregálva (eszközök – források).</p>
+<p>\[ \mathrm{NII}\approx\bar{B}\cdot\beta\cdot\Delta r \]</p>
+<p>\(\bar{B}\): átlagos állomány; \(\Delta r\): kamatsokk; \(\beta\): béta, a tétel kamatának változása a piaci kamat változásához képest.</p>
+<ul>
+<li><strong>Betéti béta</strong> (deposit beta): az ügyfélkamat változása a piaci kamat változásához képest.</li>
+<li><strong>Implicit béta</strong> (nem betéti tételekre): annál nagyobb, minél rövidebb a következő átárazásig hátralévő idő.</li>
+<li><strong>Béta-padló</strong> (flooring): 0% közeli hozamoknál nagy lefelé irányuló sokkban a hozamot 0%-on padlózzák.</li>
+</ul>
+<p>Példa (előadás): 1000 $ befektetés, 6% hozam, 6 havonta árazódik át (béta = 50%), a kamat azonnal 100 bp-ot esik: bázis 60 $, sokk 55 $, \(\mathrm{NII}=-5=1000\cdot0{,}5\cdot(-1\%)\).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi az EVE és a ΔEVE? Hogyan becsülhető durációval?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Az EVE gazdasági mutató: a banki könyv kamatkitettségének lehetséges hatása a tőkére. \(\mathrm{EVE}=PV(\text{eszköz-CF})-PV(\text{forrás-CF})\) (piaci érték = jelenérték), a termékek teljes élettartamára; \(\Delta\mathrm{EVE}=\mathrm{EVE}_{\text{sokk}}-\mathrm{EVE}_{\text{bázis}}\).</p>
+<p>\[ \Delta\mathrm{EVE}\approx-\left(D_A\,A-D_L\,L\right)\Delta y \]</p>
+<p>\(A\), \(L\): az eszközök és források piaci értéke; \(D_A\), \(D_L\): módosított durációjuk; \(\Delta y\): hozamváltozás.</p>
+<p>Példa (előadás): \(A=1000\), \(D_A=1\) év; \(L=800\), \(D_L=2\) év; a kamat 100 bp-ot esik: \(A\to1010\), \(L\to816\), EVE: \(200\to194\), \(\Delta\mathrm{EVE}=-6\) – az eszközök értéke kevésbé nőtt, mint a forrásoké (a források durációja hosszabb).</p>
+<p class="note">Tipp: az EVE akkor csökken kamatcsökkenéskor, ha a források (súlyozott) durációja nagyobb, mint az eszközöké.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan hat a kamatemelés az egyes mérlegtételeken keresztül a NII-re és az EVE-re?</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th>Tétel</th><th>Hatás az eredményre (NII)</th><th>Hatás a gazdasági értékre (EVE)</th></tr></thead>
+<tbody>
+<tr><td>Rövid átárazású hitelek (eszköz)</td><td>erős javulás</td><td>a pozitív EV kissé csökken</td></tr>
+<tr><td>Rövid lejáratú lekötött betétek</td><td>erős romlás</td><td>a negatív EV kissé csökken</td></tr>
+<tr><td>Lejárat nélküli betétek (NMD), indexált</td><td>erős romlás</td><td>a negatív EV kissé csökken</td></tr>
+<tr><td>Lejárat nélküli betétek (NMD), menedzselt</td><td>gyenge romlás (a bétától függően)</td><td>a negatív EV erősen csökken</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>NII:</strong> az előadás mérlegén a kamatemelés növeli a nettó kamatbevételt, mert az eszközök bétája nagyobb a forrásokénál (a kamatemelést a bank lassan érvényesíti a menedzselt NMD-k kamatában).</li>
+<li><strong>EVE:</strong> a kamatemelés gazdasági értéket teremt, mert a források negatív EV-je jobban csökken, mint az eszközök pozitív EV-je. Oka a menedzselt NMD-k modellezett lefutási profilja (run-off) és alacsony bétája: minél alacsonyabb a béta, annál kevésbé hat a piaci kamat az ügyfélkamatra, annál hosszabb a forrás effektív durációja és érzékenyebb az EV-je.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a DV01 és az OCI DV01? Miben különbözik a DV01 az EVE-től?</summary>
+<div class="a">
+<p class="def"><strong>DV01</strong> (dollar value of a basis point): értékérzékenységi mérőszám, a portfólió értékének változása 1 bp-os kamatelmozdulásra:</p>
+<p>\[ \mathrm{DV01}=\frac{PV_{-1\mathrm{bp}}-PV_{+1\mathrm{bp}}}{2} \]</p>
+<ul>
+<li>Az EVE-vel ellentétben a kereskedési és a banki könyv termékeire is alkalmazzák; a Markets Treasury ezzel méri az általa kezelt kockázatot, és naponta kezeli.</li>
+<li>Az EVE sztenderd sokkja ±100 bp és a teljes banki könyvre vonatkozik; a DV01 pillanatnyi, kis elmozdulásra vonatkozó érzékenység.</li>
+</ul>
+<p class="def"><strong>OCI DV01:</strong> az értékesíthető (available for sale, AFS) értékpapírok piaci értékének 1 bp-os kamatváltozás hatására bekövetkező változása, amely az egyéb átfogó jövedelemben (other comprehensive income, OCI), így a CET1-tőkében jelenik meg; az AFS-portfólió miatti tőkekockázatot méri.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen forrásai (típusai) vannak a banki könyvi kamatlábkockázatnak?</summary>
+<div class="a">
+<p>A kamatkockázat forrása az eszközök és források lejáratának, átárazásának, referencia-kamatlábának és opciós jellemzőinek eltérése.</p>
+<ul>
+<li><strong>Átárazási (gap) kockázat:</strong> az eszközök és források lejárata, átárazási időpontja eltér; pl. rövid betétekből finanszírozott hosszú, fix kamatozású hitelek esetén kamatemeléskor a forrás drágul, a nettó kamatmarzs csökken (Hull: az 1980-as évek amerikai takarékszövetkezeti csődjei). Kezelése: a lejáratok illesztése, swapok; mérése lejárati sávonként (GAP-menedzsment, sávonkénti delta).</li>
+<li><strong>Hozamgörbe- (görbe-) kockázat</strong> (curve risk): a hozamgörbe alakjának nem párhuzamos változásából eredő tőkekockázat (bull/bear laposodás, meredekedés).</li>
+<li><strong>Báziskockázat</strong> (basis risk): az eltérő referencia-, deviza- és futamidő-görbék közötti viszony változásából eredő eredmény- vagy tőkekockázat; mérése a különböző görbék ±100 bp-os sokkjaival számolt NII és EVE.</li>
+<li><strong>Opciós kockázat</strong> (optionality risk): beágyazott opciókból ered; pl. jelzáloghitelek és hitelkeretek előtörlesztése kamatcsökkenéskor rövidíti a lejáratot, csökkentve a kamatbevételt és a gazdasági értéket.</li>
+</ul>
+<p>Kiegészítő eszköz a globális stresszteszt (GSST): a bank pénzügyi helyzetét kedvezőtlenül érintő piaci és makrogazdasági sokkok (historikus vagy hipotetikus) kombinációi.</p>
+<p class="note">A bázeli (BCBS) terminológiában a gap kockázat a párhuzamos és a nem párhuzamos (görbe) elmozdulásokat is magában foglalja; a fő források: gap, bázis, opciós kockázat.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen kamatsokk-szcenáriókat alkalmazunk az IRRBB mérésében?</summary>
+<div class="a">
+<ul>
+<li><strong>Belső sztenderd szcenárió</strong> (előadás): ±100 bp párhuzamos eltolás felfelé és lefelé (NII és EVE); DV01-nél ±1 bp.</li>
+<li><strong>Bázeli sztenderd sokkszcenáriók</strong> (hat darab): párhuzamos fel, párhuzamos le, meredekebb (steepener), laposabb (flattener), rövid kamatok fel, rövid kamatok le. A devizánként rögzített \(\bar R_p,\bar R_r,\bar R_h\) sokkméretekkel (szemináriumi EUR-példa: 225, 350, 200 bp):</li>
+</ul>
+<p>\[ \Delta R_p=\pm\bar R_p,\qquad \Delta R_r(t)=\pm\bar R_r\,e^{-t/4},\qquad \Delta R_h(t)=\pm\bar R_h\left(1-e^{-t/4}\right) \]</p>
+<p>\[ \text{steepener: }-0{,}65\,|\Delta R_r(t)|+0{,}9\,|\Delta R_h(t)|,\qquad \text{flattener: }+0{,}8\,|\Delta R_r(t)|-0{,}6\,|\Delta R_h(t)| \]</p>
+<p>\(t\): lejárat (év); \(r\): rövid, \(h\): hosszú kamatsokk. A banki könyvi pénzáramlások jelenértéke a benchmark zérókupon-görbéből (lineáris interpolációval): \(PV=\sum_i CF_i/(1+r(t_i))^{t_i}\); a veszteség \(PV_{\text{bázis}}-PV_{\text{sokk}}\), szcenáriónként.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen eszközei vannak az IRRBB kezelésének?</summary>
+<div class="a">
+<p>A Treasury három eszközzel egyensúlyozza a banki könyvből eredő kamatkockázatot:</p>
+<ul>
+<li><strong>AFS-kötvények vásárlása:</strong> jellemzően fix kamatozású kötvények; céljuk a stabil kamatbevétel és az eszközoldali duráció növelése; szükség esetén eladhatók vagy repóban fedezetként használhatók; FVOCI-elszámolás. A hosszú lejáratú AFS vétele csökkenti az eszközoldal bétáját (fedezi az alacsony bétájú betétek NII-kockázatát), és növeli az eszközoldal durációját (fedezi a hosszú durációjú betétek EVE-kockázatát).</li>
+<li><strong>Kamatderivatívák (IRS):</strong> kötvényvásárlás helyett változó kamatot cserélnek fixre a források durációjának fedezésére; ha az eszközoldali duráció túl hosszú, fordított irányú swappal (változót kap, fixet fizet) rövidíthető. FVPNL (MtM) elszámolás: nincs OCI-hatás, de eredményvolatilitást okozhat – ezt a valósérték-fedezeti elszámolás csökkentheti.</li>
+<li><strong>Fedezeti elszámolási program</strong> (hedge accounting): a fedezett tétel és a fedezeti ügylet eredményhatásának összehangolása.</li>
+</ul>
+<p>Mindezt a transzferárazás (a kockázat központosítása a Treasurynél) és az ALCO által jóváhagyott, a kockázatvállalási keretrendszerhez igazított limitek egészítik ki. Hull: az eszköz-forrás menedzsment (ALM) feladata a nettó kamatmarzs stabilan tartása, pl. a lejáratok illesztésével.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a fedezeti elszámolás (hedge accounting), és milyen típusai vannak?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Olyan számviteli kezelés, amely a fedezeti ügylet és a fedezett tétel eredményhatását ugyanabban az időszakban és ugyanott (P&amp;L vagy OCI) mutatja ki, így csökkenti a fedezés miatti eredményvolatilitást. Nélküle (gazdasági fedezés) a derivatíva valósérték-változása az eredményt terheli.</p>
+<ul>
+<li><strong>FVOCI-tételek</strong> (AFS): a kupon időarányos része és a névérték–vételár különbözet amortizációja a P&amp;L-be, az amortizált és a piaci ár különbsége az OCI-ba kerül (nem realizált, a tőkében); lejárat előtti eladáskor a felhalmozott OCI a P&amp;L-be kerül át.</li>
+<li><strong>Valósérték-fedezet</strong> (fair value hedge): a fedezeti ügylet és a fedezett tétel (fedezett kockázatból eredő) értékváltozása is a P&amp;L-ben jelenik meg, így kioltják egymást.</li>
+<li><strong>Cash-flow-fedezet</strong>: a fedezeti ügylet eredménye előbb az OCI-ba, majd a fedezett tétel eredményhatásával együtt a P&amp;L-be kerül.</li>
+<li><strong>Külföldi nettó befektetés fedezete</strong>: OCI, a befektetés eladásakor P&amp;L.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a forrás-transzferárazás (FTP)? Mi a célja, és milyen a megfelelő transzferár?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Az FTP (funds transfer pricing) alapelve az IRRBB szempontjából, hogy a kamatkockázatot az üzletágaktól a Treasuryhez (Markets) transzferálják. A transzferár az a kamatláb, amelyen a Treasury finanszírozza az eszközt, illetve befekteti a forrást.</p>
+<p>A betétgyűjtő egység a forrást kockázatmentes rátán „befekteti” a Treasurynél, a hitelező egység kockázatmentes rátán „finanszírozza” magát – így mindkettő kamatkockázata semlegesítődik; a finanszírozási és befektetési igény, valamint a kamatfedezési profil a Treasuryhez kerül.</p>
+<p><strong>Céljai:</strong></p>
+<ol>
+<li>a valódi finanszírozási költség tükrözése;</li>
+<li>a kockázati elemek (hitel-, likviditási, kamat-, működési kockázat) szétválasztása;</li>
+<li>a jövedelmezőség üzletáganként értékelhető;</li>
+<li>helyes jövedelmezőség.</li>
+</ol>
+<p><strong>A megfelelő transzferár:</strong> piaci alapú (arm's length); ösztönöz a forrásköltség csökkentésére; lehetővé teszi, hogy az üzletágak beárazzák a forrásköltséget; megfelelő benchmark az ügyfélügyletekhez; beépíti a kamat- és likviditáskockázat-kezelési keretet; a piaci kamatkockázat központi fedezésével minimalizálja a kamatvolatilitás hatását az accrual üzletágakra.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a forrás-transzferárazás modelljét egy banki példán!</summary>
+<div class="a">
+<p><strong>Modell:</strong> forrásnyújtók (ügyfélbetétek) → finanszírozási központ (Treasury, pénz- és tőkepiaci forrásbevonással) → forrásfelhasználók (ügyfélhitelek). A valós pénzáramlás mellett virtuális forrásáramlás, a kockázat valós áramlása és a kockázati költség virtuális áramlása zajlik.</p>
+<p><strong>Banki lánc példa</strong> (előadás):</p>
+<ul>
+<li>A ügyfél 100 $ kamatmentes folyószámla-betétjéért a betéti egység az O/N benchmark (1%) transzferárat kapja a Treasurytől.</li>
+<li>A Treasury 50 $-t SOFR-en (1%) ad a hitelező egységnek, amely B ügyfélnek 2,5%-os folyószámlahitelt nyújt.</li>
+<li>A maradékból 30 $ bankközi kihelyezés (1%), 20 $ 5 éves állampapír (5%).</li>
+<li>A SOFR-forrás a bankközi piacon elméletileg korlátlan, ezért helyes benchmark az ügyfélárazáshoz.</li>
+</ul>
+<p><strong>Brókerdílereknél</strong> a finanszírozás fedezett (repó, értékpapír-kölcsönzés; a ráta pool-kalkulátor szerint), belső és fedezetlen (adósság, tőke; jellemzően WACC-on terhelve) források keveréke, pl. 100 $ kötvényből 85 $ repón, 15 $ fedezetlenül finanszírozva.</p>
+</div>
+</details>
+</section>

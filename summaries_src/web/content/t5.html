@@ -1,0 +1,400 @@
+<section id="t5" data-title="Hitelkockázat" data-weeks="7–9. hét">
+<h2>Hitelkockázat (mérése, PD becslés modelljei, hitelkockázati kockáztatott érték számítás, partnerkockázat, szabályozói előírások)</h2>
+<p class="lead">A legnagyobb témakör. A ZH a hitelkockázat fogalmát és paramétereit (PD, LGD, EAD, EL, UL), a PD becslésének három forrását (historikus adatok, felárak/CDS, strukturális modellek), a Merton/KMV-modellt a feltevésekkel (mintazh 1.), a sztenderd és IRB módszert a Vasicek/ASRF-alapú tőkefüggvénnyel, a CreditMetrics lépéseit, valamint a partnerkockázatot, a CVA/DVA-t és a rossz/jó irányú kockázatot (mintazh 3.) kérdezi. Képleteknél minden jelölést meg kell tudni nevezni.</p>
+
+<h3>Alapfogalmak</h3>
+
+<details class="q" open>
+<summary>Mi a hitelkockázat? Miben különbözik a csődkockázattól? Soroljon fel hitelkockázati altípusokat!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A hitelkockázat a szerződéses partnerek nem (vagy nem a szerződési feltételek szerinti) teljesítéséből, azaz a pénzügyi szervezettel szemben fennálló (mérlegen belüli vagy kívüli) kötelezettségek részleges vagy teljes mulasztásából eredő, a jövedelmezőséget és a tőkehelyzetet érintő veszteségek veszélye (MNB ICAAP-kézikönyv).</p>
+<ul>
+<li><strong>Csődkockázat (default risk):</strong> annak valószínűsége, hogy az adós (a partner, pl. a határidős ügylet másik fele, vagy a vállalat vevője) nem tudja teljesen megfizetni tartozását.</li>
+<li><strong>Hitelkockázat (credit risk):</strong> ennél tágabb: a piac által érzékelt csődvalószínűség menet közbeni változásából eredő veszteség is beletartozik (változik a minősítés, a kockázatmentes hozam fölötti felár, így az eszköz értéke), csőd nélkül is.</li>
+<li><strong>Default (nemteljesítés):</strong> értékpapírnál, derivatívánál a fizetés elmarad a határidőben (pl. 30 nap türelmi idő után); hitelszerződésnél lazább, bázeli definíció (pl. 90 napos késedelem).</li>
+</ul>
+<p><strong>Altípusok (MNB 14/2021. ajánlás):</strong></p>
+<ul>
+<li><strong>hitelezési kockázat:</strong> hitel- és pénzkölcsön-nyújtás, pénzügyi lízing, kezesség, garancia, követelésvásárlás kockázata;</li>
+<li><strong>partnerkockázat:</strong> a (jellemzően derivatív) ügylet partnere a pénzáramlások végleges elszámolása előtt nem teljesít;</li>
+<li><strong>kibocsátói kockázat:</strong> értékpapír kibocsátójával szemben, beleértve a hitelminőség romlása miatti értékcsökkenést;</li>
+<li><strong>elszámolási kockázat:</strong> a bank teljesít, de az elszámolási rendszeren keresztül nem kapja meg az ellenértéket.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mik a hitelkockázat paraméterei (PD, LGD, EAD)? Mi a várható és a nem várt veszteség?</summary>
+<div class="a">
+<ul>
+<li><strong>PD</strong> (probability of default, %): annak valószínűsége, hogy adott időtávon (pl. 1 év) belül az adott partnernél default következik be.</li>
+<li><strong>LGD</strong> (loss given default, %) \(=1-R\): a default után a megtérülések (recovery, \(R\)) után fennmaradó veszteség az EAD százalékában; gyakran fixnek tekintjük. Kötvénynél \(R\) a default után kb. 30 nappal jegyzett ár a névérték százalékában.</li>
+<li><strong>EAD</strong> (exposure at default, Ft): a default időpontjában (várhatóan) fennálló teljes követelés; hitelnél adott (fennálló tőke), derivatívánál modellezni kell (a defaultkor várható pozitív piaci érték).</li>
+</ul>
+<p>\[ \mathrm{EL}=\mathrm{PD}\cdot\mathrm{LGD}\cdot\mathrm{EAD},\qquad \mathrm{UL}=\mathrm{VaR}_{99{,}9\%}-\mathrm{EL} \]</p>
+<ul>
+<li>A hitelkockázat (a veszteség várható értékének jelenértéke) négy tényezője: PD, LGD, EAD és a diszkontráta.</li>
+<li><strong>Várható veszteség (EL):</strong> a bank az árazásba (kamatfelár) építi be, illetve céltartalékkal fedezi.</li>
+<li><strong>Nem várt veszteség (UL):</strong> az EL fölötti veszteség adott megbízhatósági szinten; ezt kell a tőkének fedeznie.</li>
+<li>A megtérülés a szenioritástól függ (Moody's 1983–2021: első zálogjogú kötvény 54,6%, fedezetlen szenior 38,0%, junior alárendelt 22,3%), és negatívan korrelál a csődrátával.</li>
+</ul>
+</div>
+</details>
+
+<h3>A csődvalószínűség (PD) becslése</h3>
+
+<details class="q" open>
+<summary>Milyen forrásokból becsülhető a csődvalószínűség? Hasonlítsa össze a módszereket!</summary>
+<div class="a">
+<div class="scroll">
+<table>
+<thead><tr><th></th><th>Historikus adatok (minősítés)</th><th>Hitelfelárak, CDS (aktuáriusi szemlélet)</th><th>Strukturális modellek (Merton, KMV)</th></tr></thead>
+<tbody>
+<tr><td>Bemenet</td><td>a minősítők (S&amp;P, Moody's, Fitch) kumulatív csődráta-táblái, átmenetmátrix; belső minősítés</td><td>kötvényhozam-felár, CDS-spread, feltételezett megtérülési ráta</td><td>részvényár (piaci kapitalizáció), részvényvolatilitás, adósság, kockázatmentes kamat</td></tr>
+<tr><td>PD típusa</td><td>valós világbeli, ciklussemleges (TTC) jellegű</td><td>kockázatsemleges</td><td>\(N(-d_2)\): kockázatsemleges; \(\mu_A\)-val, ill. KMV-leképezéssel valós (EDF)</td></tr>
+<tr><td>Előny</td><td>hosszú idősor, egyszerű; hitel-VaR-hoz, forgatókönyvekhez</td><td>piaci alapú, gyorsan reagál; hiteltermékek árazásához</td><td>vállalatspecifikus, ciklusfüggő (PIT), gyorsan követi a piaci információt</td></tr>
+<tr><td>Hátrány</td><td>ritkán változik; azonos minősítés = azonos PD</td><td>a likviditási és kockázati prémium miatt felülbecsli a valós PD-t</td><td>csak tőzsdei cégekre; az eszközérték nem figyelhető meg</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan becsülhető a PD historikus adatokból? Hogyan változik az éves csődvalószínűség az idővel?</summary>
+<div class="a">
+<ul>
+<li><strong>Minősítési skála</strong> (S&amp;P): AAA, AA, A, BBB, BB, B, CCC/C (Moody's: Aaa, Aa, A, Baa, Ba, B, Caa). BBB−/Baa3-ig befektetési kategória, alatta spekulatív (bóvli). A minősítők a stabilitásra törekednek (rate through the cycle), ezért a minősítés ritkán változik.</li>
+<li><strong>Kumulatív átlagos csődráta-tábla:</strong> megmutatja, hogy adott kezdeti minősítésű vállalat mekkora valószínűséggel megy csődbe \(t\) éven belül. Pl. BBB: 0,16% 1 éven, 0,43% 2 éven belül, így a 2. évre jutó (feltétel nélküli) PD 0,43 − 0,16 = 0,27%.</li>
+<li><strong>Időbeli lefutás:</strong> jó minősítésnél az éves PD az idővel <em>nő</em> (a helyzet romolhat); rossz minősítésnél <em>csökken</em> (ha a cég túléli a kritikus első 1–2 évet, javul). CCC/C esetén az 1–4. évre 28,30%, 10,03%, 5,09%, 2,94%.</li>
+<li>Az így kapott PD valós világbeli: hitel-VaR-hoz és forgatókönyv-elemzéshez használható.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a feltételes és a feltétel nélküli csődvalószínűség, a túlélési valószínűség és az intenzitás (hazard rate)?</summary>
+<div class="a">
+<p>\(Q(t)\): kumulatív csődvalószínűség \(t\)-ig; \(V(t)=1-Q(t)\): <strong>túlélési valószínűség</strong>.</p>
+<ul>
+<li><strong>Feltétel nélküli PD</strong> a \((t_1,t_2]\) időszakra (a 0. időpontból nézve): \(Q(t_2)-Q(t_1)=V(t_1)-V(t_2)\).</li>
+<li><strong>Feltételes PD</strong> (feltéve, hogy \(t_1\)-ig nem volt csőd): \(\dfrac{Q(t_2)-Q(t_1)}{V(t_1)}\).</li>
+<li><strong>Intenzitás (hazard rate)</strong> \(\lambda(t)\): \(\lambda(t)\Delta t\) a \((t,t+\Delta t]\) időszakbeli csőd valószínűsége, feltéve, hogy korábban nem volt csőd.</li>
+</ul>
+<p>\[ V(t)=e^{-\int_0^t\lambda(\tau)\,d\tau},\qquad Q(t)=1-e^{-\bar\lambda(t)\,t} \]</p>
+<p>\(\bar\lambda(t)\): az átlagos intenzitás 0 és \(t\) között. Évi állandó \(p\) feltételes PD-nél \(V(n)=(1-p)^n\), az \(n\)-edik év feltétel nélküli PD-je \(p(1-p)^{n-1}\).</p>
+<p><strong>Példa (CCC/C):</strong> a 3. év feltétel nélküli PD-je 43,42 − 38,33 = 5,09%; a 2. év végéig a túlélés 61,67%, így a 3. év feltételes PD-je 5,09 / 61,67 = 8,25%.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan becsülhető a PD a hitelfelárakból (aktuáriusi szemlélet)?</summary>
+<div class="a">
+<p class="def"><strong>Aktuáriusi szemlélet.</strong> A csődvalószínűséget a kockázatos kötvények hozamgörbéiből (a kockázatmentes hozam fölötti felárból) vagy a CDS-felárból vezeti le: a felár a várható csődveszteség „biztosítási díja”. Kockázatos kötvény árazása: (a) a kockázatsemleges PD becslése, (b) a várható kifizetés kiszámítása, (c) diszkontálás a kockázatmentes kamattal.</p>
+<p>\[ \mathrm{PV}(\text{hitelveszteség})=B^{*}-B,\qquad \bar\lambda(T)\approx\frac{s(T)}{1-R} \]</p>
+<p>\(B^*\): a kockázatmentes, \(B\): a kockázatos kötvény ára; \(s(T)\): \(T\) lejáratú hitelfelár (CDS-spread vagy kötvényhozam-felár); \(R\): megtérülési ráta; \(\bar\lambda\) egyben az átlagos éves PD becslése a teljes időszakra.</p>
+<ul>
+<li>1 éves CDS-re \(s=\mathrm{PD}\cdot\mathrm{LGD}\), azaz \(\mathrm{PD}=s/\mathrm{LGD}\). Pl. 400 bp, \(R=25\%\): PD = 0,04 / 0,75 = 5,33%.</li>
+<li>Zéró kuponos kötvénynél: \(Q=\big(1-e^{-(y-r)T}\big)/(1-R)\). Pl. \(y=5{,}5\%\), \(r=5\%\), \(T=5\), \(R=0\): \(Q=2{,}47\%\) (5 évre).</li>
+<li>Lejárati szerkezet: 3, 5, 10 éves CDS-felár 50, 60, 100 bp, \(R=60\%\) → \(\bar\lambda\) = 1,25%, 1,5%, 2,5%; a 4–5. évre \((5\cdot 1{,}5-3\cdot 1{,}25)/2=1{,}875\%\).</li>
+</ul>
+<p class="note">Tipp: a felárakból kapott PD kockázatsemleges, nem valós világbeli.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a különbség a valós és a kockázatsemleges csődvalószínűség között? Miért nagyobb a kockázatsemleges? Melyiket mire használjuk?</summary>
+<div class="a">
+<ul>
+<li><strong>Valós világbeli (fizikai) PD:</strong> historikus csődadatokból becsült.</li>
+<li><strong>Kockázatsemleges PD:</strong> kötvényárakból vagy CDS-felárakból visszaszámolt.</li>
+</ul>
+<p>A kockázatsemleges PD jóval nagyobb, és a különbség a minősítés romlásával nő (Hull, 7 éves átlagos intenzitás: BBB historikus 0,33%, kötvényfelárból 2,13% évente).</p>
+<p><strong>Okai:</strong></p>
+<ol>
+<li>a vállalati kötvények viszonylag illikvidek;</li>
+<li>a kereskedők szubjektív PD-je magasabb lehet a historikus becslésnél;</li>
+<li><strong>(legfontosabb)</strong> a kötvények nem függetlenül mennek csődbe: a csődráták évről évre erősen ingadoznak, ez nem diverzifikálható szisztematikus kockázat, amiért a befektetők kockázati prémiumot várnak;</li>
+<li>a kötvényhozamok erősen ferdék, korlátos felértékkel, ezért az egyedi kockázat is nehezen diverzifikálható, és a piac beárazhatja.</li>
+</ol>
+<p><strong>Használat:</strong> kockázatsemleges PD a hiteltermékek (hitelderivatívák) árazásához és a csődköltség jelenértékéhez; valós PD a hitelkockázati VaR-hoz és a forgatókönyv-elemzéshez.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a hitel-nemteljesítési csereügylet (CDS)? Mutassa be a működését és az elszámolás módjait!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A CDS egy meghatározott adós (referenciaegység) csődkockázata ellen védelmet nyújtó megállapodás. A <em>védelem vevője</em> a lejáratig vagy a hitelesemény bekövetkeztéig rendszeres díjat fizet (CDS-spread: évi díj a névérték százalékában, jellemzően negyedévente utólag), a <em>védelem eladója</em> hitelesemény esetén \(N\cdot(1-R)\) összeget fizet.</p>
+<ul>
+<li><strong>Fogalmak:</strong> referenciaegység (reference entity), hitelesemény (credit event, pl. fizetés elmaradása, adósság-átstrukturálás, csőd), névérték, legolcsóbban szállítható kötvény (cheapest-to-deliver: több azonos szenioritású kötvény is szállítható, a vevő a legolcsóbbat választja), megtérülési ráta (a kötvény csőd utáni értéke a névérték százalékában).</li>
+<li><strong>Elszámolás:</strong> <em>fizikai</em> (a vevő névértéken eladhatja a referenciaegység kötvényeit) vagy egyre inkább <em>pénzbeli</em> (aukció határozza meg a kifizetést). Csődkor a vevő még megfizeti az időarányos díjat.</li>
+<li><strong>Példa:</strong> 5 éves, 100 millió $, 90 bp, negyedéves díj: 225 000 $ negyedévente. Csőd 3 év 1 hónap után, \(R=40\%\): a vevő 75 000 $ időarányos díjat fizet, az eladó 60 millió $-t.</li>
+<li><strong>Előnyei:</strong> a hitelkockázat a piaci kockázathoz hasonlóan kereskedhető, harmadik félre átruházható, diverzifikálható.</li>
+<li><strong>Indexek:</strong> CDX NA IG, iTraxx Europe: 125–125 befektetési kategóriájú cég, egyenlő súllyal; egy csőd után az éves díj 1/125-ödével csökken.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan árazzuk a CDS-t? Milyen kapcsolat van a CDS-spread és a kötvényhozam-felár között?</summary>
+<div class="a">
+<p class="def"><strong>Árazási elv.</strong> A díjfizetések (díjláb) várható jelenértéke egyenlő a csődkifizetés (védelmi láb) várható jelenértékével, kockázatsemleges PD-kkel. Névérték 1, díj az év végén, csőd az év közepén:</p>
+<p>\[ s\cdot\left[\sum_i V(t_i)\,e^{-rt_i}+\sum_i q_i\cdot\tfrac12\,e^{-r(t_i-0{,}5)}\right]=\sum_i q_i\,(1-R)\,e^{-r(t_i-0{,}5)} \]</p>
+<p>\(s\): CDS-spread; \(V(t_i)\): túlélési valószínűség; \(q_i\): az \(i\)-edik év feltétel nélküli PD-je; a második tag a csődkori időarányos díj; \(r\): kockázatmentes kamat; \(R\): megtérülési ráta.</p>
+<p><strong>Példa:</strong> évi 2% feltételes PD, \(r=5\%\), \(R=40\%\), 5 év: \(s=0{,}0511/(4{,}0704+0{,}0426)=1{,}24\%\); ellenőrzés: \(s/(1-R)=2{,}07\%\approx\) az intenzitás.</p>
+<p><strong>CDS és kötvényhozam:</strong> \(n\) éves par vállalati kötvény + \(n\) éves CDS-védelem ≈ kockázatmentes kötvény, így CDS-spread ≈ kötvényhozam − kockázatmentes hozam (6%-os kötvény + 100 bp CDS ≈ 5%; ha a kockázatmentes hozam 4,5%, kötvényvétel + védelemvásárlás, ha 5,5%, kötvény short + védelemeladás az arbitrázs). A CDS–kötvény bázis (a két felár különbsége) a likviditás, a partnerkockázat, a CTD-opció stb. miatt nem nulla; a CDS-ből implikált kockázatmentes kamat az államkötvényhozamnál magasabb (kb. AA-s hitelfelvételi kamat).</p>
+</div>
+</details>
+
+<h3>Strukturális modellek: Merton és KMV</h3>
+
+<details class="q" open>
+<summary>Mit modellez a Merton (KMV) modell, mik a modell fő feltevései?</summary>
+<div class="a">
+<p class="src">Mintazh, 1. kérdés (8 pont)</p>
+<p class="def"><strong>Definíció.</strong> A Merton-modell a nemfizetés <em>strukturális modellje</em>, a KMV ennek a gyakorlatban alkalmazott, empirikus adatokon kalibrált változata. A vállalat egészének (eszközeinek) értékalakulásából vezeti le a vállalati értékpapírok értékét, a vállalat csődtávolságát és csődvalószínűségét, az opcióárazási elmélet segítségével.</p>
+<ul>
+<li><strong>Vállalati saját tőke = vételi opció (long call) a vállalati eszközökre</strong>; kötési ár: a hitel névértéke (\(D\)), lejárat: a hitel lejárata (\(T\)): \(E_T=\max(A_T-D,0)\).</li>
+<li><strong>Vállalati kötvény (hitel) = kockázatmentes kötvény + a vállalati eszközökre szóló eladott eladási opció (short put)</strong>: \(B_T=\min(A_T,D)=D-\max(D-A_T,0)\).</li>
+<li>Csőd, ha lejáratkor az eszközérték a hitel névértéke alá esik: \(A_T\lt D\).</li>
+</ul>
+<p><strong>Feltevések:</strong></p>
+<ol>
+<li>az eszközérték geometriai Brown-mozgást követ;</li>
+<li>az eszközérték alakulása független a tőkeszerkezettől, speciálisan a hitelállomány nagyságától;</li>
+<li>az alaptermék (vállalati eszközök) nem kereskedett, de léteznek rá szóló kereskedett származtatott értékpapírok (részvény, kötvény), így ezek árának konzisztensnek kell lennie;</li>
+<li>nincsenek tranzakciós költségek, a piacokon folyamatos a kereskedés;</li>
+<li>a kockázatmentes kamatláb konstans;</li>
+<li>a vállalat tulajdonosainak felelőssége korlátozott.</li>
+</ol>
+<p class="note">Tipp: mind a hat feltevés kell. Kritikaként: a (2) magas tőkeáttételnél problémás, a legkevésbé reális a (3), mert az eszközök piaci értéke nem figyelhető meg; ezért a modell tőzsdén jegyzett cégekre alkalmazható legjobban.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan becsülhető a csődvalószínűség a Merton- és a KMV-modellel? Mi a csődtávolság (DD) és az EDF?</summary>
+<div class="a">
+<p><strong>Kalibráció:</strong> az \(A_0\) eszközérték és a \(\sigma_A\) eszközvolatilitás nem figyelhető meg, csak a saját tőke piaci értéke (\(E_0\)) és volatilitása (\(\sigma_E\)). Két egyenletből numerikusan határozzuk meg őket:</p>
+<p>\[ E_0=A_0N(d_1)-De^{-rT}N(d_2)\ \ \text{(Black--Scholes)},\qquad \sigma_E E_0=N(d_1)\,\sigma_A A_0\ \ \text{(Itô-lemma)} \]</p>
+<p>\[ d_1=\frac{\ln(A_0/D)+(r+\sigma_A^2/2)T}{\sigma_A\sqrt{T}},\quad d_2=d_1-\sigma_A\sqrt{T},\qquad \mathrm{DD}=\frac{\ln(A_0/D)+(\mu_A-\sigma_A^2/2)T}{\sigma_A\sqrt{T}} \]</p>
+<p>\[ \mathrm{EDF}=1-N(\mathrm{DD})\ \ \text{(valós világ)},\qquad \mathrm{PD}=N(-d_2)\ \ \text{(kockázatsemleges világ)} \]</p>
+<p>\(D\): a hitel névértéke, \(T\): lejárata, \(r\): kockázatmentes kamat, \(\mu_A\): várható eszközhozam (csak a valós PD-hez kell, az árazáshoz nem). A <strong>csődtávolság (DD)</strong> azt mutatja, hány szórásnyira van a várható eszközérték a csődponttól; az <strong>EDF</strong> (expected default frequency) a várható nemfizetési gyakoriság.</p>
+<p><strong>KMV-modell</strong> (Kealhofer, McQuown, Vasicek; ma Moody's KMV): a Merton-modell gyakorlati változata; legfontosabb eleme a nagy, folyamatosan karbantartott nemfizetési adatbázis. Az EDF vállalatspecifikus (szemben a minősítésalapú becsléssel, ahol az azonos minősítésű cégek PD-je azonos); \(A_0\) és \(\sigma_A\) iteratívan adódik; bonyolultabb tőkeszerkezet is kezelhető; \(\mathrm{DD}=(A_0-\tilde D)/(\sigma_A A_0)\), ahol \(\tilde D\) a csődpont; a DD–EDF kapcsolatot empirikus adatokból becsülik.</p>
+<p><strong>Példa (Hull):</strong> \(E_0=3\), \(\sigma_E=80\%\), \(D=10\), \(T=1\), \(r=5\%\) → \(A_0=12{,}40\), \(\sigma_A=21{,}23\%\), \(\mathrm{PD}=N(-d_2)=12{,}7\%\); a hitel értéke 9,40, az ígért kifizetés jelenértéke 9,51, várható veszteség kb. 1,2%, megtérülés kb. 91%.</p>
+</div>
+</details>
+
+<h3>Szabályozói előírások: sztenderd és IRB módszer</h3>
+
+<details class="q" open>
+<summary>Hasonlítsa össze a hitelkockázati tőkekövetelmény sztenderd, alap IRB és fejlett IRB módszerét!</summary>
+<div class="a">
+<div class="scroll">
+<table>
+<thead><tr><th></th><th>Sztenderd</th><th>Alap IRB (foundation)</th><th>Fejlett IRB (advanced)</th></tr></thead>
+<tbody>
+<tr><td>Kockázati súly</td><td>a szabályozó adja (külső minősítés szerint)</td><td>belső minősítésen alapul, a súlyfüggvényt a szabályozó adja</td><td>mint az alap IRB-ben</td></tr>
+<tr><td>PD</td><td>–</td><td>bank becsli (padló 0,03%)</td><td>bank becsli (padló 0,03%)</td></tr>
+<tr><td>LGD, EAD</td><td>–</td><td>szabályozói (LGD: szenior 45%, alárendelt 75%)</td><td>bank becsli</td></tr>
+<tr><td>Futamidő (M)</td><td>–</td><td>implicit, fix (jellemzően 2,5 év)</td><td>bank becsli</td></tr>
+<tr><td>Biztosítékok</td><td>egyszerű / átfogó módszer</td><td>korlátozottan elismert</td><td>széles körben elismert</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Sztenderd súlyok (Bázel II):</strong> vállalat AAA–AA−: 20%, A: 50%, BBB és BB: 100%, B és az alatt: 150%, minősítetlen: 100%; szuverén 0–150%; lakóingatlannal fedezett jelzáloghitel 35%, egyéb lakossági 75%.</li>
+<li>A korrelációt mindegyik IRB-változatban a szabályozó adja. Tőke = 8% × RWA.</li>
+<li><strong>Példa:</strong> 10 millió $ lakossági jelzáloghitel (PD 1%, LGD 30%): RWA Bázel I szerint 5, Bázel II sztenderd szerint 3,5, IRB szerint 3,76 millió $.</li>
+</ul>
+<p class="note">Tipp: a Bázel I egységes súlyait (Cooke-ráta) és a pillérrendszert a 3. témakör tárgyalja; itt a hitelkockázati módszerek különbsége a lényeg.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi az ASRF (Vasicek-féle egyfaktoros) modell? Mik a feltevései?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Az IRB-tőkefüggvény alapja a Vasicek-féle egyfaktoros Gauss-kopula modell; szabályozói változata az ASRF (asymptotic single risk factor) modell. A kopula a változók együttes eloszlását kapcsolja össze a peremeloszlásokkal, így modellezhető a csődök korrelációs struktúrája.</p>
+<p>\[ U_i=\sqrt{\rho}\,F+\sqrt{1-\rho}\,Z_i,\qquad \mathrm{PD}_i(F)=N\!\left[\frac{N^{-1}(\mathrm{PD}_i)-\sqrt{\rho}\,F}{\sqrt{1-\rho}}\right] \]</p>
+<p>\(U_i\): az \(i\)-edik adós látens változója (eszközhozam); \(F\): közös, szisztematikus tényező (a gazdaság állapota); \(Z_i\): egyedi tényező; \(F, Z_i\sim N(0,1)\) függetlenek; \(\rho\): kopulakorreláció. Csőd, ha \(U_i\lt N^{-1}(\mathrm{PD}_i)\). A csődráta 99,9%-os percentilise a rossz \(F=-N^{-1}(0{,}999)\) forgatókönyvhöz tartozik: ez a WCDR.</p>
+<p><strong>Feltevések:</strong></p>
+<ul>
+<li><strong>aszimptotikus, végtelenül granulált portfólió:</strong> sok, egyenként kicsi, hasonló méretű kitettség, így az egyedi kockázat kidiverzifikálódik;</li>
+<li><strong>egyetlen szisztematikus kockázati tényező</strong> hat minden adósra; ekkor a kitettségenkénti tőkeigény csak a kitettség saját paramétereitől függ, és összeadható (Gordy);</li>
+<li>Gauss-kopula, kitettségosztályon belül azonos \(\rho\), amelyet a szabályozó ír elő.</li>
+</ul>
+<p>\(\rho\) két cég eszközhozamainak korrelációja, közelítőleg a részvényhozamok korrelációjából becsülhető. Független csődöknél (\(\rho=0\)) a csődráta mindig PD lenne, a valóságban évről évre ingadozik. Hátrány: a Gauss-kopula kevés farokkorrelációt tartalmaz.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be az IRB tőkefüggvényt! Mi a WCDR, és hogyan számítjuk a tőkekövetelményt?</summary>
+<div class="a">
+<p class="def"><strong>WCDR</strong> (worst case default rate): az a csődráta, amelyet 99,9% valószínűséggel nem lépünk túl a következő évben (elméletileg ezer évente egyszer előforduló csődráta). Egyéves horizont, 99,9%; a tőke a nem várt veszteséget fedezi.</p>
+<p>\[ \mathrm{WCDR}_i=N\!\left[\frac{N^{-1}(\mathrm{PD}_i)+\sqrt{\rho}\,N^{-1}(0{,}999)}{\sqrt{1-\rho}}\right] \]</p>
+<p>\[ \mathrm{EL}=\sum_i \mathrm{EAD}_i\cdot\mathrm{LGD}_i\cdot\mathrm{PD}_i,\qquad \mathrm{UL}=\sum_i \mathrm{EAD}_i\cdot\mathrm{LGD}_i\cdot(\mathrm{WCDR}_i-\mathrm{PD}_i) \]</p>
+<p><strong>Vállalati, szuverén, banki kitettség:</strong></p>
+<p>\[ \text{Tőke}=\mathrm{EAD}\cdot\mathrm{LGD}\cdot(\mathrm{WCDR}-\mathrm{PD})\cdot\mathrm{MA}\cdot 1{,}06,\qquad \mathrm{RWA}=12{,}5\cdot\text{Tőke} \]</p>
+<p>\[ \mathrm{MA}=\frac{1+(M-2{,}5)\,b}{1-1{,}5\,b},\quad b=\left[0{,}11852-0{,}05478\ln(\mathrm{PD})\right]^2,\quad \rho\approx 0{,}12\left(1+e^{-50\,\mathrm{PD}}\right) \]</p>
+<ul>
+<li>\(N\), \(N^{-1}\): standard normális eloszlásfüggvény és inverze; \(M\): hátralévő futamidő; MA: futamidő-korrekció (egy évnél hosszabb kitettség értéke leminősítés miatt is csökkenhet; \(M=1\)-nél \(\mathrm{MA}=1\)); 1,06: skálázó tényező; \(12{,}5=1/0{,}08\).</li>
+<li>\(\rho\) 0,24 (kis PD) és 0,12 (nagy PD) között, a PD-vel <em>csökken</em>: rossz adósnál a csőd inkább egyedi okú. \(\rho\) nő → WCDR nő.</li>
+<li><strong>Lakossági:</strong> nincs MA; jelzáloghitel \(\rho=0{,}15\), minősített rulírozó \(\rho=0{,}04\), egyéb \(\rho\approx 0{,}03+0{,}13\,e^{-35\,\mathrm{PD}}\).</li>
+</ul>
+<p><strong>Példa:</strong> PD = 1%, LGD = 45%, \(M=2{,}5\): \(\rho=0{,}193\), WCDR = 14,0%, MA = 1,26, tőke = 0,45 · 0,13 · 1,26 · 1,06 = 7,8% az EAD-ra, kockázati súly kb. 98%.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a különbség a TTC (through-the-cycle) és a PIT (point-in-time) csődvalószínűség között? Melyiket használja az IRB?</summary>
+<div class="a">
+<div class="scroll">
+<table>
+<thead><tr><th></th><th>TTC, ciklussemleges</th><th>PIT, ciklusfüggő</th></tr></thead>
+<tbody>
+<tr><td>Mit mér?</td><td>feltétel nélküli PD: a gazdasági ciklusra átlagolt, hosszú távú csődgyakoriság</td><td>feltételes PD: az aktuális gazdasági helyzetet tükrözi</td></tr>
+<tr><td>Vasicek-modellben</td><td>\(\mathrm{PD}=E_F[\mathrm{PD}(F)]\)</td><td>\(\mathrm{PD}(F)\) az aktuális \(F\) mellett</td></tr>
+<tr><td>Tipikus forrás</td><td>hitelminősítők, historikus csődráta-táblák</td><td>piaci, részvényár-alapú modellek (Moody's KMV, Kamakura)</td></tr>
+<tr><td>Viselkedés</td><td>stabil, ritkán változik</td><td>gyorsan követi a piaci információt</td></tr>
+<tr><td>Tőkére hatás</td><td>stabilabb tőkekövetelmény</td><td>a tőke a ciklussal mozog (recesszióban nő)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Az IRB-ben a PD- és LGD-becsléseknek feltétel nélkülinek (TTC) kell lenniük; a tőkefüggvény a TTC PD-ből számolja ki a 99,9%-os rossz forgatókönyv feltételes (PIT) PD-jét: \(\mathrm{WCDR}=\mathrm{PD}\big(F=-N^{-1}(0{,}999)\big)\). Fontos a konzisztencia: ha az EL feltételes, az UL is legyen az, és fordítva.</p>
+<p><strong>Szemléltetés:</strong> TTC PD = 1%, \(\rho=0{,}15\): a PIT PD \(F=+2\) mellett 0,04%, \(F=0\) mellett 0,58%, \(F=-2\) mellett 4,62%, \(F=-3{,}09\) mellett 11,03% (= WCDR).</p>
+</div>
+</details>
+
+<h3>Hitelkockázati kockáztatott érték</h3>
+
+<details class="q" open>
+<summary>Mi a hitelkockázati kockáztatott érték (credit VaR)? Milyen modellekkel számolható?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Az a hitelezési veszteség, amelyet adott \(T\) időhorizonton adott \(X\) megbízhatósági szinten nem lépünk túl. Egyes modellek csak a nemteljesítésből, mások a leminősítésből és a felárváltozásból eredő értékvesztést is mérik.</p>
+<ul>
+<li><strong>Horizont:</strong> jellemzően 1 év (piaci kockázatnál 1 vagy 10 nap); bázeli szabályozói tőke: 1 év, 99,9%.</li>
+<li><strong>Valószínűségi mérték:</strong> a kimenetek valószínűsége valós PD (szcenárióelemzés), a horizontbeli átértékeléshez kockázatsemleges (felárakból becsült) PD kell.</li>
+<li><strong>Hitelkorreláció:</strong> a csődök nem függetlenek (recesszióban szinte minden adós PD-je nő); korrelációval a veszteségeloszlás erősen jobbra ferde.</li>
+</ul>
+<div class="scroll">
+<table>
+<thead><tr><th></th><th>Vasicek-modell</th><th>CreditRisk+</th><th>CreditMetrics</th></tr></thead>
+<tbody>
+<tr><td>Veszteség forrása</td><td>csak csőd</td><td>csak csőd (aktuáriusi szemlélet)</td><td>csőd és leminősítés (átértékelés)</td></tr>
+<tr><td>Korreláció</td><td>egyfaktoros Gauss-kopula, \(\rho\)</td><td>a közös csődráta bizonytalansága</td><td>Gauss-kopula a migrációkra</td></tr>
+<tr><td>Számítás</td><td>zárt képlet (WCDR)</td><td>Poisson / negatív binomiális eloszlás</td><td>átmenetmátrix + Monte-Carlo szimuláció</td></tr>
+</tbody>
+</table>
+</div>
+<p>CreditRisk+: \(n\) hitel, átlagos PD \(q\) mellett \(P(m\ \text{csőd})\approx e^{-qn}(qn)^m/m!\); ha a várható csődszám gamma-eloszlású, a csődszám negatív binomiális.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi az átmenetmátrix? Hogyan számítható több periódusra és tört periódusra? Mik a korlátai?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Az átmenetmátrix \(M=[m_{ij}]\) eleme annak valószínűsége, hogy a periódus elején \(i\) minősítésű adós a periódus végén \(j\) minősítésű lesz. \(m_{ij}\ge 0\), minden sor összege 1, a csőd <em>elnyelő állapot</em> (utolsó sor: 0, …, 0, 1). Historikus gyakoriságokból becsülik (pl. S&amp;P 1 év: A → A 92,61%, A → D 0,05%).</p>
+<ul>
+<li><strong>Több periódus:</strong> ha a migrációk az egymást követő periódusokban függetlenek és a mátrix időben állandó (Markov-lánc): \(M^{(n)}=M^n\) (2 év: \(M\cdot M\)).</li>
+<li><strong>Tört periódus:</strong> \(M^{(t)}=M^t\) (fél év: \(\sqrt{M}\), egy hónap: \(M^{1/12}\)), sajátérték-felbontással: \(M=H\Lambda H^{-1}\Rightarrow M^t=H\Lambda^t H^{-1}\) (\(\Lambda\): sajátértékek diagonális mátrixa, \(H\): sajátvektorok). Ellenőrizni kell a nemnegativitást és a sorösszegeket.</li>
+<li><strong>Példa</strong> (B minősítés, 1 éves PD 10%): 2 éves PD (\(M^2\)) 19,2%, nem 2 · 10% (az 1. évben csődbe mentek nem mehetnek csődbe újra, a túlélők PD-je pedig az új minősítésüktől függ); féléves PD (\(\sqrt{M}\)) 5,07%, nem 5%.</li>
+<li><strong>Korlát:</strong> a függetlenséget sérti a rating-momentum (a nemrég leminősített adós nagyobb eséllyel minősül le ismét), így a hatványozott mátrix alulbecsli a nagy leminősítések és a csőd gyakoriságát.</li>
+<li><strong>Állandó kockázati szint</strong> (a portfóliót periodikusan visszaállítják az eredeti minősítésre) mellett a VaR jellemzően kisebb, mint vásárlás és tartás mellett.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a CreditMetrics módszertan lépéseit!</summary>
+<div class="a">
+<p class="def"><strong>Lényege.</strong> A csődön túl a leminősítésből eredő értékvesztést is méri: minden lehetséges horizontvégi minősítésben újraértékeli a pozíciót.</p>
+<ol>
+<li><strong>Mai érték:</strong> a pénzáramlások jelenértéke a kockázatmentes hozamgörbe + a jelenlegi (\(i\)) minősítés felára mellett: \(P_0=\sum_t CF_t/(1+r_t+s_i)^t\).</li>
+<li><strong>Kimenetek:</strong> a horizont (1 év) végi minősítések és valószínűségeik az átmenetmátrix \(i\)-edik sorából.</li>
+<li><strong>Átértékelés minden \(j\) minősítésre:</strong> \(V_1(j)=CF_1+\sum_{t\ge 2}CF_t/(1+f_{1,t}+s_j)^{t-1}\) (\(f_{1,t}\): 1 év múlva induló határidős hozam, \(s_j\): az új minősítés felára); csőd esetén \(V_1\) = megtérülés.</li>
+<li><strong>Portfólió:</strong> a kötvények kimeneteinek kombinációi; függetlenségnél az együttes valószínűség a megfelelő valószínűségek szorzata, korrelált migrációnál Gauss-kopula + Monte-Carlo szimuláció.</li>
+<li><strong>Eloszlás és VaR:</strong> a kimeneteket érték szerint sorba rendezzük, a valószínűségeket kumuláljuk; a kritikus érték az a kimenet, ahol a kumulált valószínűség először meghaladja \(1-\alpha\)-t: \(\mathrm{VaR}_\alpha=P_0-V_{\text{krit}}\).</li>
+</ol>
+<p><strong>Korrelált migráció:</strong> minden adóshoz egy standard normális \(x\) (látens eszközhozam) tartozik; a küszöbök a mátrixsor kumulált valószínűségeiből: \(z_k=N^{-1}\big(\sum_{l\le k}m_{il}\big)\) (a legjobb minősítéstől a csőd felé). Az \(x\)-ek korrelációja a részvényhozamok korrelációjával közelíthető; két adósra Cholesky-felbontással:</p>
+<p>\[ x_1=u_1,\qquad x_2=\rho\,u_1+\sqrt{1-\rho^2}\,u_2,\qquad u_1,u_2\sim N(0,1)\ \text{függetlenek} \]</p>
+<p><strong>Példa (8. handout):</strong> B minősítésű annuitás + C minősítésű kötvény, \(P_0=3797{,}71\); független migrációval 16 kimenet, \(\mathrm{VaR}_{90\%}=3797{,}71-3042{,}24=755{,}46\).</p>
+</div>
+</details>
+
+<h3>Partnerkockázat, CVA, DVA</h3>
+
+<details class="q" open>
+<summary>Mi a partnerkockázat? Miért nehezebb mérni, mint egy hitel kockázatát? Hasonlítsa össze a központi és a bilaterális elszámolást!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A partnerkockázat annak potenciális vesztesége, hogy az adott (tipikusan derivatív) ügylet partnere nem teljesíti szerződéses kötelezettségét az ügylet lezárása (a pénzáramlások végleges elszámolása) előtt.</p>
+<ul>
+<li>Egy hitel kitettsége közel állandó (a fennálló tőke), egy derivatíva jövőbeli értéke (így a kitettség) a piaci változóktól függ, napról napra változik.</li>
+<li>Ha az ügylet mindig kötelezettség (eladott opció): nincs kitettség; mindig eszköz (vett opció): mindig van; mindkettő lehet (forward, swap): csak pozitív értéknél van.</li>
+<li>Kitettségprofil: kamatswapnál púpos (nő, majd csökken), devizaforwardnál és devizaswapnál folyamatosan nő (a végén tőkecsere).</li>
+</ul>
+<div class="scroll">
+<table>
+<thead><tr><th></th><th>Központi elszámolás (CCP)</th><th>Bilaterális elszámolás</th></tr></thead>
+<tbody>
+<tr><td>Partner</td><td>a CCP mindkét félnek partnere lesz</td><td>közvetlenül a két fél</td></tr>
+<tr><td>Ügyletek</td><td>sztenderdizált derivatívák (pénzügyi intézmények között kötelező, összeghatár felett)</td><td>nem sztenderd ügyletek, nem rendszerszintű ügyfelek, régi ügyletek</td></tr>
+<tr><td>Biztosíték</td><td>kezdeti és változó letét</td><td>a CSA szerint; végfelhasználóval gyakran nincs</td></tr>
+<tr><td>Partnerkockázat</td><td>nagyrészt megszűnik, a CCP-nél koncentrálódik</td><td>megmarad → CVA, DVA</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Tipp: a szabályozói kitettség (SA-CCR, EAD = 1,4 · (RC + PFE)) a 4. témakörben szerepel.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan csökkenthető a partnerkockázati kitettség? Mutassa be a nettósítást és a biztosítékok szerepét!</summary>
+<div class="a">
+<ul>
+<li><strong>Nettósítás</strong> (ISDA keretszerződés): csőd esetén a partnerrel kötött összes ügylet egyetlen ügyletnek számít, a partner nem választhatja ki, melyiket teljesíti.
+<p>\[ \text{nettósítás nélkül: } \sum_i\max(V_i,0)\qquad \text{nettósítással: } \max\Big(\sum_i V_i,\,0\Big)\le\sum_i\max(V_i,0) \]</p>
+\(V_i\): az \(i\)-edik ügylet értéke a bank szempontjából. Pl. +24, −17, +8 millió $: 32 helyett 15 millió $ a kitettség.</li>
+<li><strong>Biztosíték (collateral):</strong> feltételeit az ISDA keretszerződés CSA-melléklete rögzíti (küszöbérték, minimális átadási összeg, haircut a nem készpénz biztosítékra). Kitettség: \(E=\max(V-C,0)\), \(C\) a partner által nyújtott biztosíték (a túlzott saját biztosíték is kitettség).</li>
+<li><strong>Cure period</strong> (margin period of risk, tipikusan 10 nap): csődkor a rendelkezésre álló biztosíték kb. 10 nappal korábbi értéket tükröz, ezért a biztosíték sem szünteti meg teljesen a kitettséget.</li>
+<li><strong>Leminősítési trigger:</strong> leminősüléskor több biztosíték kérhető vagy az ügylet megszüntethető; sok trigger egyszerre likviditási válsághoz vezethet (AIG, 2008).</li>
+<li><strong>Központi elszámolás:</strong> kezdeti és változó letéttel.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a CVA és a DVA? Írja fel és magyarázza el a CVA képletét!</summary>
+<div class="a">
+<p class="def"><strong>CVA</strong> (credit value adjustment): a partner csődjéből eredő várható veszteség jelenértéke. <strong>DVA</strong> (debit value adjustment): a CVA tükörképe, a partner várható vesztesége a <em>mi</em> csődünkből, ami nekünk „nyereség”.</p>
+<p>\[ \mathrm{CVA}=\sum_{i=1}^{n}(1-R)\,q_i\,v_i \]</p>
+<ul>
+<li>\(T\): a partnerrel fennálló leghosszabb ügylet lejárata, \([0,T]\) felosztva \(n\) intervallumra;</li>
+<li>\(q_i\): a partner <em>kockázatsemleges</em> csődvalószínűsége az \(i\)-edik intervallumban (felárakból: \(\lambda_i=s_i/(1-R)\) a \(t_i\)-ig vett átlagos intenzitás, \(q_i=e^{-\lambda_{i-1}t_{i-1}}-e^{-\lambda_i t_i}\));</li>
+<li>\(v_i\): a várható nettó kitettség (nettósítás és biztosíték után) jelenértéke az intervallum közepén (Monte-Carlo szimulációval);</li>
+<li>\(R\): megtérülési ráta. Feltevés: a kitettség független a partner csődvalószínűségétől.</li>
+</ul>
+<p><strong>Tulajdonságok:</strong></p>
+<ul>
+<li>A derivatívák mérlegértéke: \(f_{nd}-\mathrm{CVA}+\mathrm{DVA}\) (\(f_{nd}\): csődmentes érték). A CVA nettósítás miatt partnerenként (nettósítási halmazonként) számolható, nem ügyletenként.</li>
+<li>Mindig pozitív értékű egyedi ügyletnél (vett opció, biztosíték nélkül): \(\mathrm{CVA}=(1-R)f_0\sum q_i\), illetve \(f_0^*=f_0\,e^{-(y^*-y)T}\) (\(y^*-y\): a partner zérókötvényének hozamfelára). Pl. 3 $-os 2 éves opció, 1,5% felár: \(3e^{-0{,}03}=2{,}91\) $.</li>
+<li>DVA: ugyanaz a képlet a bank saját PD-jével és a partner bankkal szembeni kitettségével. Paradoxon: ha a bank saját felára nő, a DVA nő és nyereséget mutat; a szabályozó ezt kiszűri az elsődleges alapvető tőkéből.</li>
+<li><strong>CVA-kockázat:</strong> a CVA maga is összetett derivatíva (az adott partnerrel kötött összes ügyletre); változik a partner felárával és a \(v_i\)-t mozgató piaci változókkal, ezért fedezik, és a felárkockázatára piaci kockázati tőke vonatkozik.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mit jelent a rossz irányú és a jó irányú kockázat (wrong-way risk/right-way risk)? Mondjon egy-egy példát!</summary>
+<div class="a">
+<p class="src">Mintazh, 3. kérdés (8 pont)</p>
+<p class="def"><strong>Rossz irányú kockázat:</strong> amikor a kitettség nagysága <em>pozitívan</em> korrelál a partner csődvalószínűségével (akkor nő a kitettség, amikor a partner csődje valószínűbb). <strong>Jó irányú kockázat:</strong> amikor a kitettség nagysága <em>negatívan</em> korrelál a csődvalószínűséggel.</p>
+<ul>
+<li><strong>Példa rossz irányúra:</strong> a partner hitelvédelmet (CDS) ad el nekünk. Ha a referenciaegység csődkockázata nő, nő a védelem értéke, tehát a kitettségünk, és – mivel a felárak korrelálnak – a védelem eladójának PD-je is nő. További példa: a partner a méretéhez képest sok hasonló spekulatív ügyletet köt; ha a piac ellene mozdul, egyszerre nő a kitettségünk és romlik a helyzete.</li>
+<li><strong>Példa jó irányúra:</strong> a partner hitelvédelmet vesz tőlünk. További példa: a partner fedezeti céllal köt; ha az ügylet ellene mozdul, a fedezett alapkitettsége nyer, így PD-je inkább csökken.</li>
+<li><strong>Következmény a CVA-ra:</strong> a CVA-képlet függetlenségi feltevése sérül; rossz irányú kockázatnál a képlet alulbecsli, jó irányúnál felülbecsli a CVA-t.</li>
+<li><strong>Kezelés:</strong> alfa-szorzó a \(v_i\)-re: szabályozói \(\alpha=1{,}4\), saját modellel legalább 1,2 (a bankok becslései 1,07–1,10).</li>
+</ul>
+<p class="note">Tipp: a definícióban a „kitettség” és a „csődvalószínűség” korrelációjának előjele a lényeg; mindkét irányra kell példa.</p>
+</div>
+</details>
+
+</section>

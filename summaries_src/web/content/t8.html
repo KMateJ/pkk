@@ -1,0 +1,187 @@
+<section id="t8" data-title="Rendszerkockázat" data-weeks="12. hét">
+<h2>Rendszerkockázat (definíció, mérés, mag-periféria modell)</h2>
+<p class="lead">A ZH ebből a témakörből a rendszerkockázat definícióit (általános, Hull, De Bandt–Hartmann szűk és széles értelmezése), a fertőzés fogalmát, a mérés hálózatelméleti megközelítését és alapfogalmait, a rendszerszinten jelentős intézmények (SIFI, G-SIB) azonosítását, valamint a mag-periféria modelleket kéri: ideális szerkezet, diszkrét modell hibaminimalizálással, magsági mutató.</p>
+
+<details class="q" open>
+<summary>Mi a rendszerkockázat? Adjon definíciót, és határolja el a szisztematikus kockázattól!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A rendszerkockázat egy teljes pénzügyi rendszer vagy piac összeomlásának kockázata, szemben egy egyedi intézmény, csoport vagy rendszerelem kockázatával, amely a rendszer egészének károsítása nélkül elszigetelhető. A pénzügyi rendszer – akár katasztrofális – instabilitása, amelyet a pénzügyi közvetítők egyedi (idioszinkratikus) eseményei vagy körülményei okoznak vagy felerősítenek.</p>
+<ul>
+<li><strong>Forrása</strong> a rendszer elemei közötti kapcsolatok és kölcsönös függőségek: egyetlen intézmény vagy intézménycsoport csődje lavinaszerű, továbbgyűrűző csődsorozatot (cascading failure) indíthat el.</li>
+<li><strong>Hull:</strong> annak kockázata, hogy egy pénzügyi intézmény nemteljesítése „hullámhatást” (ripple effect) vált ki, amely más intézmények csődjéhez vezet és a pénzügyi rendszer stabilitását fenyegeti (A bank csődje veszteséget okoz a vele sok OTC-ügyletben álló B banknak, B csődje C-nek stb.).</li>
+<li><strong>Nem azonos a szisztematikus kockázattal</strong> (a nem diverzifikálható piaci kockázattal), bár gyakran tévesen így nevezik.</li>
+</ul>
+<p>Bagehot (1873) gondolata: pánikban egy csőd sok továbbit szül, ezért a továbbgyűrűző csődöket az elsődleges csőd megállításával lehet a legjobban megelőzni – ezért mentettek ki 2007–2008-ban sok nagy intézményt.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a rendszerkockázat szűk és széles értelmezése (De Bandt és Hartmann)? Csoportosítsa a rendszerkockázati eseményeket!</summary>
+<div class="a">
+<ul>
+<li><strong>Szűk értelmezés:</strong> egy, a gazdaság szűk szféráját érintő esemény az idő előrehaladtával, az események egymásutánisága révén egy vagy számos intézményre vagy piacra kedvezőtlenül hat; a lényeg az egymást követő események sorozata, amelyet egyedi vagy korlátozott szisztematikus sokk is kiválthat.</li>
+<li><strong>Széles értelmezés:</strong> ezen felül akkor is rendszerkockázatról beszélünk, ha egy súlyos és kiterjedt sokk szimultán módon hat számos intézményre és piacra.</li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th>Kezdeti sokk</th><th>Egyedi esemény, erős (egy intézmény csődje, egy piac krachja)</th><th>Számos esemény, erős (számos intézmény csődje, piacok krachja)</th></tr></thead>
+<tbody>
+<tr><td>A gazdaság szűk szféráját érintő egyedi vagy korlátozott szisztematikus sokk</td><td>fertőzés</td><td>krízist eredményező fertőzés</td></tr>
+<tr><td>A gazdaság számos szféráját érintő szisztematikus sokk</td><td>Ø</td><td>krízis</td></tr>
+</tbody>
+</table></div>
+<p>A gyenge (csőd és krach nélküli) esetekhez a táblázat nem rendel rendszereseményt. A szűk értelmezés az első sor, a széles mindkét sor. A rendszerkockázat tehát annak a kockázata, hogy egy erősnek bizonyuló esemény következik be.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a fertőzés (dominóhatás)? Milyen csatornákon terjedhet?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Fertőzésről (szűkebb értelemben) erős esemény bekövetkezésekor beszélünk: ha a kezdeti sokk hatására csak egyetlen intézmény jut csődbe (fertőződik meg), egyedi rendszereseményről, ha számos intézmény, krízist eredményező fertőzésről van szó.</p>
+<ul>
+<li><strong>Közvetlen kitettségek:</strong> bankközi hitelek, OTC-derivatívák partnerkockázata (az A–B–C láncreakció).</li>
+<li><strong>Közös kitettségek, hasonló stratégiák:</strong> sok intézmény egyszerre és ugyanúgy reagál (pozíciók kényszerű zárása, eszközárak esése; LTCM, 1998).</li>
+<li><strong>Likviditási és finanszírozási csatorna:</strong> menekülés a minőségbe, likviditáshiány, a forrásmegújítás elakadása, hitelfelárak megugrása (2007–2008).</li>
+<li><strong>Bizalom:</strong> pánik, bankroham; a betétbiztosítás éppen a betétesek bizalmát hivatott fenntartani.</li>
+</ul>
+<p>A terjedést a hálózat szerkezete (sűrűség, központi szereplők, blokkok és azok összekötöttsége) és a kitettségek nagysága határozza meg – ezért mérjük hálózati eszközökkel.</p>
+<p class="note">A handout a „fertőzés csatornái” és a „fertőzést befolyásoló tényezők” címszót csak megnevezi; a fenti mechanizmusok a Hull-ból valók.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan mérhető a rendszerkockázat? Milyen kérdésekre keres választ a hálózati elemzés?</summary>
+<div class="a">
+<p>A rendszerkockázatra nincs olyan egyértelmű mérőszám, mint a VaR vagy a várható veszteség (EL). A kockázat megragadását a rendszer <strong>hálózatelméleti leírása</strong> segíti: a piac struktúrájának jellemzéséből indulunk ki, és a rendszerkockázattal összefüggő hálózati mutatókat alkalmazunk (csúcs: bank, él: bankközi kitettség).</p>
+<ul>
+<li><strong>Statikus (leíró) elemzés:</strong> Mennyire sűrű a háló (az összes lehetséges kapcsolatból mennyi jött létre)? Vannak-e központi szereplők, akikkel sokan/mindenki kapcsolatban van? Vannak-e blokkok? A blokkokat összeköti-e valaki, vagy szétesik a háló?</li>
+<li><strong>Dinamikus elemzés:</strong> Vannak-e szerepcserék? Hogyan változik napról napra a kapcsolatok sűrűsége? Mennyire szorosak a kapcsolatok?</li>
+</ul>
+<p>További eszközök: koncentrációs mutatók (HHI, \(CR_k\)), a SIFI-k azonosítása (centralitás, indikátoralapú módszer), stresszteszt, mag-periféria modell.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Ismertesse a legfontosabb hálózatelméleti alapfogalmakat és hálózati mutatókat!</summary>
+<div class="a">
+<p><strong>Hálózat (gráf):</strong> \(n\) csúcs (csomópont, node; itt bankok) és \(m\) él (kapcsolat, edge; itt bankközi hitel). Irányított hálózatban az él iránya számít (\(i\to j\): \(i\) hitelez \(j\)-nek); súlyozott hálózatban az élhez érték (kitettség) tartozik. <strong>Szomszédsági mátrix</strong> \(A\): \(a_{ij}=1\), ha van \(i\to j\) él, különben 0 (irányítatlan hálózatban szimmetrikus).</p>
+<ul>
+<li><strong>Sűrűség</strong> (density): a létező és a lehetséges kapcsolatok aránya, irányított esetben \(m/[n(n-1)]\), irányítatlanban \(2m/[n(n-1)]\).</li>
+<li><strong>Fokszám</strong> (degree): a csúcs kapcsolatainak száma, \(k_i=\sum_j a_{ij}\); irányított hálózatban kifok (hány partnernek hitelez) és befok (hány partnertől vesz fel). Fokszámeloszlás: a fokszámok eloszlása.</li>
+<li><strong>Klaszterezettség</strong> (clustering, R-ben transitivity): mennyire vannak egy csúcs szomszédai egymással összekötve, \(C_i=e_i/[k_i(k_i-1)/2]\) (\(e_i\): a szomszédok közötti élek száma); a hálózatra a csúcsonkénti együtthatók átlaga.</li>
+<li><strong>Úthossz</strong> (path length): két pont távolsága a köztük lévő legrövidebb út éleinek száma; a hálózatot a legrövidebb utak átlaga jellemzi.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen centralitási mutatókat ismer? Mit mérnek?</summary>
+<div class="a">
+<ul>
+<li><strong>Fokszám-centralitás:</strong> a közvetlen kapcsolatok száma, \(k_i=\sum_j a_{ij}\).</li>
+<li><strong>Közelség-centralitás</strong> (closeness): milyen közel van a csúcs az összes többihez, \(C_C(i)=(n-1)/\sum_j d(i,j)\), ahol \(d(i,j)\) a legrövidebb úthossz.</li>
+<li><strong>Köztesség-centralitás</strong> (betweenness): a más pontpárok közötti legrövidebb utak hányada, amely \(i\)-n halad át (közvetítő, „híd” szerep).</li>
+<li><strong>Sajátvektor-centralitás:</strong> az a központi, akinek központi szomszédai vannak, \(x_i=\lambda_1^{-1}\sum_j a_{ij}x_j\) (\(\lambda_1\): \(A\) legnagyobb sajátértéke).</li>
+</ul>
+<p>A centralitási mutatók a rendszerszinten jelentős intézmények azonosításának egyik eszközei.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen hálózattípusokat különböztetünk meg, és hogyan jellemezhetők?</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th>Hálózattípus</th><th>Klaszterezettség</th><th>Átlagos úthossz</th><th>Fokszámeloszlás</th></tr></thead>
+<tbody>
+<tr><td>Szabályos (pl. gyűrű, teljes)</td><td>magas</td><td>nagy</td><td>azonos vagy rögzített be- és kifok minden csúcsban</td></tr>
+<tr><td>Egyszerű véletlen (pl. Erdős–Rényi)</td><td>alacsony</td><td>kicsi</td><td>exponenciális, Gauss</td></tr>
+<tr><td>Skálafüggetlen</td><td>változó</td><td>változó</td><td>hatványszerű, vastag szél</td></tr>
+<tr><td>Kis világ (pl. Barabási, Watts–Strogatz)</td><td>magas</td><td>alacsony</td><td>hatványszerű, vastag szél</td></tr>
+</tbody>
+</table></div>
+<p>Forrás: Markose és tsai. (2009), a handout táblázata.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mik a SIFI-k, G-SIB-ek és D-SIB-ek? Hogyan azonosíthatók, és milyen többletkövetelmények vonatkoznak rájuk?</summary>
+<div class="a">
+<p>A Bázel III-ban jelenik meg, hogy a rendszer egészének stabilitása szempontjából kritikus intézményeket azonosítani kell, és rájuk magasabb tőkekövetelmény vonatkozik.</p>
+<ul>
+<li><strong>SIFI</strong> (systemically important financial institution): rendszerszinten jelentős pénzügyi intézmény (bank és nem bank); <strong>G-SIB</strong>: globálisan, <strong>D-SIB</strong>: hazai szinten rendszerszinten jelentős bank; <strong>TBTF</strong> (too big to fail): túl nagy ahhoz, hogy csődbe engedjék – baj esetén ki kell menteni.</li>
+</ul>
+<p><strong>Azonosítás:</strong></p>
+<ol>
+<li>centralitási mutatók (fokszám, közelség, köztesség, sajátvektor stb.);</li>
+<li>ezekből képzett mutatók – indikátoralapú megközelítés: a BCBS (2011) öt mutatója: <em>méret, helyettesíthetőség, összekapcsoltság, határokon átnyúló tevékenység, komplexitás</em>;</li>
+<li>stresszteszt;</li>
+<li>mag-periféria modell (a rendszer szempontjából legfontosabb és kevésbé fontos szereplők szétválasztása).</li>
+</ol>
+<p><strong>Szabályozás (Hull):</strong> a G-SIB-ek többlet CET1-tőkéje a kockázattal súlyozott eszközök 1%, 1,5%, 2%, 2,5% vagy 3,5%-a (2013-as szabályok); a listát az FSB évente közzéteszi; G-SIB-ekre TLAC- (veszteségviselő-képességi) követelmény is vonatkozik. A D-SIB-eket a nemzeti felügyeletek jelölik ki (magasabb tőke, többletközzététel, szigorúbb stresszteszt). Az USA-ban (Dodd–Frank) a SIFI-knek szanálási tervet (living will) kell készíteniük.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a mag-periféria szerkezet? Írja le az ideális mag-periféria mintázatot!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Mag-periféria szerkezetű a hálózat, ha csúcsai két részre oszthatók: a <strong>magra</strong> (core), ahol a hálózat nagyon sűrű, és a <strong>perifériára</strong>, ahol nagyon ritka.</p>
+<ul>
+<li>A csúcsokat úgy rendezve, hogy elöl álljanak a magbeliek, az ideális szomszédsági mátrix (\(\Delta\)) blokkjai: <strong>mag–mag blokk</strong> \(\Delta_{MM}\): csupa 1 (a mag tagjai mind kapcsolatban állnak egymással); <strong>periféria–periféria blokk</strong> \(\Delta_{PP}\): csupa 0 (a perifériás tagok egymással nem állnak kapcsolatban).</li>
+<li>A mag–periféria blokkok (\(\Delta_{MP}\), \(\Delta_{PM}\)) kezelése modellfüggő: csupa 1, vagy nem vizsgált – a periféria a magon keresztül kapcsolódik a rendszerhez.</li>
+<li>Rendszerkockázati jelentősége: a mag elkülöníti a rendszerszinten fontos szereplőket; a mag sérülése az egész rendszerre átterjedhet.</li>
+</ul>
+<p>Modellváltozatok: diszkrét szimmetrikus (mag vagy periféria), folytonos szimmetrikus (magsági mutató), folytonos aszimmetrikus (irányított hálózat: hitelezői és hitelfelvevői magság).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan kalibrálható a diszkrét szimmetrikus mag-periféria modell?</summary>
+<div class="a">
+<p>Minden csúcs vagy a maghoz (\(c_i=1\)), vagy a perifériához (\(c_i=0\)) tartozik; irányítatlan (szimmetrikus) kapcsolati mátrix. Azt a felosztást keressük, amelynél a megfigyelt \(A\) a legkevésbé tér el az ideális mintázattól, vagyis minimális a <strong>hibák száma</strong> (hiányzó mag–mag és meglévő periféria–periféria kapcsolatok; a mag–periféria blokkot itt nem vizsgáljuk):</p>
+<p>\[ Z(M)=\sum_{i\lt j;\ i,j\in M}\left(1-a_{ij}\right)+\sum_{i\lt j;\ i,j\in P}a_{ij}=m+\frac{s(s-1)}{2}-\sum_{i\in M}k_i \]</p>
+<p>\(M\): mag, \(P\): periféria, \(s\): a mag mérete, \(m\): az élek száma, \(k_i\): fokszám.</p>
+<ul>
+<li>Adott magméretnél \(Z\) csak a magbeli fokszámok összegétől függ, így a legjobb \(s\) elemű mag mindig az \(s\) legnagyobb fokszámú csúcs.</li>
+<li>Eljárás: fokszám szerint csökkenő sorrend; \(Z_0=m\), majd egyenként a maghoz adva \(Z_s=Z_{s-1}+(s-1)-k_{(s)}\); a mag a minimális \(Z_s\)-hez tartozó felosztás.</li>
+<li>Alternatív megfogalmazás (Borgatti–Everett, 2000): az \(A\) és a \(\Delta\) mátrix elemei közötti korreláció maximalizálása; ha a mag–periféria blokkot is figyelembe vesszük, a felosztást teljes kereséssel (\(2^n\) lehetőség) vagy heurisztikával keressük.</li>
+</ul>
+<p>Szemináriumi példa: 7 bank, 9 él, fokszámok 4, 4, 3, 3, 2, 1, 1 \(\Rightarrow Z_0,\dots,Z_7=9,5,2,1,1,3,7,12\); a mag a 3 (vagy 4) legnagyobb fokszámú bank, 1 hibával.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a magsági mutató (coreness)? Mutassa be a folytonos szimmetrikus mag-periféria modellt!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A folytonos modellben minden csúcs egy \(0\le c_i\le1\) magsági mutatót (coreness) kap, amely azt méri, mennyire tartozik a maghoz; az ideális mintázat \(\delta_{ij}=c_i c_j\).</p>
+<ul>
+<li>Két magas magságú csúcs között erős, mag és periféria között közepes, két perifériás csúcs között gyenge (vagy semmilyen) kapcsolat várható.</li>
+<li>Kalibráció legkisebb négyzetekkel (numerikus optimalizálás, pl. Excel Solver):
+\[ \min_{0\le c_1,\dots,c_n\le1}\ \sum_{i\neq j}\left(a_{ij}-c_ic_j\right)^2 \]
+vagy a megfigyelt és az ideális mátrix korrelációjának maximalizálása; súlyozott hálózatnál \(a_{ij}\) helyett (normált) kitettségekkel.</li>
+<li>A diszkrét mag a magas \(c_i\)-jű csúcsokból áll; a mutató a csúcsok rangsorát is megadja (a szemináriumi példában a sorrend a fokszámokét követi).</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a folytonos aszimmetrikus mag-periféria modell, és mire használható?</summary>
+<div class="a">
+<p>Irányított hálózatra (\(a_{ij}=1\), ha \(i\) hitelt nyújt \(j\)-nek) minden bank két mutatót kap: kihelyezési (hitelezői) magságot \(c_i^{\mathrm{ki}}\) és felvételi (hitelfelvevői) magságot \(c_j^{\mathrm{be}}\), mindkettő 0 és 1 között. Az ideális mintázat \(\delta_{ij}=c_i^{\mathrm{ki}}c_j^{\mathrm{be}}\), a kalibráció</p>
+<p>\[ \min\ \sum_{i\neq j}\left(a_{ij}-c_i^{\mathrm{ki}}c_j^{\mathrm{be}}\right)^2 . \]</p>
+<p>Így elválik, ki a hitelezési és ki a forrásfelvételi oldal magja: egy bank lehet a kihelyezési oldalon központi, a felvételi oldalon perifériás (a szemináriumi példában két bank a magnak hitelez, de csak perifériás banktól vesz fel).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan határozható meg a bankközi kitettségi hálózat egy adott napon, és hogyan mérhető a piac koncentrációja?</summary>
+<div class="a">
+<ul>
+<li><strong>Adatok:</strong> a bankok kötelező, napi, partnerenkénti jelentései a forint bankközi hitel- és betétügyletekről (összeg, értéknap szerinti kezdő- és zárónap, kamatláb, típus: felvét/kihelyezés, fedezett/fedezetlen).</li>
+<li><strong>Kitettség egy adott napon:</strong> azok az ügyletek, amelyek futamideje (kezdő- és zárónapja között) magában foglalja a vizsgált napot; ezekből a bankok egymással szembeni kitettségeinek állománya: hitelező × adós mátrix, azaz irányított, súlyozott hálózat.</li>
+<li><strong>Koncentráció a hitelfelvevői oldalon:</strong> \(s_j\) a \(j\) bank részesedése a teljes felvett állományból;
+\[ \mathrm{HHI}=\sum_j\left(100\,s_j\right)^2 \]
+(maximuma 10 000: egyetlen hitelfelvevő); koncentrációs arányszám \(CR_k\): a \(k\) legnagyobb részesedés összege (pl. \(k=1,3,5\)).</li>
+</ul>
+<p>Irodalom: Berlinger–Daróczi–Dömötör–Vadász (2017): a magyar fedezetlen bankközi forintpiac mag-periféria szerkezete, 2003–2012.</p>
+</div>
+</details>
+</section>

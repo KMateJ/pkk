@@ -1,0 +1,23 @@
+# Csak a saját összefoglalók, forrásaik és a weboldal kerül verziókezelésbe.
+# Az eredeti tananyag (diák, Hull-fejezetek, Excelek, házi feladatok) nem.
+/*
+!/.gitignore
+!/README.md
+!/summaries/
+!/summaries_src/
+!/docs/
+
+# build- és segédfájlok
+summaries_src/web/node_modules/
+summaries_src/web/dist/
+summaries_src/**/*.aux
+summaries_src/**/*.log
+summaries_src/**/*.out
+summaries_src/**/*.toc
+summaries_src/**/*.synctex.gz
+summaries_src/**/*.fls
+summaries_src/**/*.fdb_latexmk
+summaries_src/**/*.xdv
+summaries_src/w*/w*.pdf
+summaries_src/**/*BRIEF*.md
+__pycache__/

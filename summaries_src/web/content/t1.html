@@ -1,0 +1,217 @@
+<section id="t1" data-title="Kockázatmérés" data-weeks="1–2. hét (+4.)">
+<h2>Kockázatmérés (definíció, kockázati faktorok, kockázati mértékek, kockázati mértékek koherenciája)</h2>
+<p class="lead">A ZH ebből a témakörből elsősorban definíciókat kér (kockázat, kockázati mérték, VaR, ES), a koherencia négy feltételét, és annak indoklását, hogy a VaR miért nem koherens – lehetőleg képlettel és rövid példával. A lényeg: a VaR a veszteségeloszlás kvantilise, az ES a legrosszabb kimenetek átlaga; a VaR nem mindig szubadditív, az ES mindig koherens.</p>
+
+<details class="q" open>
+<summary>Mi a különbség a kockázat és a bizonytalanság között? Mit nevezünk kockázati mértéknek?</summary>
+<div class="a">
+<p class="def"><strong>Kockázat:</strong> ismert valószínűségeloszlással rendelkező véletlen jövőbeli esemény. <strong>Bizonytalanság:</strong> a jövőbeli kimenetek valószínűségeloszlása nem ismert (knighti megkülönböztetés), ezért közvetlenül nem számszerűsíthető.</p>
+<ul>
+<li>A kockázatmérés ezért mindig egy ismertnek tekintett eloszlásra épül: feltételezett (pl. normális) vagy múltbeli adatokból becsült eloszlásra. Ha a feltevés hibás, a mérés is az (modellkockázat).</li>
+<li><strong>Kockázati mérték:</strong> a kockázatos eszköz (portfólió) veszteségének mint valószínűségi változónak az eloszlását jellemző mérőszám (pl. szórás, VaR, ES).</li>
+<li>Tőkekövetelmény szempontjából a kockázati mérték az a pénzösszeg, amelyet a portfólióhoz téve a kockázat szintje elfogadható lesz; ezért a szabályozás pénzben kifejezett, a veszteségoldalra koncentráló mértékeket (VaR, ES) használ.</li>
+</ul>
+<p class="note">Tipp: a definícióban az „ismert valószínűségeloszlás” a kulcsszó, ez választja el a kockázatot a bizonytalanságtól.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Miért a teljes kockázattal foglalkozik a vállalatvezetés és a pénzügyi intézmények szabályozása, ha a portfólióelmélet szerint csak a szisztematikus kockázatért jár prémium?</summary>
+<div class="a">
+<ul>
+<li><strong>Portfólióelmélet:</strong> a befektető hozam és kockázat (szórás) alapján dönt; a kockázat egy része diverzifikációval megszüntethető, ezért kockázati prémium csak a szisztematikus kockázatért jár.</li>
+<li><strong>Derivatívárazás:</strong> a derivatíva (általában) csak az alaptermék kockázatát tartalmazza transzformálva; ez statikus/dinamikus delta-fedezéssel kiküszöbölhető, ezért kockázatsemleges árazás alkalmazható.</li>
+<li><strong>A gyakorlatban</strong> a vállalat a teljes kockázattal foglalkozik: a stabil eredmény és a fennmaradás (a csőd elkerülése) fontos vezetői cél.</li>
+<li>A <strong>csődköltségek</strong> miatt a vállalatvezetés éppen akkor szolgálja a részvényesek érdekét, ha a teljes (nem csak a szisztematikus) kockázatot kezeli.</li>
+<li>A pénzügyi intézmények <strong>szabályozása</strong> is a teljes kockázatra irányul: célja, hogy a bank csődvalószínűsége kicsi legyen.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mit nevezünk kockázati faktornak? Mutassa be a fő kockázattípusokat és kockázati faktoraikat!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Kockázati faktor (tényező) az a megfigyelhető változó, amelynek véletlen változása a pozíció értékváltozását meghatározza. A VaR-számításban a pozíciót olyan „elemi piaci termékekre” képezzük le, amelyek hozama csak „saját magától függ”, és megfigyelhető (van rá adat).</p>
+<div class="scroll"><table>
+<thead><tr><th>Kockázattípus</th><th>Definíció</th><th>Kockázati faktorok</th></tr></thead>
+<tbody>
+<tr><td>Piaci</td><td>a piaci árak mozgásából eredő pozícióveszteség kockázata (BIS)</td><td>kamatlábak (a hozamgörbe pontjai), devizaárfolyamok, részvényárak és -indexek, áruárak; opcióknál a volatilitás is</td></tr>
+<tr><td>Hitel</td><td>a szerződéses partner nem (vagy nem szerződésszerű) teljesítéséből eredő veszteség veszélye</td><td>csődvalószínűség (PD), nemteljesítéskori veszteségráta (LGD), kitettség (EAD), diszkontráta</td></tr>
+<tr><td>Működési</td><td>az emberek, a belső folyamatok és rendszerek nem megfelelő vagy hibás működéséből, illetve külső eseményekből eredő veszteség kockázata</td><td>a veszteségesemények gyakorisága és súlyossága</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Részvénynél a faktor a (relatív vagy log)hozam, kamatlábnál az abszolút (bázispontos) változás.</li>
+<li>A szabályozás lépésenként bővítette a lefedett kockázatokat: hitelkockázat (Bázel I), piaci kockázat (1996), működési kockázat (Bázel II), likviditási és rendszerkockázat (Bázel III).</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mi a kockáztatott érték (VaR)? Adja meg a definícióját, képletét és értelmezését!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A kockáztatott érték (value at risk, VaR) az a maximális veszteség, amelyet adott \(\tau\) időtávon, adott \(\alpha\) szignifikanciaszinten, normál piaci körülmények között elszenvedhetünk, azaz a veszteségeloszlás \(\alpha\)-kvantilise.</p>
+<p>\[ P(L \le \mathrm{VaR}_\alpha) = \alpha \iff P(\Delta V \lt -\mathrm{VaR}_\alpha) = 1-\alpha, \qquad \mathrm{VaR}_\alpha = F_L^{-1}(\alpha) = -F_{\Delta V}^{-1}(1-\alpha) \]</p>
+<p>\(\Delta V\): a portfólió értékváltozása \(\tau\) alatt; \(L=-\Delta V\): a veszteség; \(F^{-1}\): az eloszlásfüggvény inverze. A VaR tehát az értékváltozás- (hozam-) eloszlás \((1-\alpha)\)-kvantilisének ellentettje; pozitív veszteségösszegként közöljük.</p>
+<ul>
+<li>Példa: VaR(1 nap, 99%) = 1 millió USD, vagyis 99% valószínűséggel holnap nem veszítünk 1 millió USD-nál többet, 1% valószínűséggel többet veszítünk.</li>
+<li>Arra az egyszerű kérdésre válaszol, hogy „mennyire járhatunk rosszul?”.</li>
+<li>A „normál piaci körülmények” kitétel miatt a szélsőséges eseményeket nem írja le (ezekre a stresszteszt szolgál).</li>
+</ul>
+<p class="note">Tipp: mindhárom elemet (időtáv, szignifikanciaszint, normál körülmények) nevezze meg, és mondja ki, hogy a VaR kvantilis.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Melyek a VaR paraméterei, és mi alapján választjuk meg őket?</summary>
+<div class="a">
+<ul>
+<li><strong>Időtáv (\(\tau\); Hullnál \(T\)):</strong> az időtáv növekedésével nő a VaR. A választás szempontja, hogy milyen gyorsan lehet „megszabadulni” a pozíciótól (lezárni vagy fedezni). Piaci kockázatnál tipikusan 1 vagy 10 nap.</li>
+<li><strong>Szignifikanciaszint (\(\alpha\); Hullnál \(X\)):</strong> magasabb szignifikanciaszint mellett nagyobb a VaR. A választás szempontja a kockázati attitűd. Tipikus értékek: 95%, 99%.</li>
+<li><strong>Szabályozói paraméterek:</strong> piaci kockázat 10 nap, 99%; hitel- és működési kockázat 1 év, 99,9%.</li>
+<li>A gyakorlatban a bank 1 napos VaR-t számol, a 10 naposat \(\sqrt{10}\)-zel skálázza (ezt az 1996-os bázeli kiegészítés megengedte).</li>
+<li>Minél magasabb a szignifikanciaszint, annál ritkább a túllépés, ezért annál nehezebb a modellt utótesztelni.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Melyek a VaR mint kockázati mérték előnyei és hátrányai?</summary>
+<div class="a">
+<p><strong>Előnyök:</strong></p>
+<ul>
+<li>a kockázat egy fontos aspektusát egyetlen, pénzben kifejezett számmal jellemzi;</li>
+<li>könnyen megérthető, interpretálható („mennyire járhatunk rosszul?”);</li>
+<li>különböző pozíciókra és kockázattípusokra egységesen alkalmazható (limitek, tőkeallokáció, szabályozói tőke);</li>
+<li>egyszerűen utótesztelhető (a túllépések száma).</li>
+</ul>
+<p><strong>Hátrányok:</strong></p>
+<ul>
+<li>semmit sem mond a VaR-on túli veszteségek nagyságáról: egy kereskedő a VaR-limit betartása mellett is vállalhat óriási farokkockázatot (pl. 99,1% eséllyel 10 millió USD alatti, 0,9% eséllyel 500 millió USD veszteség mellett is teljesül a 10 millió USD-s 99%-os VaR-limit);</li>
+<li>nem mindig szubadditív, ezért nem koherens (a diverzifikációt büntetheti);</li>
+<li>diszkrét eloszlásnál nem egyértelmű (konvenció: a lehetséges értékek tartományának közepe);</li>
+<li>modell- és feltevésfüggő (normalitás, stacionaritás, normál piaci körülmények); vastag farkú eloszlásnál a normális feltevésű VaR alulbecsül;</li>
+<li>visszatekintő: nyugodt időszak adataiból túl alacsony VaR adódik.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mi a várható alsóági veszteség (expected shortfall, ES)? Hasonlítsa össze a VaR-ral!</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Az ES a veszteség várható értéke az esetek meghatározott \((1-\alpha)\) legrosszabb hányadában, adott időtávon és normál körülmények között. Folytonos esetben a VaR-on túli veszteségek várható értéke (más néven C-VaR, tail loss).</p>
+<p>\[ \mathrm{ES}_\alpha = E\left[L \mid L \ge \mathrm{VaR}_\alpha\right] = \frac{1}{1-\alpha}\int_\alpha^1 \mathrm{VaR}_q\,dq \;\ge\; \mathrm{VaR}_\alpha \]</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>VaR</th><th>ES</th></tr></thead>
+<tbody>
+<tr><td>Mit mér?</td><td>a veszteségeloszlás kvantilisét („mennyire járhatunk rosszul?”)</td><td>a farok átlagát („ha baj van, mekkora a várható veszteség?”)</td></tr>
+<tr><td>Farokkockázat</td><td>a kvantilisen túli veszteségek nagyságát nem veszi figyelembe</td><td>figyelembe veszi</td></tr>
+<tr><td>Koherencia</td><td>nem mindig (a szubadditivitás sérülhet)</td><td>mindig koherens</td></tr>
+<tr><td>Érthetőség, utótesztelés</td><td>könnyen érthető, egyszerűen utótesztelhető</td><td>nehezebben érthető, nehezebb utótesztelni</td></tr>
+<tr><td>Normális eloszlás, 99%, \(\mu=0\)</td><td>\(2{,}326\,\sigma\)</td><td>\(2{,}665\,\sigma\)</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Két azonos VaR-ú portfólió ES-e nagyon eltérhet (ritka, nagy veszteség a farokban).</li>
+<li>Az ES jobb ösztönzőket ad; a szabályozás a piaci kockázat tőkekövetelményénél a VaR-ról az ES felé mozdul.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Hogyan számítható a VaR és az ES normális eloszlás esetén?</summary>
+<div class="a">
+<p>Ha a veszteség \(L\sim N(\mu_L,\sigma)\):</p>
+<p>\[ \mathrm{VaR}_\alpha = \mu_L + \sigma N^{-1}(\alpha), \qquad \mathrm{ES}_\alpha = \mu_L + \sigma\,\frac{e^{-Y^2/2}}{\sqrt{2\pi}\,(1-\alpha)}, \qquad Y = N^{-1}(\alpha) \]</p>
+<p>\(N^{-1}\): a standard normális eloszlásfüggvény inverze; \(\mu_L\), \(\sigma\): a veszteség várható értéke és szórása. Hozameloszlásra (\(r\sim N(\mu,\sigma)\)): \(\mathrm{VaR}_{\%} = -\left(\mu + \sigma N^{-1}(1-\alpha)\right)\), forintban \(V\cdot\mathrm{VaR}_{\%}\).</p>
+<ul>
+<li><strong>Gyors képlet</strong> (\(\mu=0\)): VaR = szorzó · pozícióméret · szórás; a szorzó \(N^{-1}(\alpha)\) = 2,326 (99%), 1,645 (95%).</li>
+<li>Az ES szorzója 2,665 (99%), illetve 2,063 (95%).</li>
+<li>Példa (Hull): 10 millió USD Microsoft-részvény, napi szórás 2%: az 1 napos 99%-os VaR \(=2{,}326\cdot 200\,000\approx 465\,300\) USD, a 10 napos \(\approx 465\,300\sqrt{10}\approx 1\,471\,300\) USD.</li>
+<li>Normalitás és \(\mu=0\) mellett a VaR és az ES is csak egy konstans szorzóban tér el a szórástól. Az előadás szerint a gyors képlet kissé „békebeli”: vastag farok esetén alulbecsül.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mikor koherens egy kockázati mérték? Sorolja fel és magyarázza meg a koherencia feltételeit!</summary>
+<div class="a">
+<p class="def"><strong>Definíció</strong> (Artzner és tsai., 1999). A \(\rho\) kockázati mérték koherens, ha a következő négy feltétel mindegyikét teljesíti.</p>
+<div class="scroll"><table>
+<thead><tr><th>Feltétel</th><th>Formálisan</th><th>Tartalom</th></tr></thead>
+<tbody>
+<tr><td>Monotonitás</td><td>\(L_A \ge L_B\) minden állapotban \(\Rightarrow \rho(A)\ge\rho(B)\)</td><td>ha egy portfólió minden lehetséges esetben legalább annyit veszít, mint a másik, a kockázata is legalább akkora</td></tr>
+<tr><td>Elsőfokú homogenitás</td><td>\(\rho(\lambda A)=\lambda\rho(A),\ \lambda\gt 0\)</td><td>a portfólió megtöbbszörözése ugyanannyiszorosára növeli a kockázatot</td></tr>
+<tr><td>Sallangmentesség (cash invariance)</td><td>\(\rho(A+K)=\rho(A)-K\)</td><td>\(K\) készpénz hozzáadása pontosan \(K\)-val csökkenti a kockázatot</td></tr>
+<tr><td>Szubadditivitás</td><td>\(\rho(A+B)\le\rho(A)+\rho(B)\)</td><td>van diverzifikációs nyereség: az egyesített portfólió kockázata legfeljebb az egyedi kockázatok összege</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>A <strong>VaR</strong> az első hármat teljesíti, a szubadditivitást nem mindig, ezért nem koherens.</li>
+<li>Az <strong>ES</strong> mindig koherens; a nem csökkenő súlyú spektrál mérték koherens.</li>
+</ul>
+<p class="note">Tipp: mind a négy feltételt nevezze meg, és mindegyikhez egy mondatos magyarázatot adjon; a homogenitás csak nem túl nagy (likvid) portfóliónál reális.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Miért nem koherens a VaR? Mutassa be egy példán, hogy a VaR nem mindig szubadditív!</summary>
+<div class="a">
+<p class="def"><strong>Indoklás.</strong> A VaR csak egyetlen kvantilist néz, a mögötte lévő farkat nem. Két pozíció összevonásakor egy ritka, nagy veszteség, amely külön-külön az \((1-\alpha)\) valószínűségű farokban „elbújt”, a közös portfólióban a kvantilisen belülre kerülhet, így a portfólió VaR-ja nagyobb lehet az egyedi VaR-ok összegénél.</p>
+<p><strong>Példa (szeminárium):</strong> két független befektetés, mindegyik 0,75% eséllyel 10, 99,25% eséllyel 1 millió USD veszteséget okoz; \(\alpha=99\%\).</p>
+<ul>
+<li><strong>Egyenként:</strong> \(P(L=10)=0{,}75\%\lt 1\%\), ezért \(\mathrm{VaR}=1\); \(\mathrm{ES}=(0{,}75\%\cdot 10+0{,}25\%\cdot 1)/1\%=7{,}75\).</li>
+<li><strong>Együtt:</strong> a kimenetek 20 (0,0056%), 11 (1,4888%) és 2 (98,5056%). A legrosszabbtól kumulált valószínűség a 11-es kimenetnél lépi át az 1%-ot, ezért \(\mathrm{VaR}=11\gt 1+1\).</li>
+<li>Az ES ugyanitt: \(\mathrm{ES}=(0{,}0056\%\cdot 20+0{,}9944\%\cdot 11)/1\%\approx 11{,}05\lt 7{,}75+7{,}75\), tehát az ES szubadditív.</li>
+</ul>
+<p>Normális eloszlásnál a VaR szubadditív, mert \(\sigma_{A+B}\le\sigma_A+\sigma_B\). A sérülés diszkrét, ferde (pl. hitel-) veszteségeloszlásoknál jellemző.</p>
+<p class="note">Hull ugyanilyen szerkezetű példája: 2% eséllyel 10, 98% eséllyel 1 millió USD veszteség, 97,5%-os VaR: egyenként 1, együtt 11 millió USD.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Mi a spektrál kockázati mérték, és mikor koherens?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A spektrál kockázati mérték a veszteségeloszlás kvantiliseinek súlyozott átlaga; a súlyok a kockázati attitűdöt tükrözik.</p>
+<p>\[ \rho_w = \int_0^1 w(q)\,\mathrm{VaR}_q\,dq, \qquad w(q)\ge 0, \qquad \int_0^1 w(q)\,dq = 1 \]</p>
+<p>\(w(q)\): a \(q\)-adik kvantilishez rendelt súly; \(\mathrm{VaR}_q\): a veszteségeloszlás \(q\)-kvantilise.</p>
+<ul>
+<li><strong>VaR:</strong> 100% súly az \(\alpha\)-kvantilisen, máshol 0.</li>
+<li><strong>ES:</strong> \(w(q)=1/(1-\alpha)\), ha \(q\ge\alpha\), egyébként 0: az \(\alpha\)-nál rosszabb kvantilisek azonos súlyt kapnak.</li>
+<li>A spektrál mérték <strong>koherens, ha a súlyok nem csökkenőek</strong> \(q\)-ban (kockázatkerülés: rosszabb kimenet nem kaphat kisebb súlyt). Az ES ezt teljesíti; a VaR nem, mert az \(\alpha\) feletti kvantilisek súlya (0) kisebb az \(\alpha\)-kvantilisénél.</li>
+<li><strong>Exponenciális spektrál mérték:</strong> \(w(q)\propto e^{-(1-q)/\gamma}\); minél kisebb a \(\gamma\) konstans, annál jobban a legrosszabb kimenetekre koncentrálódik a súly.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Hogyan váltható át a VaR más időtávra és szignifikanciaszintre? Milyen feltevések mellett érvényes a \(\sqrt{T}\)-szabály?</summary>
+<div class="a">
+<p>\[ \mathrm{VaR}_{T\,\mathrm{nap}} = \mathrm{VaR}_{1\,\mathrm{nap}}\sqrt{T}, \qquad \mathrm{ES}_{T\,\mathrm{nap}} = \mathrm{ES}_{1\,\mathrm{nap}}\sqrt{T}, \qquad \mathrm{VaR}(X^*) = \mathrm{VaR}(X)\,\frac{N^{-1}(X^*)}{N^{-1}(X)} \]</p>
+<p>\(T\): az időtáv napokban; \(X\), \(X^*\): két szignifikanciaszint azonos időtávra.</p>
+<ul>
+<li>Alapja: független, azonos eloszlású változók összegének várható értéke és varianciája is összeadódik, így \(\mu_T=\mu T\), \(\sigma_T=\sigma\sqrt{T}\) (pl. évi 12% / 20% mellett napi 0,048% / 1,3%).</li>
+<li><strong>Feltevések:</strong> a napi változások függetlenek, azonos eloszlásúak, normálisak és nulla várható értékűek; egyébként csak közelítés.</li>
+<li><strong>Autokorreláció:</strong> elsőrendű \(\rho\) autokorrelációnál \(\sqrt{T}\) helyett \(\sqrt{T+2(T-1)\rho+2(T-2)\rho^2+\dots+2\rho^{T-1}}\) áll; pozitív autokorrelációnál a \(\sqrt{T}\)-szabály alulbecsül (pl. \(T=10\), \(\rho=0{,}1\): 3,46 a 3,16 helyett).</li>
+<li>Nem nulla várható értéknél a \(\mu T\) tag lineárisan, a szórás csak gyökösen nő; rövid távon a várható hozam elhanyagolható.</li>
+<li>Historikus és szimulációs módszernél (nem normális eloszlás) \(T\) napos hozamokkal kell számolni, nem \(\sqrt{T}\)-vel skálázni.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Milyen sztochasztikus folyamattal modellezzük az árfolyamot? Mutassa be a loghozam eloszlását és a feltevéseket!</summary>
+<div class="a">
+<p class="def"><strong>Geometriai Brown-mozgás (GBM).</strong> Az árfolyam lognormális, a loghozam normális eloszlású.</p>
+<p>\[ dS = \mu S\,dt + \sigma S\,dw, \qquad dY = \left(\mu-\tfrac{\sigma^2}{2}\right)dt + \sigma\,dw, \qquad Y=\ln S \]</p>
+<p>\[ y = \ln\frac{S_t}{S_0} \sim N\!\left(\left(\mu-\tfrac12\sigma^2\right)t;\ \sigma\sqrt{t}\right), \qquad S_t = S_0e^{y}, \qquad E(S_t)=S_0e^{\mu t}, \qquad \sigma(S_t)=S_0e^{\mu t}\sqrt{e^{\sigma^2 t}-1} \]</p>
+<p>\(\mu\): várható hozam (évi, folytonos); \(\sigma\): volatilitás (évi); \(w\): Wiener-folyamat, \(\Delta w=\varepsilon\sqrt{\Delta t}\), \(\varepsilon\sim N(0,1)\), független növekményekkel; \(N(m;s)\)-ben a második paraméter a szórás.</p>
+<ul>
+<li>Loghozam: \(y_t=\ln(S_t/S_{t-1})=\ln(1+r_t)\); időben additív. Az effektív hozam (\(r_t\)) portfólión belül additív (súlyozott átlag).</li>
+<li><strong>Feltevések:</strong> a kockázati tényező (napi hozam) állandó, analitikusan felírható eloszlású; a napi hozamok függetlenek (hatékony piacok) és azonos eloszlásúak, így a múltbeli hozamok egy véletlen mintának tekinthetők, és belőlük az eloszlás visszabecsülhető. A normális eloszlást a centrális határeloszlás-tétel indokolja.</li>
+<li>VaR-hoz az árfolyam alsó kvantilise: \(S^*=S_0\exp\left[(\mu-\sigma^2/2)T+N^{-1}(1-\alpha)\,\sigma\sqrt{T}\right]\), \(\mathrm{VaR}=n\,(S_0-S^*)\) (\(n\): darabszám).</li>
+</ul>
+<p class="note">Tipp: a loghozam várható értékében a \(-\sigma^2/2\) korrekciót ne hagyja le; a tényleges hozamok farka vastagabb a normálisnál.</p>
+</div>
+</details>
+</section>

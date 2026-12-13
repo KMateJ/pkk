@@ -1,0 +1,243 @@
+\input{../preamble.tex}
+\begin{document}
+\hetadatok{5}{2026.10.13.}{A kereskedési könyv tőkekövetelménye}{Dr. Radnai Márton (vendég): kereskedési könyvi tőkekövetelmény a gyakorlatban}{piaci kockázat tőkekövetelménye (sztenderd, belső modell, FRTB)}
+
+\section{A bázeli szabályozási keretrendszer}
+A bankszabályozás célja, hogy a bank a vállalt kockázatokhoz elegendő tőkét tartson, így csődjének valószínűsége kicsi legyen
+(a betétbiztosítás erkölcsi kockázata és a rendszerkockázat miatt a piaci fegyelem önmagában nem elég). A \textbf{Bázeli Bankfelügyeleti
+Bizottság} (1974, a Herstatt Bank csődje után) sztenderdeket, ajánlásokat ad ki; ezeket a tagországok ültetik jogszabályba. Az EU-ban az
+ajánlások \emph{direktívaként} (tagállami átültetés kell) vagy \emph{rendeletként} (külön implementáció nélkül, közvetlenül hatályos) jelennek meg.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+\textbf{Szabály} & \textbf{Fő tartalom} & \textbf{EU / magyar átültetés}\\
+\midrule
+Bázel I (1988) & Cooke-ráta: tőke $\ge 8\%\cdot$RWA, csak hitelkockázat; kockázati súlyok 0\% (készpénz, OECD-állampapír), 20\% (OECD-bank),
+50\% (lakáshitel), 100\% (vállalat); származékos ügylet: $\max(V,0)+aL$ (aktuális kitettség + pótlék) & --\\
+1996-os kiegészítés & a \textbf{kereskedési könyv piaci kockázatára} tőkekövetelmény: sztenderd módszer vagy (engedéllyel) VaR-alapú belső modell & 244/2000. Korm. rendelet\\
+Bázel II (2004, bev. 2007) & három pillér; hitelkockázat: sztenderd vagy belső minősítésen alapuló (IRB); új: működési kockázat & 345/2007. (mód.), 381/2007. (partnerkockázat)\\
+Bázel II.5 (2009, bev. 2011) & piaci kockázat: stresszelt VaR, IRC, CRM (4. pont) & \\
+Bázel III (2010--2017) & tőke mennyisége és minősége, pufferek, tőkeáttétel, likviditás (LCR, NSFR), partnerkockázat (CVA) & CRD IV (2013/36/EU), CRR (575/2013/EU), 2014/680 ITS\\
+„Bázel III.5” & SA-CCR, FRTB (csak jelentési kötelezettség) & CRD V (2019/878), CRR2 (2019/876)\\
+„Bázel IV” & FRTB-alapú tőkekövetelmény, egyszerűsített módszerek, új CVA-módszerek & CRD VI (2024/1619), CRR3 (2024/1623)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{defbox}[Tőkemegfelelés (Bázel II óta)]
+$\text{Szavatoló tőke} \ \ge\ 0{,}08\cdot\left(\text{RWA}_{\text{hitel}}+\text{RWA}_{\text{piaci}}+\text{RWA}_{\text{működési}}\right)$,\quad
+ahol a közvetlenül számolt (piaci, működési) tőkekövetelményt $12{,}5=1/0{,}08$-dal szorozva kapjuk az RWA-egyenértéket
+(RWA: kockázattal súlyozott eszközérték, \emph{risk-weighted assets}).
+\end{defbox}
+
+\textbf{Bázel II három pillére.} (1) \emph{Minimális tőkekövetelmény} hitel-, piaci és működési kockázatra. (2) \emph{Felügyeleti felülvizsgálat}:
+a bank saját tőkemegfelelés-értékelése, ezt a felügyelet értékeli, a minimumnál több tőkét írhat elő, korán beavatkozik; kiemelten a pillér 1-ben
+nem kezelt kockázatok (koncentráció, banki könyvi kamatkockázat). (3) \emph{Piaci fegyelem}: nyilvánosságra hozatal (tőkeelemek, kockázatonkénti tőkekövetelmény, módszertan).
+
+\textbf{Bázel III számai (Hull).} CET1 (elsődleges alapvető tőke) $\ge 4{,}5\%$, Tier~1 $\ge 6\%$, teljes tőke $\ge 8\%$ az RWA-ban; + tőkefenntartási
+puffer 2,5\% CET1 (normál időkben így 7 / 8,5 / 10,5\%, igénybevételekor osztalékkorlát) + 0--2,5\% anticiklikus puffer; Tier~3 tőke megszűnt.
+Tőkeáttételi mutató: Tier~1 / súlyozatlan kitettség $\ge 3\%$. Likviditásfedezeti mutató (LCR): likvid eszközök / 30 napos stresszbeli nettó
+kiáramlás $\ge 100\%$; nettó stabil forrás mutató (NSFR): rendelkezésre álló / előírt stabil forrás $\ge 100\%$ (1 év). Kimeneti alsó korlát
+(output floor): a belső modelles tőke $\ge$ a sztenderd módszer szerinti 72,5\%-a (2028-ig fokozatosan).
+
+\section{A kereskedési könyv és a tőkekövetelmény elemei}
+\begin{defbox}[Definíció: Kereskedési könyv (trading book)]
+\emph{Kereskedési szándékkal} létrejött pozíciók: (a) rövid távú (30 napon belüli) nyereségszerzés céljára létesített pozíció (pl. euró vételi pozíció);
+(b) az ügyfelek kiszolgálása érdekében tartott pozíció (pl. állampapír-készlet, ügyféllel kötött derivatív ügylet). Napi piaci (valós) értéken értékelik,
+és \emph{piaci kockázati} tőkét igényel; a lejáratig tartott tételek a \emph{banki könyvbe} kerülnek (hitelkockázati tőke).
+\end{defbox}
+\textbf{A kereskedési könyvi tőkekövetelmény elemei}
+\begin{itemize}
+\item \textbf{Pozíciókockázat}: \emph{általános} (részvény, kamat, deviza, áru) és \emph{egyedi} (csak részvény és kötvény esetén: a kibocsátóhoz kötött kockázat).
+\item \textbf{Opciós kockázat}: vega- és gammakockázat (nem-delta kockázat).
+\item \textbf{Partnerkockázatok}: elszámolási kockázat (saját számlás és bizományosi nyitva szállítás, késedelmes teljesítés);
+értékpapír-finanszírozó ügyletek (repo, értékpapír-kölcsönzés) partnerkockázata -- CRM-módszerek; OTC derivatív ügyletek (forward, swap)
+partnerkockázata -- CCR-módszerek.
+\item \textbf{CVA-tőkekövetelmény} (a partner hitelfelár-változásából eredő értékcsökkenés kockázata); \textbf{nagykockázatok} pótlólagos követelménye.
+\end{itemize}
+\textbf{Alkalmazható módszerek.} Általános pozíciókockázatra \emph{sztenderd módszer} vagy \emph{belső modell} (engedéllyel, akár egyetlen kockázati
+faktorra is: 10 napos 99\%-os VaR, 3-szoros „büntetőszorzó”, plusz stresszelt VaR -- a magyar gyakorlatban nem alkalmazzák, mert nem éri meg);
+a többi elemre sztenderd módszer. Az FRTB szigorítja a könyvhatárt: a kereskedési szándék nem elég, a pozíciót kereskedési deszken kell kezelni;
+átsorolás csak rendkívüli esetben, tőkeelőny nélkül.
+
+\section{Piaci kockázat -- sztenderd módszer (Bázel II/III, CRR)}
+\textbf{Fő elv:} a derivatív pozíciókat alaptermék-pozíciókra kell \emph{bontani}, ezeket \emph{nettósítani}, majd a nettó (ill. bruttó)
+pozíciókat a kockázati súlyokkal szorozni. Az eszközosztályok között nincs diverzifikációs hatás (a követelmények összeadódnak).
+\vspace{-3pt}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{Eszközosztály} & \textbf{Általános pozíciókockázat} & \textbf{Egyedi pozíciókockázat}\\
+\midrule
+Részvény & a nettó pozíció 8\%-a & a bruttó pozíció ($\sum|\text{long}|+\sum|\text{short}|$) 8\%-a\\
+Kamat (hitelviszony) & lejárati (maturity) vagy futamidő-alapú (duration) táblázat & 0--8\% (állampapír: 0\%)\\
+Deviza & a nettó nyitott devizapozíció 8\%-a, ha meghaladja a szavatoló tőke 2\%-át (akkor a teljesre) & --\\
+Áru & lépcsőzetes (lejárati létra) vagy egyszerű módszer & --\\
+Befektetési jegy & lebontás nélkül 40\%; ismert portfólió esetén lebontva & \\
+Opció & delta-egyenértékes pozíció + gamma- és vegakövetelmény; kamatkockázata nincs & \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{-3pt}
+\textbf{Derivatívák lebontása.} \emph{Határidős (futures/forward) ügylet} = alaptermék-pozíció + ellentétes irányú fiktív (zéró)kötvény a
+lejáratig: pl. 1000~EUR határidős eladása HUF-ért 405-ös árfolyamon $\Rightarrow$ $-1000$ EUR/HUF devizapozíció, +405\,000 Ft és $-1000$~EUR
+pénzáram a lejáratkor; short részvény-határidős = short részvény + long fiktív kötvény (a kötési áron). \emph{Opció}: delta-egyenértékes
+alaptermék-pozíció $\Delta\cdot N$ (pl. 1000 db long MOL call, $\Delta=0{,}381$ $\Rightarrow$ 381 db részvény). \emph{Kötvény}: pénzáramokra bontva.
+
+\textbf{Nem-delta (opciós) kockázat.} Gamma-hatás $=\tfrac12\,\Gamma\,(w\,S)^2$ (darabonként; $w$ az alaptermék kockázati súlya, részvénynél 8\%,
+$S$ az alaptermék ára) -- csak a \emph{nettó negatív} gamma-hatás után kell tőke, vett opciónál ($\Gamma>0$) nincs. Vegakövetelmény $=|\nu|\cdot 0{,}25\,\sigma$:
+a volatilitás 25\%-os relatív elmozdulásának hatása ($\nu$ a vega, $\sigma$ az implikált volatilitás).
+
+\textbf{Kamatkockázat -- lejárati módszer.} A pozíciók lejárati sávokba kerülnek, sávonkénti kockázati súllyal; a súlyozott long és short pozíciók
+kiegyenlítése után a követelmény: sávon belül kiegyenlített 10\%; zónán belül kiegyenlített 40\% (1. zóna), 30\% (2.), 30\% (3.);
+1--2. és 2--3. zóna között 40\%; 1--3. zóna között 150\%; a maradék nem kiegyenlített pozíció 100\%.
+
+\begin{defbox}[Kamatkockázat -- futamidő (duration) alapú módszer]
+Módosított átlagidő $D^*=D/(1+y)$; súlyozott pozíció $=$ piaci érték $\cdot D^*\cdot\Delta y_{\text{zóna}}$, ahol a feltételezett hozamváltozás
+az 1. zónában ($D^*\le 1$ év) 1,0 \%pont, a 2.-ban (1--3,6 év) 0,85 \%pont, a 3.-ban (3,6 év felett) 0,7 \%pont.
+\[
+K_{\text{ált}} = 2\%\cdot\!\!\sum_{\text{zónák}}\!\text{zónán belül kiegy.} + 40\%\cdot\text{kiegy.}_{1\text{--}2,\;2\text{--}3} + 150\%\cdot\text{kiegy.}_{1\text{--}3} + 100\%\cdot\text{maradék}
+\]
+\end{defbox}
+\textbf{Példa (5. szeminárium, 7 HUF-kötvénypozíció).} Súlyozott pozíciók (ezer Ft): 1. zóna long 995, short 1\,012; 2. zóna long 1\,928, short 1\,909;
+3. zóna long 22\,788, short 4\,883. Zónán belül kiegyenlítve 995 + 1\,909 + 4\,883 = 7\,787 ($\times 2\%$ = 156); az 1. zóna maradék shortja (17) és
+a 2. zóna maradék longja (18) között kiegyenlítve 17 ($\times 40\%$ = 7); maradék 1 + 17\,905 ($\times 100\%$). $K\approx 18{,}07$ millió Ft -- a
+követelményt a 3. zóna kiegyenlítetlen longja (a 9,34 éves átlagidejű kötvény) dominálja.
+
+\textbf{Előadási példa (2024.10.04.):} 100 OTP, 100 db 2026/D állampapír, 1000 EUR, 1000 EUR határidős eladása. Részvény 1\,855\,000 Ft $\times$
+(8\% ált. + 8\% egyedi) = 296\,800; általános kamat (lejárati) 18\,398, egyedi 0 (állampapír); deviza: a nettó nyitott pozíció (3\,163 Ft) a
+szavatoló tőke 2\%-a alatt $\Rightarrow$ 0. Összesen \textbf{315\,198 Ft}; ugyanez az FRTB alternatív sztenderd módszerével \textbf{1\,606\,795 Ft} (5. pont).
+
+\section{Belső modell: VaR-alapú tőkekövetelmény (1996, Bázel II.5)}
+\begin{defbox}[Belső modell tőkekövetelménye (Bázel II.5)]
+\[
+K_t=\max\!\left(\mathrm{VaR}_{t-1},\; m_c\cdot\overline{\mathrm{VaR}}_{60}\right)+\max\!\left(\mathrm{sVaR}_{t-1},\; m_s\cdot\overline{\mathrm{sVaR}}_{60}\right)\quad(+\ \text{IRC},\ \text{CRM})
+\]
+$\mathrm{VaR}$: 10 napos, 99\%-os (az 1 napos VaR $\sqrt{10}$-zel skálázható); $\overline{\mathrm{VaR}}_{60}$: az előző 60 nap átlaga; $m_c,m_s\ge 3$
+(felügyelet állítja be). $\mathrm{sVaR}$: ugyanez egy folytonos 12 hónapos (250 napos) \emph{stresszidőszak} adataira kalibrálva, amely a bank
+\emph{aktuális portfóliójára} nézve a legkedvezőtlenebb. 1996-ban csak az első tag volt (+ egyedi kockázat, SRC).
+\end{defbox}
+\textbf{Visszamérés:} 1 napos 99\%-os VaR az utolsó 250 napon; kitörések (exceptions) száma $<5$: $m_c=3$; 5, 6, 7, 8, 9: 3,4; 3,5; 3,65; 3,75; 3,85;
+$\ge 10$: 4. A stresszelt VaR legalább megduplázta, gyakran megháromszorozta a tőkét. \textbf{IRC} (incremental risk charge): hitelérzékeny
+termékekre 1 éves, 99,9\%-os VaR nemteljesítésre és minősítésváltozásra, pozíciónkénti likviditási horizonttal (min. 3 hónap, állandó
+kockázati szint) -- a banki könyvvel azonos szintű tőke végett. \textbf{CRM} (comprehensive risk measure): korrelációs könyv (ABS, CDO).
+
+\section{Az FRTB (Fundamental Review of the Trading Book)}
+\textbf{Története:} bázeli konzultációk 2012, 2013, 2014, végső ajánlás 2016; 2015-ös hatástanulmány után intenzív ellenlobbizás; az EU 2016. novemberi
+CRR-javaslata nem lett elfogadva; újabb konzultációk (2017, 2018), módosított ajánlás 2019. A CRR2-be csak jelentési kötelezettségként (nagybankok),
+tőkekövetelményként a CRR3-ba került -- alkalmazása 2030-ra halasztva. \textbf{Céljai:} a szabályozói arbitrázs csökkentése, a kockázatérzékenység
+növelése, a számítás egységesítése. \textbf{Fő változások:} a sztenderd módszer részmódszerei megszűnnek (egységes, érzékenységalapú számítás);
+a belső modell VaR helyett \emph{expected shortfall} alapú.
+
+\subsection*{FRTB sztenderd módszer = SBM + DRC + RRAO}
+\begin{itemize}
+\item \textbf{Érzékenységalapú módszer (SBM)} $=$ delta + vega + görbület (curvature), hét kockázati osztályban (általános kamat -- GIRR, deviza, áru,
+részvény, három hitelfelár-kategória -- CSR). Érzékenység: $S_k=\big(V(x_k+\delta)-V(x_k)\big)/\delta$; súlyozott érzékenység $WS_k=RW_k\,S_k$.
+Kosáron ($b$) belül és kosarak között:
+\[
+K_b=\sqrt{\textstyle\sum_k WS_k^2+\sum_k\sum_{l\ne k}\rho_{kl}\,WS_k\,WS_l},\qquad
+\text{Delta}=\sqrt{\textstyle\sum_b K_b^2+\sum_b\sum_{c\ne b}\gamma_{bc}\,S_b\,S_c},\quad S_b=\textstyle\sum_{k\in b}WS_k
+\]
+($RW$: felügyeleti súly -- stresszelt volatilitás, likviditási horizont, 97,5\%-os ES alapján; $\rho_{kl}$, $\gamma_{bc}$: faktorok, ill. kosarak
+közti korreláció, gyenge/közepes/erős forgatókönyvben, a legnagyobb eredmény számít). Vega ugyanígy, volatilitásokra. \emph{Görbület}:
+a faktort $\pm RW$-vel eltolva a delta-hatáson felüli veszteség (a nagyobbik; ha negatív, 0).
+\item \textbf{Nemteljesítési kockázat (DRC)}: hirtelen csőd (jump-to-default) kitettség $\text{JTD}_{\text{long}}=\max(\text{LGD}\cdot\text{névérték}+\text{P\&L}+\text{Adj};0)$,
+short oldalon $\min(\cdot;0)$; LGD: alárendelt 100\%, elsőbbségi 75\%, fedezett 25\%, részvény 100\%. Kosaranként
+$\text{DRC}_b=\max\!\big(\sum_{\text{long}}RW_i\,\text{JTD}_i-\text{WtS}\cdot\sum_{\text{short}}RW_i\,|\text{JTD}_i|;\,0\big)$, ahol
+$\text{WtS}=\sum_{\text{long}}\text{JTD}/(\sum_{\text{long}}\text{JTD}+\sum_{\text{short}}|\text{JTD}|)$; $RW$ a hitelminősítéstől függően 0,5--50\%, minősítetlen 15\%, defaultolt 100\%.
+\item \textbf{Fennmaradó kockázati pótlék (RRAO)} $=$ névérték $\times$ felügyeleti súly (egzotikus alaptermékre 1\%).
+\end{itemize}
+Az előadási példában: EQU $1\,855\,000\times 70\%=1\,298\,500$; DRC $1\,855\,000\times 15\%=278\,250$; GIRR 19\,365; CSR 10\,206; FX $3\,163\times 15\%=474$
+$\Rightarrow$ 1\,606\,795 Ft (a jelenlegi 315\,198 helyett). \textbf{Egyszerűsített sztenderd módszer} (csak CRR3, kis bankok: kereskedési könyv
+$<500$ m EUR és a mérlegfőösszeg 10\%-a alatt): $K=1{,}3\,K_{\text{IRR}}+3{,}5\,K_{\text{EQ}}+1{,}2\,K_{\text{FX}}+1{,}9\,K_{\text{COMM}}$, ahol a $K$-k a
+jelenlegi (Bázel II-es, opciós nem-delta követelménnyel együtt számolt) követelmény. A tőkekövetelmény mindenképpen nő, főleg jelentős részvénykockázatnál.
+
+\subsection*{FRTB belső modell (IMA)}
+\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+\begin{itemize}
+\item Mérték: \textbf{stresszelt ES, 97,5\%}, átfedő 10 napos változásokból; a stresszidőszakot 2007-ig visszamenőleg kell keresni.
+\item \textbf{Likviditási horizontok} (LH): 10, 20, 40, 60, 120 nap (pl. nagy kapitalizációjú részvényár 10, devizaárfolyam (devizától függően) 10--40, befektetési
+minősítésű vállalati felár 40, egyéb felár 120 nap). Kaszkád-aggregálás ($ES_j$: csak a $\ge j$. kategóriájú faktorokat sokkolva):
+\[
+ES=\sqrt{ES_1^2+\textstyle\sum_{j=2}^{5}\Big(ES_j\sqrt{(LH_j-LH_{j-1})/10}\Big)^2}
+\]
+\item Kereskedési deszk szintű engedély. Tőkekövetelmény ($m_c\ge 1{,}5$):
+\[
+K=\max\big(\text{WES}_{t-1}+\text{NMC}_{t-1};\ m_c\,\overline{\text{WES}}_{60}+\overline{\text{NMC}}_{60}\big),
+\]
+$\text{WES}=0{,}5\,ES_{\text{teljes}}+0{,}5\sum ES_{\text{deszk}}$; NMC: nem modellezhető faktorok (évente $<24$ megfigyelés) stresszpótléka.
+Hirtelen csőd: 1 éves 99,9\%-os VaR; értékpapírosítás csak sztenderd módszerrel.
+\item Visszamérés deszkenként (1 napos VaR 99\% és 97,5\%: $>12$, ill. $>30$ kitörés esetén sztenderd módszer) és P\&L-hozzárendelési teszt.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth]{fig_es_vs_var.pdf}
+\captionof{figure}{Egységnyi szórású veszteség: normális eloszlásnál a 97,5\%-os ES (2,338$\sigma$) gyakorlatilag egyenlő a 99\%-os VaR-ral
+(2,326$\sigma$); vastag szél esetén az ES nagyobb, így az FRTB a szélső veszteségeket jobban megfogja. Saját számítás (Student-t).}
+\end{minipage}
+
+\section{Partnerkockázat a kereskedési könyvben}
+\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+\textbf{Értékpapír-finanszírozó ügyletek} (repo, fordított repo, érték\-pa\-pír- és áru\-köl\-csön\-zés, margin ügyletek, hosszú elszámolású ügyletek):
+\emph{CRM-módszerek} -- haircut a kitettségre és a fedezetre (felügyeleti, saját becslésű haircut vagy VaR-módszer):
+\[
+K=E^{*}\cdot P_{ks}\cdot 8\%,\qquad E^{*}=E\,(1+H_e)-C\,(1-H_c-H_{fx})\cdot mm
+\]
+($E$: követelés, $C$: elismerhető pénzügyi fedezet, $H_e,H_c,H_{fx}$: haircutok, $mm$: lejárati eltérés korrekciója, $P_{ks}$: partner kockázati súlya);
+nem napi letétképzés/újraértékelés esetén a haircut nő.
+
+\textbf{OTC derivatívák -- CCR-módszerek.} CRR: eredeti kitettség (névérték $\times$ felügyeleti szorzó; kereskedési könyvet vezető nem
+választhatja), piaci árazás (pótlási költség + lehetséges jövőbeli kitettség), sztenderd módszer. CRR2: \emph{eredeti kitettség}
+($\text{RC}=\max(\text{CMV},0)$, PFE $=$ névérték $\times$ szorzó; nettósítás csak RC-ben; kis intézmény), \emph{egyszerűsített SA-CCR}
+(nettósítás igen, fedezet/letét nem; közepes intézmény), \emph{SA-CCR}; mindhárom: $\text{EAD}=1{,}4\,(\text{RC}+\text{PFE})$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth]{fig_saccr.pdf}
+\captionof{figure}{Az előadás SA-CCR-példája (6 EUR/HUF és USD/HUF forward és opció egy partnerrel, letéti megállapodással): a CRR2 három módszere közül az SA-CCR adja
+a legkisebb kitettséget (a régi CRR piaci árazás szerinti módszer itt még kisebbet). Adatok: Radnai (2026), 28. dia.}
+\end{minipage}
+
+\begin{defbox}[SA-CCR (sztenderd módszer a partnerkockázati kitettségre)]
+\[
+\text{EAD}=1{,}4\cdot(\text{RC}+\text{PFE}),\qquad \text{RC}=\max\{\text{CMV}-\text{VM}-\text{NICA};\ \text{TH}+\text{MTA}-\text{NICA};\ 0\},\qquad \text{PFE}=m\cdot\text{AddOn}^{\text{agg}}
+\]
+CMV: aktuális piaci érték, VM: változó letét, NICA: nettó független fedezet, TH: küszöb, MTA: minimális átadási összeg; $m=1$ pozitív, $0<m<1$ negatív
+pótlási költségnél (a túlfedezettség csökkenti a PFE-t). Add-on lépései: névérték $\to$ (lejárat) korrigált $\to$ (delta) effektív névérték $\to$
+(korreláció) aggregálás $\to$ (volatilitás) add-on. Deviza (fedezeti halmaz = devizapár $j$): $\text{AddOn}_j=\varepsilon_j\cdot SF_{FX}\cdot\text{EffNot}_j$, $SF_{FX}=4\%$,
+$\text{EffNot}_j=\sum_{l\in FH_j}\delta_l\cdot\text{AdjNot}_l\cdot MF_l$, $\text{AdjNot}=P\cdot Q$ (korrigált névérték); $\delta$: felügyeleti delta (Black--Scholes, 15\%-os felügyeleti volatilitás),
+$MF=\sqrt{\min(\max(M,10/252),1)}$ letét nélkül ($M$: hátralévő futamidő években); $\varepsilon_j=1$ (volatilitás/korreláció alaptermék: 5, árkülönbözet: 0,5).
+\end{defbox}
+Az SA-CCR szinte mindig a legkisebb tőkét adja: a fedezetet és a letétet elismeri a pótlási költségben, a jövőbeli kitettséget is teljes körűen
+nettósítja, a negatív pótlási költség csökkenti a PFE-t -- minél több nettósítási és letéti megállapodás van, annál nagyobb az előnye.
+\textbf{Várható változások (CRR3/CRD VI):} hatály 2025.01.01., a piaci kockázati rész 2030.01.01.; FRTB alternatív sztenderd módszer tőkeszámításra is;
+egyszerűsített sztenderd módszer; partnerkockázatban nincs változás; CVA: új (egyszerűsített) módszerek.
+
+\section{Összevetés: a piaci kockázati tőke három generációja}
+\begin{center}\small\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{1996-os kiegészítés} & \textbf{Bázel II.5} & \textbf{FRTB (CRR3)}\\
+\midrule
+Belső modell mértéke & VaR, 99\% & VaR + stresszelt VaR, 99\% & stresszelt ES, 97,5\%\\
+Horizont & 10 nap (1 napos $\times\sqrt{10}$ elfogadott) & 10 nap & likviditási horizont 10--120 nap (átfedő 10 napos változások, kaszkád)\\
+Adatok & előző 1--4 év & + 12 hónapos stresszidőszak & a portfólióra legrosszabb stresszidőszak\\
+Szorzó & $m_c\ge 3$ (visszamérés: 3--4) & $m_c,m_s\ge 3$ & $m_c\ge 1{,}5$\\
+Hitelkockázati elem & egyedi kockázat (SRC) & IRC (1 év, 99,9\%), CRM & DRC (1 év, 99,9\%); értékpapírosítás csak SA\\
+Sztenderd módszer & eszközosztályonkénti súlyok, lebontás, nettósítás & változatlan & SBM (delta, vega, görbület) + DRC + RRAO\\
+Engedély szintje & bank & bank & kereskedési deszk\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{keybox}[Lényeg:]
+Piaci kockázati tőke = sztenderd (súlyok $\times$ lebontott, nettósított pozíciók, eszközosztályonként összeadva) \emph{vagy} belső modell
+($\max(\text{VaR}_{t-1}, 3\overline{\text{VaR}})+\max(\text{sVaR}_{t-1}, 3\overline{\text{sVaR}})$, 10 nap, 99\%). Az FRTB: érzékenységalapú SA (delta, vega,
+görbület + DRC + RRAO) és 97,5\%-os stresszelt ES likviditási horizontokkal ($m_c\ge 1{,}5$). RWA $=12{,}5\times$ tőkekövetelmény.
+\end{keybox}
+
+\forrasok{Radnai M.: A kereskedési könyvi tőkekövetelmény a gyakorlatban (előadás, 2026.10.13., Közgáz261013); 5. handout és szemináriumi feladatai;
+Hull: Risk Management and Financial Institutions, 25. (Basel I, II), 26. (Basel II.5, III, SA-CCR), 27. fejezet (FRTB); PKK mintazh 2. kérdés.}
+\end{document}

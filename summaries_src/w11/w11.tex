@@ -1,0 +1,134 @@
+\input{../preamble.tex}
+\begin{document}
+\hetadatok{11}{2026.12.01.}{IRRBB, szcenárióelemzés és stresszteszt}{Tamás Zoltán (Citi) -- IRRBB}{szcenárióelemzés, stresszteszt}
+
+\section{Az IRRBB keretrendszere}
+\begin{defbox}[Definíció: banki könyvi kamatlábkockázat (interest rate risk in the banking book, IRRBB)]
+A nem kereskedési (banki) könyvi tevékenységből eredő kamatlábkockázat: a kamatlábak változása a bank \emph{eredményére} (earnings) és \emph{gazdasági értékére} (jelenértékére) is hat. Az IRRBB minden olyan eszközt és forrást lefed, amely \emph{időarányos, elhatárolás alapú eredményt} (accrual P\&L) termel; a piaci értékeléssel (marked-to-market, MtM) eredményt termelő tételeket nem. A hitelintézetek fontos pénzügyi kockázata, amelyet a \textbf{2.\ pillér} keretében kezelnek (az EU-s bankok pl.\ az ICAAP keretében elemzik).
+\end{defbox}
+
+\textbf{Kereskedési vs.\ banki könyv} (Hull). \emph{Kereskedési könyv} (trading book): kereskedési szándékkal tartott instrumentumok (piaci kockázati tőke, MtM); \emph{banki könyv} (banking book): lejáratig tartott tételek, amelyekkel a bank aktívan nem kereskedik (hitelkockázati tőke). Az eltérő tőkeszámítás szabályozói arbitrázsra adott lehetőséget, ezért az FRTB szerint a besorolás a keletkezéskor dől el, átsorolás csak rendkívüli esetben (tőkeelőny nélkül) lehet.
+
+\textbf{A bázeli pillérek} (Bázel II). \emph{1.\ pillér -- minimális tőkekövetelmény} hitel-, piaci és működési kockázatra (a tőke a teljes kockázattal súlyozott eszközérték, RWA legalább 8\%-a). \emph{2.\ pillér -- felügyeleti felülvizsgálat:} a banknak saját eljárással kell felmérnie tőkemegfelelését a kockázati profiljához képest (ICAAP); a felügyelet ezt értékeli, minimum feletti tőkét írhat elő, korán beavatkozik, és az 1.\ pillérben nem kezelt kockázatokat is vizsgálja. A Bázeli Bizottság itt kiemelten nevesíti a \emph{banki könyvi kamatlábkockázatot}, a hitel- és a működési kockázatot. \emph{3.\ pillér -- piaci fegyelem:} kockázati és tőkemegfelelési nyilvánosságra hozatal.
+
+\textbf{Célok.} A Treasury két célt kezel együtt: \emph{eredménystabilitás} (NII) és a \emph{gazdasági érték védelme} (EVE); eszköze a belső kamat-transzferárazás (interest rate transfer pricing, ITP); a limiteket a kockázatvállalási keretrendszerhez (Risk Appetite Framework) igazítva az ALCO (eszköz-forrás bizottság) állapítja meg.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{2.1cm}XXX@{}}
+\toprule
+ & \textbf{NII} (net interest income at risk, interest rate exposure, IRE) & \textbf{EVE} (economic value of equity, economic value sensitivity, EVS) & \textbf{DV01 / OCI DV01}\\
+\midrule
+Mit mér? & rövid távú kockázat az eredményre: a nettó kamatbevétel (NIR) adózás előtti változása & hosszú távú kockázat a franchise-értékre: a saját tőke gazdasági értékének változása & 1 bp-os hozamváltozás hatása a piaci értékre; OCI DV01: az AFS-portfólió miatti CET1-tőke-kockázat\\
+Szemlélet & számviteli (accrual) eredmény & gazdasági érték (jelenérték) & piaci érték (MtM, ill.\ OCI)\\
+Időtáv & 1 (--2) év, havonta mérik & a termékek teljes élettartama (szerződéses vagy feltételezett), havonta & pillanatnyi; a Treasury naponta kezeli\\
+Sztenderd sokk & $\pm100$ bp párhuzamos & $\pm100$ bp párhuzamos & $\pm1$ bp\\
+\bottomrule
+\end{tabularx}\end{center}
+
+\section{NII -- a nettó kamatjövedelem érzékenysége}
+\begin{defbox}[Definíció: NII]
+Jövedelemalapú mutató: a banki könyv kamatkitettsége miatti lehetséges számviteli (accrual) eredményváltozás. \quad
+$\mathrm{NIR}=$ eszközök kamatbevételei $+$ források (előjeles) kamatfizetései; \quad $\mathrm{NII}=\mathrm{NIR}_{\text{sokk}}-\mathrm{NIR}_{\text{bázis}}$.\\
+Számítás: az 1 éves időszak állományaira (átlagos egyenlegeire) alkalmazzák a kamatszcenáriókat (sztenderd: $\pm100$ bp párhuzamos eltolás), soronként, majd aggregálnak (eszközök -- források). Közelítés soronként:
+\[ \mathrm{NII}\approx \bar{B}\cdot\beta\cdot\Delta r, \]
+ahol $\bar{B}$ az átlagos állomány, $\Delta r$ a kamatsokk, $\beta$ a béta: a tétel kamatának változása a piaci kamat változásához képest.
+\end{defbox}
+\textbf{Fő tényezők.} Átlagos állomány; sokk nagysága; futamidő és átárazási gyakoriság (eszközök és források); \emph{betéti béta} (deposit beta): az ügyfélkamat változása a piaci kamat változásához képest; \emph{implicit béta} (nem betéti tételekre): annál nagyobb, minél rövidebb a következő átárazásig hátralévő idő. \emph{Béta-padló} (flooring): 0\% közeli hozamoknál a nagy lefelé irányuló sokkban a hozamot 0\%-on padlózzák.
+
+\textbf{Példa (előadás).} 1000 \$ átlagos állományú befektetés, 6\% éves hozam, havi kamat (5 \$/hó), 6 havonta árazódik át (béta $=50\%$, mert az 1 éves horizont felében hat a sokk); a kamat $M_0$-ban 100 bp-ot esik (lapos hozamgörbe). Bázis: $12\times5=60$; sokk: $6\times5+6\times4{,}2\approx55$, azaz $\mathrm{NII}_{\text{DN}100}=-5=1000\cdot0{,}5\cdot(-1\%)$.
+
+\textbf{Kamatemelés hatása az eredményre:} rövid átárazású hitelek (eszköz): erős javulás; rövid lejáratú lekötött betétek és indexált lejárat nélküli betétek (non-maturity deposits, NMD): erős romlás; \emph{menedzselt} NMD: a bétától függően gyenge romlás. Az előadás mérlegén a kamatemelés \emph{növeli} a NIR-t, mert az eszközök bétája nagyobb a forrásokénál (a kamatemelést a bank lassan érvényesíti a menedzselt NMD-k kamatában). Fordított esetben -- rövid betétek finanszíroznak hosszú, fix kamatozású hiteleket -- a kamatemelés rontja a nettó kamatjövedelmet; az eszköz-forrás menedzsment (ALM) feladata a nettó kamatmarzs stabilan tartása, pl.\ a lejáratok illesztésével (Hull).
+
+\section{EVE -- a saját tőke gazdasági értéke}
+\begin{defbox}[Definíció: EVE és $\Delta$EVE]
+Gazdasági mutató: a kamatkitettség lehetséges hatása a tőkére. \quad
+$\mathrm{EVE}=PV(\text{eszköz-CF})-PV(\text{forrás-CF})$ (piaci érték $=$ jelenérték), a pénzáramlásokat a termékek teljes élettartamára diszkontálva; \quad $\Delta\mathrm{EVE}=\mathrm{EVE}_{\text{sokk}}-\mathrm{EVE}_{\text{bázis}}$, két sokkszcenárióval (sztenderd: $\pm100$ bp párhuzamos). Fő tényezők: duráció, az eszközök és források piaci értéke, diszkontráták, futamidő és átárazási gyakoriság. Durációs közelítés ($D$: módosított duráció, $A$, $L$: piaci érték):
+\[ \Delta\mathrm{EVE}\approx-\left(D_A A-D_L L\right)\Delta y . \]
+\end{defbox}
+\textbf{Példa (előadás).} $A=1000$, $D_A=1$ év; $L=800$, $D_L=2$ év; a kamat 100 bp-ot esik: $A\to1010$ ($+10$), $L\to816$ ($+16$), $\mathrm{EVE}:200\to194$, $\Delta\mathrm{EVE}=-6$ -- az eszközök értéke kevésbé nőtt, mint a forrásoké.
+
+\textbf{Kamatemelés hatása a gazdasági értékre:} rövid átárazású hitelek pozitív EV-je kissé, lekötött betétek és indexált NMD negatív EV-je kissé, a \emph{menedzselt NMD} negatív EV-je erősen csökken $\Rightarrow$ a kamatemelés gazdasági értéket teremt. Oka: a menedzselt NMD-k modellezett lefutási profilja (run-off) és alacsony bétája miatt hosszú az \emph{effektív durációjuk}; minél alacsonyabb a béta, annál kevésbé hat a piaci kamat az ügyfélkamatra, annál hosszabb a forrás effektív durációja és érzékenyebb az EV-je.
+
+\textbf{Bázeli sokkszcenáriók (szeminárium).} A banki könyvi CF-ek jelenértéke a benchmark zérókupon-görbéből (lineáris interpolációval): $PV=\sum_i CF_i/(1+r(t_i))^{t_i}$; a veszteség $PV_{\text{bázis}}-PV_{\text{sokk}}$. A sokkok ($\bar R_{p},\bar R_{r},\bar R_{h}$ devizánként rögzített; a szemináriumi EUR-példában 225, 350, 200 bp):
+\[ \text{párhuzamos: }\pm\bar R_{p};\quad \text{rövid: }\Delta R_r(t)=\pm\bar R_{r}e^{-t/4};\quad \text{hosszú: }\Delta R_h(t)=\pm\bar R_{h}\bigl(1-e^{-t/4}\bigr); \]
+\[ \text{meredekebb (steepener): }-0{,}65|\Delta R_r|+0{,}9|\Delta R_h|;\qquad \text{laposabb (flattener): }+0{,}8|\Delta R_r|-0{,}6|\Delta R_h|. \]
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.96\linewidth]{fig_irrbb.pdf}
+\caption{Illusztráció (saját számítás). (a) A bázeli IRRBB-sokkok a lejárat függvényében (szemináriumi EUR-paraméterek). (b) A handout 2.\ feladatának banki könyvi nettó CF-jére számolt $\Delta$EVE: a legnagyobb veszteség a párhuzamos felfelé sokkban.}
+\end{figure}
+
+\section{Egyéb IRRBB-fogalmak}
+A kamatkockázat forrása az eszközök és források lejáratának, referencia-kamatlábának és opciós jellemzőinek eltérése; típusai: duráció-, hozamgörbe-, konvexitás-, bázis- és felárkockázat.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{2.3cm}X@{}}
+\toprule
+\textbf{DV01} & 1 bp-os kamatváltozás hatása az értékre: $\mathrm{DV01}=\bigl(PV_{-1\text{bp}}-PV_{+1\text{bp}}\bigr)/2$. Az EVE-vel ellentétben a kereskedési és a banki könyv termékeire is alkalmazzák; a Markets Treasury ezzel méri a kezelt kockázatot.\\
+\textbf{OCI DV01} & Az értékesíthető (available for sale, AFS) értékpapírok piaci értékének 1 bp-os változása, amely az egyéb átfogó jövedelemben (other comprehensive income, OCI), így a tőkében jelenik meg.\\
+\textbf{Báziskockázat} (basis risk) & Az eltérő referencia-, deviza- és futamidő-görbék közötti viszony változásából eredő kockázat; NII/EVE a különböző görbék $\pm100$ bp-os sokkjaival.\\
+\textbf{Görbekockázat} (curve risk) & A hozamgörbe alakjának (nem párhuzamos) változásából eredő tőkekockázat: bull/bear laposodás, meredekedés.\\
+\textbf{Opciós kockázat} (optionality risk) & Beágyazott opciók: pl.\ jelzálog- és hitelkeretek előtörlesztése kamatcsökkenéskor rövidíti a lejáratot, csökkentve a kamatbevételt és a gazdasági értéket.\\
+\textbf{GSST} & Global Systematic Stress Test: a bank pénzügyi helyzetét kedvezőtlenül érintő piaci és makrogazdasági sokkok kombinációi (historikus vagy hipotetikus szcenáriók).\\
+\bottomrule
+\end{tabularx}\end{center}
+
+\section{Az IRRBB kezelése a bankban (Citi)}
+\textbf{Folyamat:} \emph{módszertan} (viselkedési betétmodellezés: lefutás és béta; szerződéses betétek; maradványkockázatok; mérlegduráció) $\to$ \emph{mérés} (IRE/NII, EVS/EVE, DV01) $\to$ \emph{kezelés} (befektetési portfólió -- AFS-fedezetek, transzferárazás) $\to$ \emph{monitoring} (kockázatvállalási nyilatkozat, menedzsmentlimitek). A Treasury három eszköze:
+\begin{itemize}
+\item \textbf{AFS kötvények vásárlása:} stabil kamatbevétel, az eszközoldali duráció növelése; eladhatók vagy repóban fedezetként használhatók; FVOCI-elszámolás. Hosszú AFS vétele \emph{csökkenti az eszközoldal bétáját} (fedezi az alacsony bétájú betétek NII-kockázatát) és \emph{növeli az eszközoldal durációját} (fedezi a hosszú durációjú betétek EVE-kockázatát).
+\item \textbf{Kamatderivatívák (IRS):} kötvényvásárlás helyett változó kamatot cserél fixre a források durációjának fedezésére; ha az eszközoldali duráció túl hosszú, fordított irányú swap (változót kap, fixet fizet). FVPNL (MtM) elszámolás: nincs OCI-hatás, de eredményvolatilitást okozhat.
+\item \textbf{Fedezeti elszámolás} (hedge accounting): FVOCI-tételeknél a kupon időarányos része és a névérték--vételár különbözet amortizációja a P\&L-be, az amortizált és a piaci ár különbsége az OCI-ba kerül (nem realizált, a tőkében); lejárat előtti eladáskor a felhalmozott OCI a P\&L-be kerül át. Típusai: \emph{valósérték-fedezet} (fair value hedge: a fedezeti ügylet és a fedezett tétel eredménye is a P\&L-ben), \emph{cash-flow-fedezet} (a fedezeti ügylet eredménye előbb OCI-ba, majd a fedezett tétel eredményhatásával a P\&L-be), \emph{külföldi nettó befektetés fedezete} (OCI, a befektetés eladásakor P\&L). Speciális fedezeti elszámolás (FAS 133/ASC 815) nélkül (\emph{gazdasági fedezés}) a derivatíva valósérték-változása az eredményt terheli.
+\end{itemize}
+\emph{Példa (valósérték-fedezet):} 100 névértékű, 8\%-os fix kamatozású, 5 éves AFS-kötvény (piaci érték 96) fedezése fixet fizető IRS-sel (piaci érték $+5$): a swap $+5$-je és a kötvény kamat miatti $-5$-je is a P\&L-be kerül (nettó 0), a maradék $+1$ (hitel- és egyéb kockázat) az OCI-ban marad.
+
+\section{Forrás-transzferárazás (funds transfer pricing, FTP)}
+\textbf{Alapelv:} a kamatkockázatot az üzletágaktól a Treasuryhez/Markets-hez transzferálják. A \emph{transzferár} az a kamatláb, amelyen a Treasury finanszírozza az eszközt, illetve befekteti a forrást. A betétgyűjtő egység a gyűjtött forrást kockázatmentes rátán „befekteti” a Treasurynél, a hitelező egység kockázatmentes rátán „finanszírozza” magát -- így mindkettő kamatkockázata semlegesítődik, a finanszírozási és befektetési igény, valamint a kamatfedezési profil a Treasuryhez kerül.
+
+\textbf{Céljai:} a valódi finanszírozási költség tükrözése; a kockázati elemek (hitel-, likviditási, kamat-, működési) szétválasztása; üzletáganként értékelhető, helyes jövedelmezőség. \textbf{A megfelelő transzferár:} piaci alapú (arm's length); ösztönöz a forrásköltség csökkentésére, és az üzletágak beárazhatják vele a forrásköltséget; benchmark az ügyfélügyletekhez; beépíti a kamat- és likviditáskockázat-kezelési keretet; a piaci kamatkockázat központi fedezésével védi az accrual üzletágakat.
+
+\textbf{Modell:} forrásnyújtók (ügyfélbetétek) $\to$ finanszírozási központ (Treasury, pénz- és tőkepiaci forrásbevonással) $\to$ forrásfelhasználók (ügyfélhitelek); a valós pénzáramlás mellett virtuális forrásáramlás, a kockázat valós áramlása és a kockázati költség virtuális áramlása. \emph{Banki lánc példa:} A ügyfél 100 \$ kamatmentes betétjéért a betéti egység O/N benchmark (1\%) transzferárat kap; a Treasury 50 \$-t SOFR-en (1\%) ad a hitelező egységnek, amely B ügyfélnek 2,5\%-os folyószámlahitelt nyújt; a maradékból 30 \$ bankközi kihelyezés (1\%), 20 \$ 5 éves állampapír (5\%). A SOFR-forrás elméletileg korlátlan, ezért helyes benchmark az ügyfélárazáshoz. \emph{Brókerdílereknél} fedezett (repó, értékpapír-kölcsönzés: pool-kalkulátor szerinti ráta), belső és fedezetlen (adósság, tőke: jellemzően WACC) finanszírozás keveréke (pl.\ 100 \$ kötvény: 85 \$ repón, 15 \$ fedezetlenül).
+
+\section{Szeminárium: értékelés, szcenárióelemzés és stresszteszt}
+\subsection{Értékelés vs.\ szcenárióelemzés (Hull 10.\ fejezet)}
+\emph{Értékelés:} a jövőbeli CF-ek várható értékének jelenértéke -- \emph{kockázatsemleges} világban (várható hozam $=r$, diszkontálás $r$-rel); az átlagos kimenetre fókuszál. \emph{Szcenárióelemzés:} a jövőbeli helyzetek teljes tartománya (főleg a kedvezőtlenek: „mennyire járhatunk rosszul?”), a \emph{valós} világban ($\mu$ várható hozammal), diszkontálás nélkül. Girsanov tétele: a világok közötti váltáskor a várható növekedési ráták változnak, a volatilitások nem. Lognormális árfolyamnál
+\[ \ln S_T\sim\varphi\!\left[\ln S_0+(\mu-\sigma^2/2)T,\;\sigma^2T\right],\qquad P(S_T<V)=q\iff V=S_0\exp\!\left[(\mu-\sigma^2/2)T+N^{-1}(q)\,\sigma\sqrt{T}\right]. \]
+(Pl.\ $S_0=30$, $\mu=8\%$, $\sigma=25\%$, $T=1$: az 5\%-os percentilis 20,88 \$.) Gyakran \emph{mindkét világ kell}: a valós világban generálunk szcenáriókat a horizontig, ott pedig kockázatsemlegesen értékeljük a derivatívákat. A valós várható hozamok becslése nehéz, ezért rövid távon historikus szimulációt használnak.
+
+\subsection{Stresszteszt}
+\begin{defbox}[Definíció: stresszteszt, szcenárióelemzés, fordított stresszteszt]
+\textbf{Stresszteszt:} extrém, de elképzelhető (plausible) piaci mozgások (szcenáriók) hatásának vizsgálata a portfólióra. A VaR és az ES a múltbeli mozgásokból következtet a jövőre, tehát \emph{visszatekintő} (backward looking); a stresszteszt \emph{előretekintő} (forward looking): olyan nagy változásokat is vizsgál, amelyeket a modell kalibrálásához használt referencia-időszak nem tartalmaz. \textbf{Szcenárióelemzés:} a portfólió újraértékelése egy vagy több kockázati tényező meghatározott együttes változására. \textbf{Fordított stresszteszt} (reverse stress testing): numerikus kereséssel azokat a szcenáriókat keressük, amelyek a pénzügyi intézmény bukásához (adott nagyságú veszteséghez) vezetnek.
+\end{defbox}
+\textbf{Szcenáriók generálása.}
+\begin{itemize}
+\item \emph{Egyedi változók stresszelése} (a többi változatlan), pl.\ 100 bp párhuzamos hozamgörbe-eltolódás; implicit volatilitások $\pm50\%$-a; részvényindex $\pm10\%$; főbb deviza $\pm6\%$, kisebb deviza $\pm20\%$. Ilyen nagy mozgásoknál a delta--gamma közelítés megbízhatatlan, teljes újraértékelés kell.
+\item \emph{Historikus szcenáriók:} múltbeli extrém napok/időszakok összes piaci változóra kiterjedő mozgásainak megismétlése (pl.\ 1987.\ október 19., 2008.\ szeptember 15., 2020.\ március), a volatilitásokkal együtt. Mérsékelt mozgások 3--5-szörös felnagyítása gyenge pont: stresszben a korrelációk nőnek, a skálázás nem növeli őket. Előny: megtörtént, hihető; hátrány: a történelem nem ismétli magát pontosan.
+\item \emph{Hipotetikus (menedzsment által generált) szcenáriók:} a felső vezetés/közgazdasági részleg ítélete a jelenlegi környezetről („mi romolhat el?”; bizottság: 3--5 tag, eltérő háttér); a bevonás biztosítja, hogy az eredményeket komolyan vegyék.
+\item \emph{Mag- és periferikus változók:} ha csak néhány magváltozó mozgását adják meg, a periferikusakat nem célszerű nullán hagyni: a magváltozókra regresszálva feltételes előrejelzés (feltételes stresszteszt), stresszelt korrelációkkal („broken arrow”).
+\item \emph{Teljesség:} a közvetlen hatás mellett a továbbgyűrűző (knock-on) hatások is: menekülés a minőségbe, likviditáshiány, felárak emelkedése, a többi intézmény hasonló reakciója (LTCM, 1998); ideálisan dinamikus szcenáriók.
+\end{itemize}
+
+\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}\raggedright
+\textbf{Fordított stresszteszt -- példa} (handout 3.\ feladat $=$ Hull 16.1). Négy európai vételi opció ugyanarra az alaptermékre ($S_0=50$, $r=3\%$, $\sigma=20\%$; pozíciók ezer db-ban: $+250$ ($K=50$, $T=1$), $-125$ ($60$; $1{,}5$), $-75$ ($40$; $0{,}8$), $-50$ ($55$; $0{,}5$)); a portfólió értéke BSM-mel $-25{,}9$ ezer \$. Keresés $S\in[40;60]$, $\sigma\in[10\%;30\%]$ között: a legnagyobb veszteség $289{,}4$ ezer \$ ($\sigma=10\%$, $S=45{,}99$: kb.\ 8\%-os árfolyamesés és erős volatilitáscsökkenés). Mivel ez valószerűtlen, $\sigma\ge20\%$ korláttal: $S=42{,}86$, veszteség $87{,}2$ ezer \$. Sok változónál: 5--10 kulcsváltozó, főkomponensek (stresszelt adatokon), vagy múltbeli szcenáriók szorzója (pl.\ „2008 túlélhető, 1,5-szerese már nem”); az eredmény a stresszteszt-bizottság inputja.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}
+\centering\includegraphics[width=\linewidth]{fig_reverse.pdf}
+\captionof{figure}{Fordított stresszteszt: a portfólió értékváltozása $(S,\sigma)$ függvényében (BSM, saját számítás; fekete vonal: 0).}
+\end{minipage}
+
+\subsection{Szabályozás és a stresszteszt eredményeinek felhasználása}
+A belső VaR-modellt használó bankoktól a szabályozók „szigorú és átfogó” stressztesztelést várnak el (különösen hosszú nyugodt időszakok után): a felső vezetés és az igazgatóság részvételével, az egész bankra, előretekintő szcenáriókkal, többféle súlyossággal és fordított stresszteszttel. A 2.\ pillérben a felügyelet a tőke- (ICAAP) és likviditásmegfelelés értékelésekor vizsgálja az eredményeket. Mivel a bankok hajlamosak enyhe szcenáriókat választani, a szabályozók (USA, EU, Egyesült Királyság) maguk is adnak meg szcenáriókat (pl.\ a Fed CCAR/DFAST tesztjei recessziós szcenáriókkal); bukás esetén tőkeemelés, osztalékkorlátozás. Veszély: a bankok csak a megadott szcenáriók ellen fedezkednek (dán „traffic light” opciók) -- ideális a vezetői és a felügyeleti szcenáriók együttes használata.
+
+\textbf{Stresszteszt beépítése a VaR-ba} (Berkowitz; handout 4.\ feladat). Az $n_s$ stressz-szcenárió együttes (szubjektív) valószínűsége $p$, az $n_v$ historikus szcenárióé $1-p$ (egyenként $(1-p)/n_v$). A veszteségeket csökkenő sorrendbe rendezve összegezzük a valószínűségeket: az $\alpha$ szintű VaR az első veszteség, amelynél a kumulált valószínűség meghaladja $1-\alpha$-t; az ES a legrosszabb $1-\alpha$ valószínűségtömegbe eső veszteségek valószínűséggel súlyozott átlaga. Valószínűségi kategóriák: 0,05\% (rendkívül valószínűtlen, 1 a 2000-hez), 0,2\% (kb.\ akkora súly, mint 500 historikus szcenárió egyikéé), 0,5\% (nagyobb súly). Hull-példa: 500 historikus szcenárió, a stressz-szcenáriók összvalószínűsége 1\% $\Rightarrow$ historikus súly $0{,}99/500=0{,}00198$; a szemináriumi megoldásban (10 M\$, 4 index) az 1 napos 99\%-os VaR historikusan 247,8, stresszel 281,8, az ES 421,4 ezer \$. A historikus valószínűségek \emph{objektívek}, a stressz-szcenárióké \emph{szubjektívek}; csak objektív valószínűségekkel azonban a kockázatkezelés szükségképpen visszatekintő marad.
+
+\textbf{Kapcsolat a stresszelt VaR-ral} (Bázel II.5). A stresszelt VaR (sVaR) historikus szimulációs VaR egy, a bank aktuális portfóliójára különösen kedvezőtlen 250 napos (12 havi) stresszidőszak adataiból. Tőkekövetelmény (10 napos, 99\%-os mértékekkel, 60 napos átlagokkal, $m_c,m_s\ge3$):
+\[ \max\left(\mathrm{VaR}_{t-1},\,m_c\cdot\mathrm{VaR}_{\text{átl}}\right)+\max\left(\mathrm{sVaR}_{t-1},\,m_s\cdot\mathrm{sVaR}_{\text{átl}}\right), \]
+ami legalább megduplázza a korábbi követelményt. Az sVaR is múltbeli (stresszidőszaki) adatokra épül, az előretekintő stressztesztet nem helyettesíti.
+
+\begin{keybox}[Lényeg:]
+IRRBB: banki könyv, accrual eredmény, 2.\ pillér. NII: 1 év, eredmény, $\approx\bar B\beta\Delta r$; EVE: teljes élettartam, $PV(A)-PV(L)$, durációfüggő; DV01: 1 bp, mindkét könyvre. Kezelés: AFS, IRS, fedezeti elszámolás; FTP: a kamatkockázat a Treasuryhez kerül. Stresszteszt: előretekintő, extrém de hihető (historikus, hipotetikus, fordított) szcenáriók -- a visszatekintő VaR/ES kiegészítése.
+\end{keybox}
+
+\forrasok{IRRBB 2026 Corvinus előadás (Tamás Zoltán, Citi); 11.\ handout (Szcenárió elemzés és stressz teszt); 11.\ szemináriumi Excel-megoldás (a számpéldák ellenőrzéséhez); Hull 10.\ és 16.\ fejezet, 14.4 szakasz, VI.\ rész (25--27.\ fejezet); PKK mintazh 5.\ kérdés.}
+\end{document}

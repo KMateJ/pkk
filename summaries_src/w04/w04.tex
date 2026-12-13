@@ -1,0 +1,249 @@
+\input{../preamble.tex}
+\begin{document}
+\hetadatok{4}{2026.10.06.}{Opciók kockáztatott értéke, a VaR felhasználása}{Öcsi Béla -- opciók VaR-ja, a VaR felhasználási területei, backtesting}{derivatívok kockáztatott értéke analitikus és numerikus módszerekkel}
+
+\section{Az opciós pozíció leképezése}
+A VaR logikai modellje változatlan: kockázati tényező eloszlása $\to$ a pozíció leképezése (mapping) a tényezőre $\to$
+a pozíció P/L-eloszlása. A döntő kérdés, hogy a leképezés \emph{lineáris vagy nemlineáris}. Az opció értéke az alaptermék
+árának nemlineáris függvénye, ezért két út van: (1) \textbf{teljes értékelés} (pl.\ Black--Scholes) az $S,r,\sigma,(T)$
+tényezőkkel $\to$ Monte Carlo-szimuláció (vagy egzakt kvantilis-leképezés); (2) \textbf{„görög betűk”} szerinti
+leképezés az $S,S^2,r,\sigma,(T)$ tényezőkre $\to$ delta-normál jellegű, közelítő módszerek.
+
+\begin{defbox}[Black--Scholes--Merton (BSM) és a görög betűk]
+Európai call ára (osztalékot nem fizető részvényre):\quad $c=S\,N(d_1)-X e^{-rT}N(d_2)$, \quad put: $p=c-S+Xe^{-rT}$ (paritás),
+\[
+d_1=\frac{\ln(S_0/X)+(r+\sigma^2/2)\,T}{\sigma\sqrt T},\qquad d_2=\frac{\ln(S_0/X)+(r-\sigma^2/2)\,T}{\sigma\sqrt T}=d_1-\sigma\sqrt T,
+\]
+$S$: alaptermék árfolyama, $X$: kötési árfolyam, $\sigma$: volatilitás, $r$: kockázatmentes (log)kamatláb, $T$: futamidő.
+Taylor-sor a „görög betűkkel”:\quad
+$dP=\Delta\,dS+\tfrac12\Gamma\,dS^2+\Lambda\,d\sigma+\rho\,dr+\Theta\,dt+\dots$
+\begin{itemize}
+  \item \emph{Delta} $\Delta=\partial P/\partial S$ (call: $N(d_1)$, put: $N(d_1)-1$); \emph{gamma} $\Gamma=\partial^2P/\partial S^2=
+  \dfrac{N'(d_1)}{S\sigma\sqrt T}$ (call és put esetén azonos, az ATM opcióknál a legnagyobb); \emph{vega} $\Lambda=\partial P/\partial\sigma$;
+  \emph{théta} $\Theta=\partial P/\partial t$ (időbeli értékvesztés, opciónál jellemzően negatív); \emph{rhó} $\rho=\partial P/\partial r$.
+\end{itemize}
+\end{defbox}
+\textbf{Lineáris vs.\ nemlineáris termékek} (Hull). Lineáris terméknél „hedge and forget” fedezés is működik; nemlineárisnál a
+delta-semleges fedezést folyamatosan újra kell súlyozni (dinamikus fedezés), mert a delta változik. Példa: 100\,000 eladott
+call ($S_0=49$, $X=50$, $r=5\%$, $\sigma=20\%$, $T=20$ hét): $\Delta=0{,}522$, tehát 52\,200 részvényt kell venni; ha egy hét
+múlva $\Delta=0{,}458$, 6\,400 részvényt el kell adni. A gamma a görbületből adódó fedezési hibát méri: delta-semleges
+portfólióra $\Delta P\approx\Theta\,\Delta t+\tfrac12\Gamma\,\Delta S^2$, azaz pozitív gammánál a nagy, negatív gammánál a
+mozdulatlan piac a kedvező, és negatív gammánál bármely irányú nagy elmozdulás súlyos veszteséget okoz. Gamma-semlegessé
+egy $\Gamma_T$ gammájú kereskedett opcióból vett $w_T=-\Gamma/\Gamma_T$ pozícióval tehető (utána a deltát újra kell
+igazítani); vega-semlegesség $-\Lambda/\Lambda_T$ pozícióval érhető el, a kettő együtt általában két különböző opciót igényel.
+A \emph{pozitív gammájú} (long opciós) pozíció P/L-eloszlása jobbra, a \emph{negatív gammájú} (short opciós) pozícióé balra
+ferde: normalitást feltételezve az előbbi VaR-ja túl magas, az utóbbié túl alacsony lesz.
+
+\section{Egzakt opció-VaR: kvantilis-leképezés monoton pozíciónál}
+\begin{defbox}[Egzakt módszer (GBM-alaptermék, monoton értékfüggvény)]
+Az alaptermék geometriai Brown-mozgást követ, $dS=\mu S\,dt+\sigma S\,dW$, így a $\tau$ időtávú loghozam
+$\ln(S_\tau/S_0)\sim N\!\big((\mu-\tfrac12\sigma^2)\tau;\ \sigma\sqrt\tau\big)$. Ha a pozíció $\tau$-beli értéke, $V_\tau(S)$, az
+alaptermék árának \emph{monoton} függvénye, a kvantilisek egymásra képeződnek ($S^*$: küszöbérték):
+\[
+1-\alpha=P(S_\tau<S^*)=P(\ln S_\tau<\ln S^*)=P\big(c_\tau(S_\tau)<c_\tau(S^*)\big),\qquad
+S^*=S_0\,e^{(\mu-\sigma^2/2)\tau+\sigma\sqrt\tau\,N^{-1}(1-\alpha)} .
+\]
+\[
+\mathrm{VaR}=c_0-c_\tau(S^*),\qquad c_\tau(S^*)=\mathrm{BS}\big(S^*,X,\sigma,r,\,T-\tau\big).
+\]
+Növekvő értékfüggvénynél (long call, short put) az alaptermék \emph{alsó}, csökkenőnél (long put, short call) a \emph{felső}
+kvantilisét ($N^{-1}(\alpha)$) kell behelyettesíteni. A módszer a modellen belül pontos: bármilyen időtávra érvényes, az
+időbeli értékvesztést (théta) és a teljes nemlinearitást is tartalmazza.
+\end{defbox}
+\textbf{Csökkenő eset} (handout gyakorló feladata, saját számítás): fél éves európai put, $S_0=1200$, $X=1100$, $\mu=10\%$,
+$r=3\%$, $\sigma=20\%$, 10 nap, 99\%. $p_0=22{,}19$; a putnak az árfolyam emelkedése rossz, ezért a felső kvantilis kell:
+$S^{**}=1200\,e^{(0{,}1-0{,}02)\cdot10/252+0{,}2\sqrt{10/252}\cdot2{,}326}=1320{,}7$, $p_\tau(S^{**})=5{,}33$ (hátralévő futamidő
+$0{,}5-10/252$), így VaR $\approx16{,}9$. Ha 10 nap múlva 18\%-os volatilitással értékelünk, $p_\tau$ kisebb, a VaR kb.\ 18,9
+(a vega-hatás is megjelenik).
+
+\textbf{Korlátai:} csak egy kockázati tényezőnél és monoton $V_\tau(S)$ esetén működik. \emph{Nem monoton} pozíciónál (pl.\
+terpesz, straddle) a legrosszabb kimenetek nem az $S$ eloszlásának szélén vannak (1(b).~ábra): handout 4.~feladat -- long
+2 éves ATM call + put, $\tau=1$ év, 95\%: $V_0=338{,}2$; az érték $S_\tau\approx865$-nél minimális, a legrosszabb 5\% az
+$S_\tau\in[838;\,892]$ intervallum, így VaR $=338{,}2-214{,}5=123{,}8$ (a szemináriumi Monte Carlo-megoldás: $\approx122{,}9$). Az $S$ alsó 5\%-os
+kvantilisét behelyettesítve hibásan 88,2 adódna. Ilyenkor, ill.\ több tényezőnél numerikus (MC) teljes újraértékelés kell.
+\emph{Barings (1995):} Leeson short terpesze a Nikkei 225-re induláskor közel 0 deltájú, így „0 közeli VaR”-t mutatott, miközben
+erősen negatív gammájú volt -- a kobei földrengés utáni zuhanás a bank csődjéhez vezetett.
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[t]{0.325\linewidth}\centering
+    \includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{fig_call_kvantilis.pdf}\\[-1pt]{\small (a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.325\linewidth}\centering
+    \includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{fig_straddle.pdf}\\[-1pt]{\small (b)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.325\linewidth}\centering
+    \includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{fig_call_pl.pdf}\\[-1pt]{\small (c)}
+  \end{minipage}
+  \caption{A handout adataival ($S_0=X=1000$, $\mu=20\%$, $\sigma=30\%$, $r=10\%$, $T=2$ év, $\tau=1$ év, 95\%).
+  (a) Long call: $S_\tau$ alsó 5\%-os kvantilise ($S^*=712{,}9$) az opció értékének 5\%-os kvantilisére ($29{,}0$) képeződik,
+  VaR $=259{,}8-29{,}0=230{,}7$; a mai deltával/gammával számolt közelítések ($c_0$ körül) nem tartalmazzák az egy év
+  időértékvesztést. (b) Long straddle: nem monoton, a legrosszabb 5\% egy belső intervallum. (c) A long call 1 éves
+  P/L-eloszlása jobbra ferde; a delta-normál közelítés VaR-ja (371,5) jóval nagyobb az egzaktnál. (Saját ábrák.)}
+\end{figure}
+
+\section{Közelítő analitikus módszerek}
+\textbf{Delta-normál (lineáris modell, Hull).} $\delta=\partial P/\partial S$, $\Delta x=\Delta S/S$ jelöléssel
+$\Delta P\approx S\delta\,\Delta x$; több alaptermékre $\Delta P\approx\sum_i S_i\delta_i\,\Delta x_i$, és innen minden úgy megy,
+mint egy lineáris (részvény)portfóliónál. Pl.\ Microsoft- és AT\&T-opciók ($S=120$ és $30$, delták 1\,000 és 20\,000):
+$\Delta P\approx120\cdot1\,000\,\Delta x_1+30\cdot20\,000\,\Delta x_2$. Egy opcióra: $\mathrm{VaR}=|N^{-1}(1-\alpha)|\cdot\Delta\cdot
+S\cdot\sigma\sqrt\tau$.
+
+\begin{defbox}[Delta-gamma (delta-gamma-normál) VaR]
+$dc\approx\Delta\,dS+\tfrac12\Gamma\,dS^2$, ahol $dS\sim N(0,\ S\sigma)$ ($\sigma$ a VaR időtávjára vett volatilitás, pl.\ $\sigma\sqrt\tau$).
+Ekkor $E(dc)=\tfrac12\Gamma S^2\sigma^2$ és $\mathrm{Var}(dc)=\Delta^2S^2\sigma^2+\tfrac12\big(\Gamma S^2\sigma^2\big)^2$; az előadás képlete
+($\alpha=95\%$):
+\[
+\mathrm{VaR}(dc)=1{,}645\cdot\sqrt{\Delta^2S^2\sigma^2+\tfrac12\big[\Gamma S^2\sigma^2\big]^2},\qquad \Delta=N(d_1),\quad
+\Gamma=\frac{N'(d_1)}{\sigma S\sqrt T}.
+\]
+Az opció árváltozását csak az árfolyamváltozásra vezeti vissza (a kamatláb, a volatilitás és az idő hatásától eltekint), $dS$
+normális, nulla várható értékű. $\Gamma=0$ esetén a lineáris szerződések VaR-ját kapjuk vissza. Gyengesége: $dc$ egy normális
+változó másodfokú függvénye, tehát \emph{nem normális} (ferde), így a normális kvantilis nem pontos.
+\end{defbox}
+\textbf{Cornish--Fisher-sorfejtés (Hull).} A $\Delta P$ eloszlás $q$-percentilise a momentumokból: $\mu_P+w_q\sigma_P$, ahol
+$w_q=z_q+\tfrac16(z_q^2-1)\xi_P+\tfrac1{24}(z_q^3-3z_q)(\kappa_P-3)$ ($\xi_P$: ferdeség, $\kappa_P$: csúcsosság, $z_q$ a standard
+normális $q$-percentilise). Egy tényezőnél ($\delta=S\Delta$, $\gamma=S^2\Gamma$, $\sigma$ a relatív változás szórása, Isserlis
+tétele alapján): $E(\Delta P)=\tfrac12\gamma\sigma^2$, $E(\Delta P^2)=\delta^2\sigma^2+\tfrac34\gamma^2\sigma^4$,
+$E(\Delta P^3)=4{,}5\,\delta^2\gamma\sigma^4+1{,}875\,\gamma^3\sigma^6$.
+
+\textbf{Összevetés} (handout 2--3.~feladat: 2 éves ATM call, $c_0=259{,}75$, $\Delta=0{,}753$, $\Gamma=0{,}000744$; 95\%; saját számítás):
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Módszer & $\tau=1$ év & $\tau=1$ nap \\
+\midrule
+Egzakt kvantilis-leképezés, $\mu=20\%$ & 230,7 & 22,57 \\
+Egzakt kvantilis-leképezés, $\mu=0$ & 252,8 & 23,13 \\
+Delta-normál, $1{,}645\,\Delta S\sigma\sqrt\tau$ & 371,5 & 23,40 \\
+Delta-gamma-normál (előadás képlete) & 379,6 & 23,41 \\
+Cornish--Fisher (delta-gamma momentumok, ferdeségkorrekció) & 289,8 & 23,05 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Rövid időtávon a közelítések jók; hosszú időtávon a Taylor-közelítés (és a théta elhagyása) nagy hibát okoz, a normalitás
+feltevése pedig pozitív gammánál felülbecsüli a VaR-t.
+
+\section{Numerikus módszerek: Monte Carlo és historikus szimuláció}
+\begin{itemize}
+  \item \textbf{Monte Carlo (teljes újraértékelés, Hull):} (1) a portfólió mai értékelése; (2) egy húzás a $\Delta x_i$
+  tényezőváltozások többdimenziós eloszlásából; (3) ebből a piaci változók értéke a nap végén; (4) a portfólió újraértékelése,
+  $\Delta P$; (5) sokszori ismétlés $\to$ $\Delta P$ eloszlása, a VaR a megfelelő percentilis (1000 futásnál az 1\%-os percentilis a
+  10.~legrosszabb eset), $N$ napra $\times\sqrt N$. Nem csak normális eloszlás használható: pl.\ többdimenziós $t$-eloszlás, vagy
+  Gauss- (más) kopula empirikus peremeloszlásokkal.
+  \item \textbf{Korrelált tényezők (Cholesky, 2 változó):} $u_1,u_2\sim N(0,1)$ függetlenek, $x_1=u_1$,
+  $x_2=\rho\,u_1+\sqrt{1-\rho^2}\,u_2$ -- ekkor $\mathrm{corr}(x_1,x_2)=\rho$.
+  \item \textbf{Útfüggő, egzotikus opciók} (handout 5.: ázsiai call, kötési ár = a pénteki záróárak átlaga, $\Delta t=1/52$): csak
+  szimulációval; az \emph{árazás} kockázatsemleges ($r$ sodródás, diszkontálás), a \emph{VaR} a valós ($\mu$) eloszlásból számol.
+  \item \textbf{Historikus szimuláció:} derivatívokra is egyszerű, csak az újraértékelés időigényes -- ezért gyorsításként néha
+  Taylor-közelítést (görög betűket) használnak. \textbf{Forgatókönyv-elemzés:} P/L-tábla az árfolyam és a volatilitás rácsán;
+  a legnagyobb veszteség általában a sarkokban van, de pozitív gammánál ott, ahol az ár nem mozdul.
+\end{itemize}
+
+\section{Az opció lehívásának valószínűsége a BSM-ben}
+\begin{defbox}[Lehívási valószínűség]
+A BSM-ben $N(d_2)$ a \emph{kockázatsemleges} valószínűsége annak, hogy a call-t lehívják: $Q(S_T>X)=N(d_2)$; a nem lehívás
+(ill.\ a put lehívásának) kockázatsemleges valószínűsége $N(-d_2)$. Így $Xe^{-rT}N(d_2)$ a kötési ár kifizetésének
+kockázatsemleges várható jelenértéke. A \emph{valós} (fizikai) valószínűséghez $r$ helyére a várható hozam, $\mu$ kerül:
+\[
+P(S_T>X)=N(\hat d_2),\qquad \hat d_2=\frac{\ln(S_0/X)+(\mu-\sigma^2/2)\,T}{\sigma\sqrt T}.
+\]
+$N(d_1)$ a call deltája, nem lehívási valószínűség.
+\end{defbox}
+\textbf{Példa} (handout 1.~feladat: $S_0=X=1000$, $\mu=20\%$, $\sigma=30\%$, $r=10\%$, $T=\tau=1$ év, 95\%): $d_1=0{,}483$,
+$d_2=0{,}183$, $c_0=167{,}3$. $S^*=1000\,e^{0{,}155-0{,}3\cdot1{,}645}=712{,}9<X$, így a 95\%-os rossz kimenetnél az opció
+értéktelenül jár le: VaR $=c_0=167{,}3$ (a teljes opciós díj). A nem lehívás valószínűsége valós mérték szerint
+$N(-0{,}517)=30{,}3\%$, kockázatsemlegesen $N(-d_2)=42{,}7\%$.
+
+\section{A VaR felhasználási területei}
+A VaR-t ritka, de nagy veszteségek (pl.\ Orange County 1994, Barings 1995, Enron 2001) tették központi kérdéssé; a JPMorgan
+elnöke, Dennis Weatherstone napi, a teljes kereskedési portfólióra vonatkozó „4:15-ös” jelentést kért, a RiskMetrics 1994-ben
+vált nyilvánossá. Felhasználás:
+\begin{itemize}
+  \item \textbf{Letéti (margin) követelmények} derivatívoknál, az árváltozások fedezetére, VaR-alapú módszertanokkal (pl.\ BUX
+  határidős kontraktushoz a KELER által előírt letét kétszerese szükséges).
+  \item \textbf{Tőkeallokáció:} \emph{gazdasági tőke} (economic capital) -- a bank saját módszereivel, a különböző pozíciók
+  különböző kockázataiból adódó veszteségek fedezésére, a belső limitek alapja; \emph{szabályozói tőke} -- kereskedési könyv
+  (575/2013/EU rendelet, CRR): sztenderd modell (leegyszerűsített szabályozói „gazdasági tőkemodell”), belső modell (rögzített
+  paraméterű saját modell), FRTB.
+  \item \textbf{Limitstruktúra} (VaR-limitek, limitkihasználtság). \emph{London Whale} (JPMorgan, 2012, legalább 6,2 mrd USD
+  veszteség): a VaR- és egyéb limiteket több mint 300-szor lépték túl, mielőtt egy engedékenyebb VaR-modellre váltottak, amely egy
+  táblázatkezelési hiba miatt a felére becsülte a kockázatot.
+  \item \textbf{Hozam/kockázat elemzés -- RORAC} (kockázattal korrigált tőkearányos eredmény $=$ eredmény / VaR).
+  Pl.\ két 2 mrd Ft-os portfólió: „A” 260 MFt eredmény, átlagos VaR (99\%, 10 nap) 320 MFt $\Rightarrow$ ROA 13\%, RORAC 81,3\%;
+  „B” 200 MFt, VaR 225 MFt $\Rightarrow$ ROA 10\%, de RORAC 88,9\% -- kockázattal korrigálva „B” a jobb.
+  \item \textbf{Nem kereskedési portfóliók kockázata} (vállalati kockázatkezelés, ERM; cash flow at risk, CFaR).
+\end{itemize}
+
+\section{Visszamenőleges tesztelés és a bázeli keret}
+\textbf{Backtesting:} a VaR-túllépések (a tényleges veszteség nagyobb a VaR-nál) számának elemzése. A jó teszt elfogadja a jó és
+elutasítja a rossz modellt. Elsőfajú hiba: a jó modell elutasítása (mérések szerint kb.\ 11\%); másodfajú hiba: a rossz modell
+elfogadása (15--35\%). \textbf{Szabályozás:} negyedévente az 1 napos 99\%-os VaR-t az előző 250 kereskedési nap tényleges P/L-jével
+kell összevetni (helyes modellnél a várható túllépésszám $250\cdot1\%=2{,}5$); ha túl sok a túllépés, nő a tőkekövetelményben
+használt $k$ szorzó:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Zóna & Túllépések (250 napból) & Következmény \\
+\midrule
+zöld & 0--4 & $k=3$ \\
+sárga & 5--9 & $k$ 4-ig nő (Hull: 3,4; 3,5; 3,65; 3,75; 3,85) \\
+piros & 10 vagy több & modell-újrakalibrálás (előadás; Magyarországon csak 25-nél); Hull szerint $k=4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\begin{minipage}[c]{0.44\linewidth}
+  \centering\includegraphics[width=\linewidth]{fig_backtest.pdf}
+  \captionof{figure}{A túllépések száma helyes modellnél binomiális ($n=250$, $p=1\%$); a színek a zónák. (Saját ábra.)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.53\linewidth}
+\textbf{Statisztikai teszt (Hull).} Helyes modellnél a túllépés valószínűsége naponta $p=1-\alpha$, így $n$ nap alatt a
+túllépések száma binomiális. Egyoldali teszt: $P(\ge m)=\sum_{k=m}^{n}\binom nk p^k(1-p)^{n-k}$; ha ez 5\% alatti, a modellt
+(alulbecslés miatt) elvetjük. Kupiec kétoldali tesztje:
+\[
+-2\ln\!\big[(1-p)^{n-m}p^m\big]+2\ln\!\big[(1-m/n)^{n-m}(m/n)^m\big]\sim\chi^2_1,
+\]
+elvetés, ha $>3{,}84$. $n=250$, $p=1\%$ mellett egy jó modell is 10,8\% eséllyel ad legalább 5 túllépést (sárga zóna) -- ez
+összhangban van az előadás kb.\ 11\%-os elsőfajú hibájával.
+\end{minipage}
+
+\textbf{Bázel I, 1996-os módosítás (BIS 98, 1998-tól)} (Hull): tőkekövetelmény a kereskedési könyv piaci kockázatára;
+sztenderd módszer vagy belső modell. Belső modellnél 10 napos 99\%-os VaR ($=\sqrt{10}\,\times$ 1 napos VaR) és
+$\text{tőke}=\max\big(\mathrm{VaR}_{t-1};\ k\cdot\overline{\mathrm{VaR}}_{60}\big)+\mathrm{SRC}$ ($\overline{\mathrm{VaR}}_{60}$: az
+utolsó 60 nap átlaga, $k\ge3$, SRC: egyedi kockázati többlet). A piaci kockázati RWA a tőkekövetelmény 12,5-szerese, a teljes
+tőke $=0{,}08\cdot$(hitel- + piaci [+ Bázel II-től működési] kockázati RWA). \textbf{Bázel II} három pillére: minimális
+tőkekövetelmény, felügyeleti felülvizsgálat, piaci fegyelem; a piaci kockázati tőkekövetelmény az 1996-os módosításé maradt.
+
+\section{Az opció-VaR módszerek összevetése (szóbeli 5.~tétel)}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Módszer & Lényeg, feltevések & Erősség / gyengeség \\
+\midrule
+Egzakt kvantilis-leképezés & GBM-alaptermék, BSM-értékelés a horizonton, monoton $V_\tau(S)$ & pontos, bármely horizont, théta
+benne / csak egy tényező, csak monoton pozíció \\
+Delta-normál & $\Delta P\approx\Delta\,dS$, normális $dS$ & gyors, portfóliószinten aggregálható / elhagyja a görbületet,
+gammától függően túl- vagy alulbecsül; a 0 deltájú pozíció (Barings) „kockázatmentesnek” látszik \\
+Delta-gamma-normál & $\Delta P\approx\Delta\,dS+\frac12\Gamma\,dS^2$, a szórás pontos, de normális kvantilis & a görbület a
+szórásban megjelenik / a ferdeséget nem kezeli \\
+Cornish--Fisher & delta-gamma momentumok + ferdeség (csúcsosság) & javítja a kvantilist / sok tényezőnél a momentumok
+számítása nehéz \\
+Monte Carlo (teljes újraértékelés) & tetszőleges eloszlás, korreláció (Cholesky), útfüggő termékek & legáltalánosabb /
+számításigényes, modellkockázat \\
+Historikus szimuláció & múltbeli tényezőváltozások, teljes újraértékelés & nincs eloszlásfeltevés / adatigényes, időigényes
+újraértékelés \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{keybox}[Lényeg:]
+Monoton értékfüggvénynél az opció-VaR egzaktul számolható: az alaptermék (GBM) megfelelő kvantilisét kell a $\tau$-beli
+BSM-értékbe helyettesíteni, VaR $=c_0-c_\tau(S^*)$. A delta- és delta-gamma-normál módszer, ill.\ a Cornish--Fisher-korrekció
+közelítések, rövid időtávra jók. Nem monoton pozíciónál (terpesz) és több tényezőnél teljes újraértékelés (MC) kell. A BSM-ben
+$N(d_2)$ a kockázatsemleges lehívási valószínűség; a valós valószínűséghez $\mu$ kerül $r$ helyére.
+\end{keybox}
+
+\forrasok{PKK\_4 előadás (Öcsi Béla, 2026.10.06.); Handout4 (opciók kockáztatott értéke); Hull: Risk Management and Financial
+Institutions, 15. fejezet (Derivatives Risk), 11. fejezet (Business Snapshot 11.1), 25.6--25.7 alfejezet (1996 Amendment,
+back-testing, Basel II); Képletgyűjtemény; szóbeli tételsor (5. tétel).}
+\end{document}

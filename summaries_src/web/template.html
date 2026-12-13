@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PKK vizsgafelkészítő</title>
+<meta name="claude:search" content="Felkészítő oldal a Pénzügyi kockázatok kezelése tárgy írásbeli és szóbeli vizsgájára. Az írásbeli kilenc témaköre vizsgakérdésekkel és vizsgán elvárt formájú válaszokkal, a szóbeli tizennégy tétele bemutatási vázlattal, levezetésekkel és kidolgozott feladatokkal. Kereshető, a válaszok elrejthetők önellenőrzéshez. Sötét, letisztult tanulási jegyzet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<h1>Pénzügyi kockázatok kezelése: vizsgafelkészítő</h1>
+<p class="sub">A félév anyaga a két vizsgarész szerint. Az írásbeli kilenc témakörében vizsgastílusú kérdések szerepelnek, olyan válaszokkal, amilyet egy teljes pontos megoldás tartalmaz. A szóbeli tizennégy tételénél a bemutatás vázlata, a feltételezések, a levezetések és kidolgozott feladatok találhatók.</p>
+
+<div class="switch" role="group" aria-label="Vizsgarész">
+<button type="button" data-go="irasbeli" aria-pressed="true">Írásbeli<span>9 témakör · {{NQ_T}} kérdés</span></button>
+<button type="button" data-go="szobeli" aria-pressed="false">Szóbeli<span>14 tétel · {{NQ_S}} elem</span></button>
+</div>
+
+<div data-view="irasbeli">
+<div class="facts">
+<div><b>45 perc</b><span>rendelkezésre álló idő</span></div>
+<div><b>40 pont</b><span>jellemzően 5 kérdés × 8 pont</span></div>
+<div><b>Anyag</b><span>előadások, szemináriumok, Hull kijelölt fejezetei</span></div>
+</div>
+<div class="map">
+{{MAP_T}}
+</div>
+<div class="mintazh">
+<h2>A mintazh kérdései</h2>
+<ol>
+{{MINTAZH}}
+</ol>
+</div>
+</div>
+
+<div data-view="szobeli" hidden>
+<div class="facts">
+<div><b>1 tétel</b><span>véletlenszerűen húzva, teljes bemutatással</span></div>
+<div><b>40 pont</b><span>teljesítéshez legalább 20 pont</span></div>
+<div><b>Anyag</b><span>a félév módszertani része (szemináriumok)</span></div>
+</div>
+<p class="hint">A húzott tételt a feltételezésekkel és a mögöttes elmélettel együtt kell bemutatni; utána a tételhez nem feltétlenül kapcsolódó kérdések és feladatok következnek.</p>
+<div class="map">
+{{MAP_S}}
+</div>
+</div>
+</div>
+</header>
+
+<div class="bar">
+<div class="wrap">
+<div class="row">
+<div class="search"><input id="q" type="search" placeholder="Keresés a kérdésekben és válaszokban" autocomplete="off" aria-label="Keresés"></div>
+<button id="open" type="button">Összes kinyitása</button>
+<button id="close" type="button">Összes becsukása</button>
+<span class="count" id="cnt" aria-live="polite"></span>
+</div>
+<nav class="toc" aria-label="Írásbeli témakörök" data-view="irasbeli">
+{{TOC_T}}
+</nav>
+<nav class="toc" aria-label="Szóbeli tételek" data-view="szobeli" hidden>
+{{TOC_S}}
+</nav>
+</div>
+</div>
+
+<main class="wrap" id="main">
+<div class="part" data-view="irasbeli">
+{{TOPICS_T}}
+</div>
+<div class="part" data-view="szobeli" hidden>
+{{TOPICS_S}}
+</div>
+<p class="empty" id="none" hidden>Nincs találat erre a keresésre.</p>
+</main>
+
+<footer>
+<div class="wrap">
+<p>A tartalom a félév előadás- és szemináriumi anyagain, a kijelölt Hull-fejezeteken (Risk Management and Financial Institutions), a képletgyűjteményen, a mintazh-n és a tételsoron alapul; a számpéldák a szemináriumi megoldásokkal egyeztetve. Ahol az anyagok eltérnek, a válasz az előadás változatát adja, és megjegyzésben jelzi az eltérést.</p>
+<h2>Heti összefoglalók (PDF, legfeljebb 4 oldal)</h2>
+<ol class="pdfs">
+{{PDFS}}
+</ol>
+</div>
+</footer>
+
+<script>
+{
+  const views = ['irasbeli', 'szobeli'];
+  const input = document.getElementById('q');
+  const cnt = document.getElementById('cnt');
+  const none = document.getElementById('none');
+  const main = document.getElementById('main');
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
+  // keresési szöveg: a képletek renderelt glifjei nélkül
+  const plain = d => {
+    const c = d.cloneNode(true);
+    c.querySelectorAll('.katex-html').forEach(k => k.remove());
+    return norm(c.textContent);
+  };
+  const all = [...document.querySelectorAll('details.q')];
+  const text = new Map(all.map(d => [d, plain(d)]));
+  let view = 'irasbeli';
+
+  const part = () => document.querySelector('.part[data-view="' + view + '"]');
+  const qs = () => [...part().querySelectorAll('details.q')];
+
+  const filter = () => {
+    const terms = norm(input.value.trim()).split(/\s+/).filter(Boolean);
+    const list = qs();
+    let n = 0;
+    for (const d of list) {
+      const hit = terms.every(t => text.get(d).includes(t));
+      d.hidden = !hit;
+      if (hit) n++;
+    }
+    for (const s of part().querySelectorAll('section.topic')) s.hidden = !s.querySelector('details.q:not([hidden])');
+    main.classList.toggle('searching', terms.length > 0);
+    none.hidden = n > 0;
+    cnt.textContent = terms.length ? n + ' / ' + list.length + ' találat' : list.length + (view === 'irasbeli' ? ' kérdés' : ' elem');
+  };
+  let timer = 0;
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(filter, 120); });
+
+  const setView = v => {
+    if (!views.includes(v)) return;
+    view = v;
+    for (const el of document.querySelectorAll('[data-view]')) el.hidden = el.dataset.view !== v;
+    for (const b of document.querySelectorAll('[data-go]')) b.setAttribute('aria-pressed', String(b.dataset.go === v));
+    filter();
+  };
+  for (const b of document.querySelectorAll('[data-go]')) {
+    b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.go); setView(b.dataset.go); });
+  }
+
+  const setAll = open => {
+    for (const d of all) d.open = open;
+    try { localStorage.setItem('pkk-open', open ? '1' : '0'); } catch (e) {}
+  };
+  document.getElementById('open').addEventListener('click', () => setAll(true));
+  document.getElementById('close').addEventListener('click', () => setAll(false));
+  try { if (localStorage.getItem('pkk-open') === '0') setAll(false); } catch (e) {}
+
+  const route = () => {
+    const id = location.hash.slice(1);
+    if (views.includes(id)) { setView(id); return; }
+    const el = id && document.getElementById(id);
+    if (!el) { setView(view); return; }
+    const p = el.closest('[data-view]');
+    if (p) setView(p.dataset.view);
+    if (el.matches('details.q')) el.open = true;
+    el.scrollIntoView();
+  };
+  window.addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+\input{../preamble.tex}
+\begin{document}
+\hetadatok{2}{2026.09.22.}{Részvényportfólió kockáztatott értéke és utótesztelés}{Öcsi Béla -- a VaR-számítás lépései, részvényportfólió VaR}{portfólió-VaR, bootstrap, backtest, stresszelt VaR}
+
+\section{A portfólió-VaR számításának lépései (előadás)}
+A VaR a J.P. Morgan RiskMetrics-rendszeréből terjedt el (Technical Document, 1996). A logika: a portfólió \emph{szétszedése}, majd \emph{újra összerakása}. Az üzlet termékekben gondolkodik, a kockázatkezelés kockázati tényezőkön értelmezett pozíciókban.
+\begin{defbox}[A VaR meghatározásának logikai modellje]
+\textbf{1. Leképezés (mapping):} a pozíciókat „elemi piaci termékekre”, azaz kockázati tényezőkre vezetjük vissza, amelyek hozama csak „saját magától függ” és megfigyelhető (van rá adat). Kérdés: az értékváltozás a tényezőhozamok lineáris vagy nemlineáris függvénye? A VaR kulcsa a kockázati tényezőre való visszavezetés.\\
+\textbf{2. A kockázati tényezők eloszlása:} ismert az eloszlás típusa (van rá függvény), vagy szimulálunk egy eloszlást?\\
+\textbf{3. A pozíció P/L-eloszlása:} a kockázati tényezők együttmozgásának figyelembevételével; ennek kvantilise a VaR.
+\end{defbox}
+\textbf{Módszerek} (az eloszlások meghatározásában különböznek): \emph{analitikus} (delta-normál, parametrikus, variancia--\allowbreak kovariancia), \emph{historikus}, valamint \emph{szimuláció}: historikus szimuláció (bootstrapping, mintavétel a historikus adatokból) és Monte Carlo szimuláció ismert vagy becsült eloszlásból. (Egyedi részvény, a módszerek általános összevetése: 1.~hét.)
+
+\section{Delta-normál (variancia--kovariancia) módszer részvényportfólióra}
+\begin{defbox}[Lineáris modell, többváltozós normális hozamok (Hull 13.2)]
+\vspace{-5pt}
+\[ \Delta P=\sum_{i=1}^n\delta_i\,\Delta x_i,\qquad \sigma_P^2=\sum_{i=1}^n\sum_{j=1}^n\rho_{ij}\,\delta_i\delta_j\,\sigma_i\sigma_j=\symbf{\delta}^{\mathsf T}C\,\symbf{\delta},\qquad \mathrm{VaR}_T=N^{-1}(\alpha)\,\sigma_P\sqrt T,\qquad \mathrm{ES}_T=\sigma_P\sqrt T\,\frac{e^{-Y^2/2}}{\sqrt{2\pi}(1-\alpha)} . \]
+$\Delta P$: a portfólió napi értékváltozása (Ft); $\Delta x_i$: az $i$-edik kockázati tényező (részvény) napi hozama, szórása $\sigma_i$; $\delta_i$: az $i$-edik részvénybe fektetett összeg (Ft); $\rho_{ij}$: korrelációk; $C$: kovarianciamátrix; $Y=N^{-1}(\alpha)$; a várható napi változást 0-nak vesszük; $\sigma_P=V\sigma_p$. \emph{Súlyokkal} ($w_i=V_i/V$, $\symbf{\sigma}$: szórásvektor, $R$: korrelációs mátrix, $\symbf{\mu}$: várható hozamok):
+\[ \sigma_p=\sqrt{\mathbf w^{\mathsf T}C\,\mathbf w}=\sqrt{(\mathbf w\circ\symbf{\sigma})^{\mathsf T}R\,(\mathbf w\circ\symbf{\sigma})},\qquad \mu_p=\mathbf w^{\mathsf T}\symbf{\mu},\qquad \mathrm{VaR}_\%=-\bigl(\mu_p+N^{-1}(1-\alpha)\,\sigma_p\bigr),\qquad \mathrm{VaR}_{\text{Ft}}=V\cdot\mathrm{VaR}_\% . \]
+Két eszközre: $\sigma_{X+Y}=\sqrt{\sigma_X^2+\sigma_Y^2+2\rho\,\sigma_X\sigma_Y}$. Ha a tényezők hozamai normálisak, a portfólió hozama is normális.
+\end{defbox}
+Ez Markowitz portfólióelméletének kiterjesztése: $w_i=\delta_i/P$ mellett a portfóliohozam szórása a jól ismert képlet. \textbf{Diverzifikáció:} az egyes kockázati tényezőkön mért VaR-ok \emph{akkor és csak akkor adódnak össze, ha a tényezők tökéletesen korrelálnak}; $\rho<1$ esetén a portfólió VaR-ja kisebb, azaz a diverzifikációval a maximális veszteség is csökkenthető (normális eloszlásnál a VaR szubadditív). (Hull 13.1: 10 M\$ Microsoft és 5 M\$ AT\&T, $\rho=0{,}3$: 1,471 + 0,368 M\$ egyedi 10 napos 99\%-os VaR helyett 1,620 M\$.)
+
+\textbf{Előadás példája (alapkezelő, 2012.09.11.):} 38 MOL (18\,100 Ft), 110 OTP (3\,969 Ft), 27 Richter (39\,000 Ft); pozíciók 687\,800 / 436\,590 / 1\,053\,000 Ft, súlyok 0,32 / 0,20 / 0,48. Napi loghozamok ($\ln S_t-\ln S_{t-1}$, 100 nap) szórása 2,00\% / 2,20\% / 1,14\%, korrelációk: MOL–OTP 0,48, MOL–Richter 0,30, OTP–Richter 0,19 $\Rightarrow$ portfólió szórása 1,21\%. A 99\%-os 10 napos VaR 194\,152 Ft (diverzifikáció nélkül 260\,206 Ft), ami meghaladja a 2 hétre vállalt 150\,000 Ft-os veszteségkorlátot, tehát a portfóliót át kell alakítani (részvényeladás, kisebb kockázatú eszközök). Az 1 napos VaR $\sqrt T$-s átváltása csak delta-normál módszernél, 1 napos hozamokra és független napokra helyes, minden más esetben $T$ napos hozamokkal kell számolni. Az előadás szerint a gyors képlet kissé „békebeli”: a maximális veszteség alig több a szórás kétszeresénél.
+
+\begin{figure}[h]
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{fig_diverzifikacio.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{fig_minvar.pdf}
+\end{minipage}
+\caption{Balra: az előadás példája (PKK\_2, 24. dia) -- az egyedi VaR-ok összege és a portfólió VaR-ja, a különbség a diverzifikációs „nyereség”. Jobbra: saját illusztráció ugyanezen becslésekből évesítve ($\mu T$, $\sigma\sqrt T$, rövidre eladás megengedve): az azonos VaR-ú portfóliók a $(\sigma,\mu)$ síkon $\mu=N^{-1}(\alpha)\sigma-\mathrm{VaR}$ egyenesek, a minimális VaR-ú portfólió ott van, ahol ilyen egyenes érinti a hatékony határt.}
+\end{figure}
+
+\textbf{Minimális VaR-ú portfólió (szeminárium).} $\min_{\mathbf w}\ \bigl[-\mathbf w^{\mathsf T}\symbf{\mu}+N^{-1}(\alpha)\sqrt{\mathbf w^{\mathsf T}C\mathbf w}\bigr]$, $\sum w_i=1$. Adott szórás mellett a nagyobb várható hozam kisebb VaR-t ad, ezért a megoldás \emph{a hatékony határon} van, abban a pontban, ahol a határ meredeksége $N^{-1}(\alpha)$; $\mu=0$ esetén egybeesik a minimális varianciájú portfólióval.
+
+\textbf{Aggregálás és felbontás (Hull 11.7--11.9, 13.4).} Szegmensek VaR-jainak összevonása: $\mathrm{VaR}_{\text{össz}}=\sqrt{\sum_i\sum_j\rho_{ij}\mathrm{VaR}_i\mathrm{VaR}_j}$ (ES-re ugyanígy); nulla várható értékű normális eloszlásnál pontos, egyébként jó közelítés -- így nem normális (pl. historikus kvantilisből becsült) egyedi VaR-ok is összevonhatók. \emph{Marginális VaR:} $\partial\mathrm{VaR}/\partial x_i$ ($x_i$: az $i$-edik részportfólió mérete; jól diverzifikált portfólióban a CAPM-bétával rokon); \emph{inkrementális VaR:} a VaR változása a részportfólió elhagyásakor; \emph{komponens VaR:} $C_i=x_i\,\partial\mathrm{VaR}/\partial x_i$. Euler-tétel (elsőfokú homogenitás miatt): $\mathrm{VaR}=\sum_i C_i$; delta-normál esetben $\partial\mathrm{VaR}/\partial\delta_i=N^{-1}(\alpha)\,(C\symbf{\delta})_i/\sigma_P$. Kis részportfóliónál a komponens VaR közelíti az inkrementálisat; a felbontás a kockázati költségvetés (risk budgeting) alapja.
+
+\section{Historikus módszer portfólióra (Hull 12. fejezet)}
+\textbf{Alapeljárás.} $n+1$ nap adatából $n$ forgatókönyv: az $i$-edik forgatókönyvben minden piaci változó a mai $v_n$ értékről az $i$-edik napi \emph{százalékos} változással mozdul el: $v_n\,v_i/v_{i-1}$ (kamatlábaknál, felárnál, volatilitásnál abszolút változással: $v_n+v_i-v_{i-1}$). A mai portfóliót minden forgatókönyvben újraértékeljük; részvényportfólióra $\Delta V^{(i)}=\sum_j V_j\,r_{j,i}$, vagyis a mai pozícióértékeket ugyanazon nap historikus hozamaival szorozzuk. Így a tényezők \emph{együttes} empirikus eloszlása (a korrelációk is) becslés nélkül megjelenik. A VaR a veszteségeloszlás kvantilise (500 forgatókönyvnél a 99\%-os VaR az 5. legrosszabb), az ES a nála rosszabbak átlaga. Feltevés: a referenciaidőszak eloszlása stacionárius, és jó előrejelzése a következő napnak.
+
+\textbf{Megfigyelések súlyozása} (Boudoukh–Richardson–Whitelaw). Exponenciálisan csökkenő súlyok, a legrégebbi az 1., a legfrissebb az $n$-edik forgatókönyv:
+\[ w_i=\frac{\lambda^{\,n-i}(1-\lambda)}{1-\lambda^{n}},\qquad \textstyle\sum_i w_i=1 . \]
+A veszteségeket a legrosszabbtól sorba rendezve kumuláljuk a súlyokat; ahol a kumulált súly eléri (épp meghaladja) $1-\alpha$-t, az a VaR. Az ES a farok súlyozott átlaga, az utolsó megfigyelés csak a hiányzó súllyal szerepel. $\lambda\to1$: egyenlő súlyok ($1/n$). A szemináriumon $\lambda=0{,}98$, Hullnál $\lambda=0{,}995$; $\lambda$ utótesztekkel választható. Hátrány: kisebb a hatásos mintaméret (hosszabb adatsorral pótolható).
+
+\textbf{Volatilitás-skálázás} (Hull--White): $v_n\,\bigl[v_{i-1}+(v_i-v_{i-1})\,\sigma_{n+1}/\sigma_i\bigr]/v_{i-1}$, ahol $\sigma_i$ az $i$-edik napra becsült (pl. EWMA, $\lambda=0{,}94$) volatilitás; a VaR így meghaladhatja a mintában előforduló bármely veszteséget. Egyszerűbb változat: a portfólióveszteségeket skálázzuk a becsült portfólió-szórások arányával.
+
+\textbf{Pontosság.} A $q$-kvantilis becslésének standard hibája $\frac{1}{f(x)}\sqrt{q(1-q)/n}$ ($f$: a veszteség sűrűségfüggvénye a kvantilisnél, $n$: megfigyelésszám). Hull példája: $n=500$, $q=0{,}99$, $N(0;10)$ illesztés $\Rightarrow$ 1,67 M\$; 25 M\$ becslésnél a 95\%-os intervallum 21,7--28,3 M\$. A hiba magasabb $q$-nál nagyobb, és csak $\sqrt n$-nel csökken.
+
+\textbf{Szélsőérték-elmélet (EVT) alapjai.} Gnedenko tétele: egy magas $u$ küszöb feletti többlet ($y=v-u$) feltételes eloszlása sokféle eloszlásnál az általánosított Pareto-eloszláshoz tart: $G_{\xi,\beta}(y)=1-(1+\xi y/\beta)^{-1/\xi}$; $\xi$ alakparaméter (farokvastagság; normálisnál 0, pénzügyi adatoknál jellemzően 0,1--0,4), $\beta$ skálaparaméter, maximum likelihood becsléssel; $u$ kb. az empirikus 95\%-os percentilis. Ha $n_u$ megfigyelés van $u$ felett:
+\[ P(v>x)=\frac{n_u}{n}\Bigl[1+\xi\frac{x-u}{\beta}\Bigr]^{-1/\xi},\qquad \mathrm{VaR}_q=u+\frac{\beta}{\xi}\Bigl\{\Bigl[\frac{n}{n_u}(1-q)\Bigr]^{-\xi}-1\Bigr\},\qquad \mathrm{ES}_q=\frac{\mathrm{VaR}_q+\beta-\xi u}{1-\xi}. \]
+A farok simítása és extrapolálása: 500 adatból is becsülhető pl. 99,9\%-os VaR.
+
+\section{Több kockázati tényező szimulációja: Cholesky-felbontás, bootstrap}
+\begin{defbox}[Korrelált normális változók előállítása (Cholesky-dekompozíció)]
+A szimmetrikus (pozitív definit) kovarianciamátrixot két, egymás transzponáltjaként adódó háromszögmátrix szorzatára bontjuk: $C=LL^{\mathsf T}$ ($L$ alsó háromszögmátrix). Ha $\mathbf u\sim N(\mathbf 0,I)$ független standard normálisak, akkor $\mathbf x=\symbf{\mu}+L\mathbf u$ kovarianciamátrixa $LL^{\mathsf T}=C$. Két változóra (képletgyűjtemény):
+\[ u_1,u_2\sim N(0,1)\ \text{függetlenek}:\qquad x_1=u_1,\qquad x_2=u_1\,\rho+u_2\sqrt{1-\rho^2}\ \Rightarrow\ \mathrm{corr}(x_1,x_2)=\rho . \]
+\end{defbox}
+\textbf{Monte Carlo portfólió-VaR:} (1) a mai portfólió értékelése; (2) mintavétel a tényezők többváltozós eloszlásából (Cholesky-val korrelált hozamok, majd $\sigma_i$-vel skálázás, $\mu_i$ hozzáadása); (3) a piaci változók értéke az időtáv végén; (4) újraértékelés, $\Delta P$; (5) sokszor ismételve kapjuk $\Delta P$ eloszlását, ennek kvantilise a VaR. Nem normális eloszlás (pl. többváltozós $t$) vagy kopula is használható.
+
+\textbf{Bootstrap (historikus szimuláció):} visszatevéses mintavétel a historikus adatokból, eloszlásfeltevés nélkül. Mindig \emph{egész napokat} (az összes tényező aznapi hozamvektorát) húzunk, így megmarad az együttes eloszlás. $T$ napos hozameloszlás: $T$ véletlenül kihúzott napi (log)hozam összege -- nem kell a $\sqrt T$-szabály, de feltesszük a napok függetlenségét. A bootstrap a VaR konfidenciaintervallumára is használható: az adatsorból sok (pl. 1000) új, azonos hosszú mintát veszünk visszatevéssel, mindegyikre VaR-t számolunk, és ezek 2,5\%-os és 97,5\%-os percentilise adja a 95\%-os intervallumot.
+
+\section{Utótesztelés (backtesting) és stresszelt VaR}
+\textbf{Utótesztelés:} a VaR-modell jóságának visszamérése: hány napon volt a tényleges veszteség nagyobb az aznapra számított VaR-nál (\emph{túllépés, kivétel, exception})? A VaR-t (a) a portfólió tényleges, (b) a változatlan összetételű portfólió hipotetikus értékváltozásával vetjük össze; elméletileg (b) a helyes (a VaR változatlan portfóliót feltételez), a szabályozó mindkettőt látni akarja. Ha $\alpha$ a szignifikanciaszint, egy napon a túllépés valószínűsége $p=1-\alpha$; $n$ nap alatt $m$ túllépés. Sok túllépés $\Rightarrow$ a VaR alulbecsült (kevés a tőke); nagyon kevés $\Rightarrow$ túlbecsült.
+\begin{defbox}[Statisztikai tesztek (Hull 11.10)]
+\emph{Egyoldalú, binomiális:} $P(K\ge m)=\sum_{k=m}^{n}\frac{n!}{k!\,(n-k)!}\,p^k(1-p)^{n-k}$; ha 5\% alatti, elvetjük, hogy a túllépés valószínűsége $p$. (Túl kevés túllépésre: $P(K\le m)$.)\\
+\emph{Kétoldalú, Kupiec-teszt:} $-2\ln\bigl[(1-p)^{n-m}p^m\bigr]+2\ln\bigl[(1-m/n)^{n-m}(m/n)^m\bigr]\sim\chi^2_1$; elvetés, ha $>3{,}84$.\\
+Hull példája ($n=600$, 99\%, várható 6 túllépés): 9 túllépésnél $P(K\ge9)=0{,}152$ $\Rightarrow$ elfogadjuk; egyoldalúan $m\ge11$ esetén vetjük el, 1 túllépésnél $P(K\le1)=0{,}017$ $\Rightarrow$ elvetjük; a Kupiec-teszt $2\le m\le11$ között fogad el.
+\end{defbox}
+\textbf{Halmozódás (bunching):} független napi változásoknál a túllépések egyenletesen oszlanak el; ha csoportosulnak, a napi veszteségek nem függetlenek (Christoffersen-teszt, $\chi^2_1$). A teszt hibái (PKK\_4): elsőfajú hiba a jó modell elvetése (mérések szerint kb. 11\%), másodfajú a rossz modell elfogadása (15--35\%). A magasabb szignifikanciaszintű VaR nehezebben utótesztelhető; az ES utótesztelése nehezebb, mint a VaR-é.
+
+\noindent\begin{minipage}[t]{0.52\linewidth}
+\textbf{Szabályozói utóteszt} (Bázel, PKK\_4 és Hull 25.6.1): negyedévente az 1 napos 99\%-os VaR-t az előző 250 kereskedési nap tényleges P/L-jével vetik össze; túl sok túllépésnél nő a tőkekövetelményben használt $k$ szorzó.
+\begin{itemize}
+\item \emph{zöld} (0--4 túllépés): $k=3$;
+\item \emph{sárga} (5--9): $k$ 4-ig nő (Hull: 3,4; 3,5; 3,65; 3,75; 3,85);
+\item \emph{piros} (10 vagy több): modell-újrakalibrálás (előadás); Hull szerint $k=4$.
+\end{itemize}
+Helyes modellnél a túllépések száma Binomiális(250; 0,01), várható értéke 2,5; a zöld zónán kívülre kerülés esélye 10,8\%, összhangban az előadásban említett kb. 11\%-os elsőfajú hibával.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{fig_utoteszt.pdf}
+\captionof{figure}{A túllépések számának eloszlása helyes 99\%-os modellnél (saját számítás) és a bázeli zónák.}
+\end{minipage}
+
+\smallskip
+\textbf{Szemináriumi feladat:} a bank feltételezte, hogy a Richter árfolyama GBM-et követ; minden nap az előző egy év adataiból becsülte a következő napi loghozam $\hat\mu$ várható értékét és $\hat\sigma$ szórását, ebből (lognormális kvantilisből) az 1 napos 99\%-os VaR egy részvényre $\mathrm{VaR}_\%=1-\exp\bigl(\hat\mu+N^{-1}(0{,}01)\,\hat\sigma\bigr)$; ezt a másnapi tényleges hozammal összevetve számoljuk a túllépéseket.
+
+\textbf{Stresszelt VaR (sVaR).} A 2003--2006-os alacsony volatilitású időszak adataiból számolt VaR-ok túl alacsonyak voltak, és a válság kitörése után is azok maradtak; ezért a Bázel II.5 a szokásos (az előző 1--4 év adataiból számolt) VaR mellett stresszelt VaR-t is előír. A stresszelt VaR a jelenlegi portfólióra nézve különösen stresszes \emph{250 napos (12 hónapos) időszak} adataiból készül: historikus szimulációnál 251 napból 250 forgatókönyv, az 1 napos 99\%-os sVaR a 2. és a 3. legrosszabb veszteség közötti félúton lévő érték, az ES a két legrosszabb átlaga; delta-normál módszernél a volatilitásokat és korrelációkat a stresszidőszakból becsüljük. Az sVaR legalább akkora, mint a VaR, így kevesebb a túllépés; stresszelt mérték nem utótesztelhető. (A „normál piaci körülmények” feltevés korlátját mutatja az előadáson tárgyalt isztambuli tőzsdei botrány: a BIST 100 index két nap alatt összesen 8\%-ot esett.)
+
+\begin{keybox}[Lényeg:]
+Portfólió-VaR: leképezés $\to$ tényezőeloszlás $\to$ P/L-eloszlás. Delta-normál: $\sigma_p=\sqrt{\mathbf w^{\mathsf T}C\mathbf w}$, $\mathrm{VaR}=N^{-1}(\alpha)\,\sigma_p V\sqrt T$; gyors, de lineáris és normális feltevésű; a VaR-ok csak $\rho=1$ esetén adódnak össze. Historikus: a mai pozíciók $\times$ az együttes múltbeli hozamok; nincs eloszlásfeltevés, de a múlt ismétlődését feltételezi; javítható súlyozással, volatilitás-skálázással, EVT-vel. Szimuláció: Cholesky ($C=LL^{\mathsf T}$) vagy bootstrap (egész napok visszatevéses húzása). Utóteszt: 99\%-os VaR-nál 250 napon 2,5 várható túllépés; zöld 0--4, sárga 5--9, piros 10+. Stresszelt VaR: 12 hónapos stresszidőszak adataiból.
+\end{keybox}
+
+\forrasok{PKK\_2 előadás (Öcsi Béla, 2026.09.22.) és az előadáson tárgyalt FT-cikk (2026.09.17.); 2. handout; PKK\_4 előadás (utótesztelés, zónák); Képletgyűjtemény; CFaR handout (Cholesky); Hull: Risk Management and Financial Institutions, 11.7--11.10, 12. és 13. fejezet, 25.6.1 és 26.1.1 alfejezet; szóbeli tételsor 1. és 3.}
+\end{document}

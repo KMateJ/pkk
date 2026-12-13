@@ -1,0 +1,148 @@
+\input{../preamble.tex}
+\begin{document}
+\hetadatok{1}{2026.09.15.}{Kockázati mértékek és egyedi részvény kockáztatott értéke}{Öcsi Béla -- banki kockázatkezelés, kockázattípusok}{kockázati mértékek, részvény-VaR}
+
+\section{Bevezetés: kockázat, kockázatkezelés, kockázattípusok}
+\textbf{Kockázat a korábbi tanulmányokban.} \emph{Portfólióelmélet:} a befektető hozam és kockázat (szórás) alapján dönt; a kockázat egy része diverzifikációval megszüntethető; kockázati prémium csak a szisztematikus kockázatért jár. \emph{Derivatívárazás:} a derivatíva (általában) csak az alaptermék kockázatát tartalmazza transzformálva; ez statikus/dinamikus delta-fedezéssel kiküszöbölhető, ezért kockázatsemleges árazás alkalmazható.
+
+\textbf{Teljes kockázat.} A vállalatvezetés és a pénzügyi intézmények szabályozása a gyakorlatban a \emph{teljes} kockázattal foglalkozik: a stabil eredmény és a fennmaradás (csőd elkerülése) fontos, és a csődköltségek miatt a vezetés éppen akkor szolgálja a részvényesek érdekét, ha nem csak a szisztematikus kockázatot kezeli.
+
+\begin{defbox}[Definíció: kockázat, bizonytalanság, kockázati mérték]
+\textbf{Kockázat:} ismert valószínűségeloszlással rendelkező véletlen jövőbeli esemény. \textbf{Bizonytalanság:} a jövőbeli kimenetek valószínűségeloszlása nem ismert (knighti megkülönböztetés), így közvetlenül nem számszerűsíthető. A kockázatmérés ezért mindig egy ismertnek tekintett (feltételezett vagy múltbeli adatokból becsült) eloszlásra épül.\\
+\textbf{Kockázati mérték:} a kockázatos eszköz veszteségének mint valószínűségi változónak az eloszlását jellemző mérőszám. Tőkekövetelmény szempontjából: az a pénzösszeg, amelyet a portfólióhoz téve a kockázat szintje megfelelő lesz.
+\end{defbox}
+
+\textbf{Szabályozás és kockázattípusok.} 1974: Bázeli Bankfelügyeleti Bizottság. \emph{Bázel I.} (1988): hitelkockázat; \emph{1996-os kiegészítés}: piaci kockázat (kereskedési könyv); \emph{Bázel II.} (2004): működési kockázat; \emph{Bázel II.5} (2009); \emph{Bázel III.}: likviditási kockázat, rendszerkockázat. EU-átültetés: CRD I. (2006), CRD II. (2009), CRD III. (2010), CRD IV. (2013/36/EU irányelv), CRR (575/2013/EU rendelet), CRR2 (2019/876/EU rendelet). A CRR szerint a tőkekövetelmény \emph{sztenderd módszerrel} (szabályozó által meghatározott súlyok) vagy \emph{belső modellel} számítható.
+
+\textbf{Piaci kockázat} (BIS): \emph{a piaci árak mozgásából eredő pozícióveszteség kockázata}. Kockázati faktorai: kamatlábak változása, devizák, részvények és egyéb kereskedett termékek hozamai. Statisztikailag jól mérhető: sok és könnyen elérhető adat van rá.
+
+\section{Kockázati mértékek}
+\begin{defbox}[Definíció: kockáztatott érték (value at risk, VaR)]
+Az a maximális veszteség, amelyet adott $\tau$ időtávon, adott $\alpha$ szignifikanciaszinten, normál piaci körülmények között elszenvedhetünk. Ha $\Delta V$ a portfólió értékváltozása $\tau$ alatt és $L=-\Delta V$ a veszteség:
+\[ P(L\le \mathrm{VaR})=\alpha \iff P(\Delta V< -\mathrm{VaR})=1-\alpha,\qquad \mathrm{VaR}_\alpha=F_L^{-1}(\alpha)=-F_{\Delta V}^{-1}(1-\alpha). \]
+Tehát a VaR a veszteségeloszlás $\alpha$-kvantilise, ill. az értékváltozás-(hozam-)eloszlás $(1-\alpha)$-kvantilisének ellentettje. (Az előadás előjelesen is felírja: $F^{-1}(\Delta V;1-\alpha)$, ez negatív szám; a VaR-t pozitív veszteségként közöljük.) Példa: $\mathrm{VaR}(1\ \text{nap},99\%)=1$ millió \$ $\Rightarrow$ 99\% valószínűséggel holnap nem veszítünk 1 millió \$-nál többet, 1\% eséllyel többet.
+\end{defbox}
+
+\textbf{Paraméterek} (Hullnál $T$ és $X$). \emph{Időtáv ($\tau$):} vele nő a VaR; aszerint választjuk, milyen gyorsan lehet „megszabadulni” a pozíciótól (piaci kockázatnál jellemzően 1 vagy 10 nap). \emph{Szignifikanciaszint ($\alpha$):} magasabb $\alpha$ mellett nagyobb a VaR; a kockázati attitűdöt tükrözi (tipikusan 95\%, 99\%). \emph{Szabályozás:} piaci kockázat 10 nap, 99\%; hitel- és működési kockázat 1 év, 99,9\%.
+
+\textbf{A VaR előnyei:} a kockázat egy fontos aspektusát egyetlen, könnyen értelmezhető számmal írja le („Mennyire járhatunk rosszul?”). \textbf{Hátrányai:} semmit sem mond a VaR-on túli veszteségek nagyságáról, így egy kereskedő a VaR-limit betartása mellett is vállalhat óriási farokkockázatot (pl. 99,1\% eséllyel 10 M\$ alatti, 0,9\% eséllyel 500 M\$ veszteség; 1.\,(b) ábra); nem mindig szubadditív; diszkrét eloszlásnál nem egyértelmű (konvenció: a lehetséges értékek tartományának közepe).
+
+\begin{defbox}[Definíció: várható alsóági veszteség (expected shortfall, ES)]
+A veszteség várható értéke az esetek meghatározott ($1-\alpha$) legrosszabb hányadában, adott időtávon és normál körülmények között. Folytonos esetben a VaR-on túli veszteségek várható értéke (más néven C-VaR, tail loss):
+\[ \mathrm{ES}_\alpha = E\left[L \mid L\ge \mathrm{VaR}_\alpha\right]=\frac{1}{1-\alpha}\int_\alpha^1 \mathrm{VaR}_q\,dq \;\ge\; \mathrm{VaR}_\alpha . \]
+\end{defbox}
+Az ES arra válaszol, hogy „ha baj van, mekkora a várható veszteség?”. Két azonos VaR-ú portfólió ES-e nagyon eltérhet (1.\,(b) ábra). Előnye: mindig koherens, jobb ösztönzőket ad; hátránya: nehezebben érthető és nehezebb utótesztelni. A szabályozás a piaci kockázat tőkekövetelményénél a VaR-ról az ES felé mozdul.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{fig_var_es.pdf}
+\caption{(a) Standard normális veszteségeloszlás: a 99\%-os VaR a 99\%-os kvantilis, az ES a pirossal jelölt 1\%-os farok átlaga. (b) Két portfólió azonos 99\%-os VaR-ral: a B portfólió ritka, nagy veszteséget rejt, ES-e közel háromszoros (saját számítás, Hull 11.4.\ ábrája nyomán).}
+\end{figure}
+
+\subsection{Koherens kockázati mértékek (Artzner és tsai., 1999)}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.3cm}X@{}}
+\toprule
+Axióma & Formálisan ($\rho$: kockázati mérték) & Tartalom\\
+\midrule
+Monotonitás & $L_A\ge L_B$ minden állapotban $\Rightarrow \rho(A)\ge\rho(B)$ & ami mindig többet veszít, annak a kockázata sem kisebb\\
+Elsőfokú homogenitás & $\rho(\lambda A)=\lambda\rho(A),\ \lambda>0$ & a pozíció megtöbbszörözése ugyanannyiszorosára növeli a kockázatot\\
+Sallangmentesség & $\rho(A+K)=\rho(A)-K$ & $K$ készpénz hozzáadása pontosan $K$-val csökkenti a kockázatot (cash/translation invariance)\\
+Szubadditivitás & $\rho(A+B)\le\rho(A)+\rho(B)$ & van diverzifikációs nyereség\\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+A \textbf{VaR} az első hármat teljesíti, a szubadditivitást nem mindig $\Rightarrow$ \emph{nem koherens}. Az \textbf{ES} mindig koherens.
+
+\textbf{Példa (szeminárium, diszkrét eloszlás).} Két független befektetés: 0,75\% eséllyel 10, 99,25\% eséllyel 1 millió \$ veszteség; $\alpha=99\%$. \emph{Egyenként:} $\mathrm{VaR}=1$; $\mathrm{ES}=(0{,}75\%\cdot 10+0{,}25\%\cdot 1)/1\%=7{,}75$. \emph{Együtt:} kimenetek 20 (0,0056\%), 11 (1,4888\%), 2 (98,5056\%); a kumulált valószínűség a 11-es kimenetnél lépi át az 1\%-ot, így $\mathrm{VaR}=11>1+1$, míg $\mathrm{ES}=(0{,}0056\%\cdot 20+0{,}9944\%\cdot 11)/1\%=11{,}05<7{,}75+7{,}75$. A VaR sérti, az ES teljesíti a szubadditivitást.
+
+\textbf{Spektrál kockázati mérték:} a veszteségeloszlás kvantiliseinek súlyozott átlaga, a súlyok a kockázati attitűdöt tükrözik:
+\[ \rho_w=\int_0^1 w(q)\,\mathrm{VaR}_q\,dq,\qquad w(q)\ge 0,\ \ \int_0^1 w(q)\,dq=1 . \]
+VaR: 100\% súly az $\alpha$-kvantilisen; ES: $w(q)=1/(1-\alpha)$, ha $q\ge\alpha$, egyébként 0. A spektrál mérték \emph{koherens, ha a súlyok nem csökkenőek} (kockázatkerülés). A VaR ezt nem teljesíti (az $\alpha$ feletti kvantilisek súlya kisebb), ezért nem koherens. Exponenciális spektrál mérték: $w(q)\propto e^{-(1-q)/\gamma}$ (2.\,ábra jobbra).
+
+\section{Árfolyam és hozam mint sztochasztikus folyamat}
+\textbf{Hozamok.} Effektív hozam: $r_t=S_t/S_{t-1}-1$; loghozam: $y_t=\ln(S_t/S_{t-1})=\ln(1+r_t)$ (kis hozamokra $r\approx y$). A loghozam időben additív: $\ln(S_T/S_0)=\sum_t y_t$; az effektív hozam portfólión belül additív (súlyozott átlag, l. 2.\,hét).
+\begin{defbox}[Geometriai Brown-mozgás (GBM) és a loghozam eloszlása]
+\vspace{-6pt}
+\begin{gather*}
+dS=\mu S\,dt+\sigma S\,dw,\qquad dY=\Bigl(\mu-\tfrac{\sigma^2}{2}\Bigr)dt+\sigma\,dw,\qquad \Delta Y=\Bigl(\mu-\tfrac{\sigma^2}{2}\Bigr)\Delta t+\sigma\,\Delta w,\\
+y=\ln\frac{S_t}{S_0}\sim N\Bigl(\bigl(\mu-\tfrac12\sigma^2\bigr)t;\ \sigma\sqrt t\Bigr),\qquad S_t=S_0e^{y},\qquad E(S_t)=S_0e^{\mu t},\qquad \sigma(S_t)=S_0e^{\mu t}\sqrt{e^{\sigma^2 t}-1}.
+\end{gather*}
+$Y=\ln S$; $\mu$: várható hozam (évi, folytonos), $\sigma$: volatilitás (évi); $w$: Wiener-folyamat, $\Delta w=\varepsilon\sqrt{\Delta t}$, $\varepsilon\sim N(0,1)$, független növekményekkel. $N(m;s)$-ben a második paraméter a szórás. Az árfolyam lognormális eloszlású.
+\end{defbox}
+\textbf{Feltevések:} a kockázati tényező (napi hozam) állandó, analitikusan felírható eloszlású; a napi hozamok függetlenek (hatékony piacok) és azonos eloszlásúak, így a múltbeli hozamok egy véletlen mintának tekinthetők, és belőlük az eloszlás visszabecsülhető. A normális eloszlás jelentőségét a centrális határeloszlás-tétel adja.
+
+\textbf{Időbeli aggregáció.} $E(X_1+X_2)=E(X_1)+E(X_2)$, $V(X_1+X_2)=V(X_1)+V(X_2)+2\,\mathrm{cov}(X_1,X_2)$; független, azonos eloszlású hozamokra $\mu_T=\mu\, T$, $\sigma_T=\sigma\sqrt T$. Évi $\mu=12\%$, $\sigma=20\%$ mellett: negyedév 3\% / 10\%, egy nap ($T=1/252$) 0,048\% / 1,3\%. Rövid távon a várható hozam a szóráshoz képest elhanyagolható, ezért gyakori a $\mu=0$ feltevés; egy napra a lognormális és a normális feltevés gyakorlatilag nem különbözik (Hull 13.1).
+
+\begin{figure}[h]
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{fig_gbm.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\includegraphics[width=\linewidth]{fig_spektral.pdf}
+\end{minipage}
+\caption{Balra: GBM-pályák, a várható árfolyam és a lognormális $S_t$ 1\%- és 99\%-os kvantilise; a sáv $\sqrt t$-vel tágul. Jobbra: a kvantilisekhez rendelt súlyok (Hull 11.5.\ ábrája nyomán): a VaR egyetlen pontra koncentrál, az ES a farokban egyenletes, az exponenciális spektrál mérték súlya $q$-ban növekvő.}
+\end{figure}
+
+\section{Egyedi részvény VaR-ja és ES-e}
+A VaR-számítási módszerek abban különböznek, hogyan írják fel a kockázati tényező eloszlását: \emph{historikus}, \emph{analitikus (delta-normál)} és \emph{szimulációs} (Monte Carlo; historikus szimuláció/bootstrap) módszer. Egy részvénynél a leképezés lineáris: $V=n\cdot S$ ($n$: darabszám), $\Delta V\approx V\cdot r$, a kockázati tényező a hozam.
+
+\subsection{Analitikus (delta-normál) módszer}
+\begin{defbox}[Képletek normális eloszlásra]
+\emph{Veszteségeloszlás} $L\sim N(\mu_L,\sigma)$ esetén (Hull 11.1, 11.2):
+\[ \mathrm{VaR}=\mu_L+\sigma N^{-1}(\alpha),\qquad \mathrm{ES}=\mu_L+\sigma\frac{e^{-Y^2/2}}{\sqrt{2\pi}\,(1-\alpha)},\qquad Y=N^{-1}(\alpha). \]
+\emph{Érték- vagy hozameloszlás} $X\sim N(\mu,\sigma)$ esetén (képletgyűjtemény) a $K$ küszöb, amely alá csak $1-\alpha$ valószínűséggel esik $X$, és a legrosszabb $1-\alpha$ rész várható értéke:
+\[ N\Bigl(\frac{K-\mu}{\sigma}\Bigr)=1-\alpha \;\Rightarrow\; K=\mu+N^{-1}(1-\alpha)\,\sigma,\qquad E[X\mid X\le K]=\mu-\sigma\frac{e^{-Y^2/2}}{\sqrt{2\pi}\,(1-\alpha)} . \]
+Értékeloszlásnál $\mathrm{VaR}=V_0-K$ és $\mathrm{ES}=V_0-E[X\mid X\le K]$; hozameloszlásnál $\mathrm{VaR}_\%=-K$, forintban $V\cdot\mathrm{VaR}_\%$. Itt $\sigma$ előtt negatív előjel áll; a Hull-féle alak csak veszteségeloszlásra (vagy $\mu=0$-ra) használható közvetlenül.
+\end{defbox}
+\textbf{Gyors képlet} ($\mu=0$): $\mathrm{VaR}=\text{szorzó}\cdot\text{pozícióméret}\cdot\text{szórás}$; szorzó $=N^{-1}(\alpha)$: 2,326 (99\%), 1,645 (95\%); az ES-szorzó $e^{-Y^2/2}/(\sqrt{2\pi}(1-\alpha))$: 2,665 (99\%), 2,063 (95\%). Normális eloszlásnál és $\mu=0$ mellett a VaR és az ES is csak egy konstansban tér el a szórástól. \emph{Hull-példa:} 10 M\$ Microsoft, napi $\sigma=2\%$: 1 napos 99\%-os VaR $=2{,}326\cdot 200\,000=465\,300$ \$, 10 napos $=465\,300\sqrt{10}\approx 1\,471\,300$ \$, 10 napos ES $\approx 1\,686\,000$ \$.
+
+\textbf{Példa (szeminárium, értékeloszlás).} $V_0=1100$, egy év múlva $V_1\sim N(1200;100)$, $\alpha=95\%$: $K=1200-1{,}645\cdot 100=1035{,}5$, így $\mathrm{VaR}=1100-1035{,}5=64{,}5$; a legrosszabb 5\% várható értéke $1200-100\cdot 2{,}063=993{,}7$, így $\mathrm{ES}=106{,}3$ Ft.
+
+\textbf{Lognormális (GBM) pontos változat:} $S_T$ $(1-\alpha)$-kvantilise $S^*=S_0\exp\bigl[(\mu-\sigma^2/2)T+N^{-1}(1-\alpha)\,\sigma\sqrt T\bigr]$ (Hull 10.5), a VaR $=n\,(S_0-S^*)$; rövid időtávon közel azonos a delta-normál eredménnyel.
+
+\subsection{Historikus módszer}
+A múltbeli referenciaidőszak hozamai (pl. 3 év napi adata) adják az eloszlást, minden kimenetet egyenlő valószínűséggel véve; a VaR a hozamok $(1-\alpha)$-kvantilisének ellentettje (forintban $\times V$). Eloszlásra nem élünk feltevéssel, de feltesszük, hogy a jövőben csak az történhet, ami a múltban. Hullnál 500 forgatókönyvből a 99\%-os VaR az 5. legrosszabb veszteség, az ES a 4 legrosszabb átlaga (más konvenció is elfogadott; az Excel PERCENTILIS függvénye interpolál). Ha $n(1-\alpha)$ nem egész, az ES-ben az utolsó megfigyelés tört súlyt kap; a szemináriumon $n=748$, $1\%=7{,}48$ nap:
+\[ \mathrm{ES}=\frac{L_{(1)}+\dots+L_{(7)}+0{,}48\,L_{(8)}}{7{,}48},\qquad L_{(k)}:\ k\text{-adik legnagyobb veszteség.} \]
+A szemináriumi adatokon a historikus VaR nagyobb a delta-normálnál: a megfigyelt extrém hozamok gyakoribbak, mint normális eloszlásnál (vastag farok). (Súlyozott historikus módszer, bootstrap, utótesztelés: 2.\,hét.)
+
+\subsection{Monte Carlo szimuláció}
+Numerikus módszer: a P/L-eloszlást nagyszámú véletlenszám generálásával állítja elő. Lépések: (1) a kockázati tényező eloszlásának/folyamatának megadása és paraméterezése (pl. GBM becsült $\mu$, $\sigma$-val); (2) sok véletlen szám: $\varepsilon_k\sim N(0,1)$, $S_T^{(k)}=S_0\exp[(\mu-\sigma^2/2)T+\sigma\sqrt T\varepsilon_k]$; (3) a pozíció újraértékelése, $\Delta V_k=n\,(S_T^{(k)}-S_0)$; (4) a VaR a szimulált eloszlás megfelelő kvantilise (1000 futásnál az 1\%-os pont a 10. legrosszabb eset), az ES a nála rosszabb kimenetek átlaga. Előny: tetszőleges (nem normális, pl. $t$-) eloszlás és nemlineáris pozíció is kezelhető; hátrány: számításigény, mintavételi hiba, modellkockázat.
+
+\subsection{Időtáv és szignifikanciaszint átváltása}
+\[ \mathrm{VaR}_{T\,\text{nap}}=\mathrm{VaR}_{1\,\text{nap}}\sqrt T,\qquad \mathrm{ES}_{T\,\text{nap}}=\mathrm{ES}_{1\,\text{nap}}\sqrt T,\qquad \mathrm{VaR}(X^*)=\mathrm{VaR}(X)\frac{N^{-1}(X^*)}{N^{-1}(X)} . \]
+Pontosan csak független, azonos eloszlású, nulla várható értékű normális napi változásokra igaz, egyébként közelítés ($X$, $X^*$: két szignifikanciaszint, azonos időtávra). \emph{Elsőrendű autokorreláció} esetén ($\rho$: az egymást követő napi változások korrelációja) $\sqrt T$ helyett
+\[ \sqrt{T+2(T-1)\rho+2(T-2)\rho^2+2(T-3)\rho^3+\dots+2\rho^{T-1}} \]
+szerepel. Pozitív autokorrelációnál tehát a $\sqrt T$-szabály alulbecsüli a VaR-t és az ES-t. A $T$ napos és az 1 napos VaR (ES) aránya (Hull 11.1.\ táblázat):
+
+\smallskip
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $T=1$ & $T=2$ & $T=5$ & $T=10$ & $T=50$ & $T=250$\\
+\midrule
+$\rho=0$ & 1,00 & 1,41 & 2,24 & 3,16 & 7,07 & 15,81\\
+$\rho=0{,}05$ & 1,00 & 1,45 & 2,33 & 3,31 & 7,43 & 16,62\\
+$\rho=0{,}1$ & 1,00 & 1,48 & 2,42 & 3,46 & 7,80 & 17,47\\
+$\rho=0{,}2$ & 1,00 & 1,55 & 2,62 & 3,79 & 8,62 & 19,35\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A módszerek összevetése}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Historikus & Delta-normál (analitikus) & Monte Carlo\\
+\midrule
+Eloszlás & a múltbeli hozamok empirikus eloszlása & normális, becsült $\mu$ és $\sigma$ & tetszőleges feltételezett eloszlás/folyamat\\
+Fő feltevés & a jövő olyan, mint a referenciaidőszak (stacionaritás) & független, azonos eloszlású normális hozamok, lineáris leképezés & a választott modell és paraméterei helyesek\\
+Előny & nincs eloszlásfeltevés, a vastag farok megjelenik & gyors, zárt képlet, egyszerű $\sqrt T$-skálázás & rugalmas: nem normális eloszlás, nemlineáris pozíció\\
+Hátrány & adatigényes, a mintában nem szereplő esemény kimarad, magas kvantilisnél pontatlan & vastag farok esetén alulbecsül, nemlineáris pozícióra nem alkalmas & számításigényes, mintavételi hiba, modellkockázat\\
+\bottomrule
+\end{tabularx}
+
+\begin{keybox}[Lényeg:]
+VaR $=$ a veszteségeloszlás $\alpha$-kvantilise; ES $=$ a legrosszabb $(1-\alpha)$ rész átlagos vesztesége, $\mathrm{ES}\ge\mathrm{VaR}$. A VaR nem mindig szubadditív, ezért nem koherens; az ES koherens; spektrál mérték nem csökkenő súlyokkal koherens. Normális eloszlás, $\mu=0$: $\mathrm{VaR}_{99\%}=2{,}326\,\sigma V$, $\mathrm{ES}_{99\%}=2{,}665\,\sigma V$, mindkettő $\sqrt T$-vel skálázódik. GBM: a loghozam normális $\bigl((\mu-\sigma^2/2)t;\ \sigma\sqrt t\bigr)$, az árfolyam lognormális. Vastag farok esetén a historikus VaR nagyobb a delta-normálnál.
+\end{keybox}
+
+\forrasok{PKK\_1 előadás (Öcsi Béla, 2026.09.14.); 1. handout és szemináriumi segédlet (VARszese1); Képletgyűjtemény; Hull: Risk Management and Financial Institutions, 11. fejezet, 12.1, 13.1, 10.1 alfejezet; PKK\_4 előadás (Monte Carlo lépései, Hull alapján); szóbeli tételsor 1–3.}
+\end{document}

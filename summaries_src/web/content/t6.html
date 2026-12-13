@@ -1,0 +1,244 @@
+<section id="t6" data-title="Működési kockázat" data-weeks="6. hét">
+<h2>Működési kockázat (definíció, működési kockázati események (kategóriák), működési kockázat mérési módszertanok, szabályozó előírások, kríziskockázat)</h2>
+<p class="lead">A ZH ebből a témakörből a bázeli definíciót (mi tartozik bele és mi nem), az eseménytípusokat példákkal (mintazh 4. kérdés) és a tőkeszámítási módszereket kéri: Bázel II alapmutató, sztenderd és alternatív sztenderd módszer, fejlett mérési módszer (AMA: Poisson-gyakoriság, súlyosság, 1 éves 99,9%-os VaR), valamint a Bázel III új sztenderd módszere (SMA). A kríziskockázatnál a krízis definíciója, jellemzői és a krízismenedzsment szakaszai a lényeg.</p>
+
+<details class="q" open>
+<summary>Mi a működési kockázat? Mi tartozik bele, és mi esik kívül a szabályozói definíción?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A működési kockázat az emberek, a belső folyamatok és rendszerek nem megfelelő vagy hibás működéséből, illetve külső eseményekből eredő veszteség kockázata (Bázeli Bankfelügyeleti Bizottság, 2001).</p>
+<ul>
+<li><strong>Beleértendő:</strong> a jogi (és dokumentációs), a modell- és az IKT- (informatikai, ICT) kockázat.</li>
+<li><strong>Nem része:</strong> a stratégiai és a reputációs (jó hírnév) kockázat – a felügyelet azonban a reputációs kockázatot a működési kockázatok között keresi.</li>
+<li>Belső kockázatokat (amelyek felett a bank kontrollal rendelkezik: kit alkalmaz, milyen rendszereket és kontrollokat működtet) és külső eseményeket (természeti katasztrófa, tűz, politikai és szabályozói esemény, biztonsági incidens) egyaránt lefed.</li>
+<li>Bázel II (2004) óta tőkekövetelmény vonatkozik rá: a jogi és dokumentációs hiányosságokból, a rendszerek meghibásodásából, a belső folyamatok szabálytalanságából, az inkompetenciából és a csalásból eredő kockázatokra is kötelező tőkefedezetet képezni.</li>
+<li>Hatása: a bank költségeinek növekedése vagy bevételeinek csökkenése.</li>
+</ul>
+<p class="note">Tipp: a „jogi kockázat igen, stratégiai és reputációs nem” fél mondat gyakran külön pontot ér.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen sajátosságai vannak a működési kockázatnak a piaci és a hitelkockázathoz képest?</summary>
+<div class="a">
+<ul>
+<li><strong>Nem tudatosan vállalt:</strong> a piaci és a hitelkockázatot a bank üzleti döntéssel vállalja, és piaci termékekkel csökkentheti; a működési kockázat az üzletvitel szükségszerű velejárója.</li>
+<li><strong>Nehezen számszerűsíthető és kezelhető:</strong> kevés a belső adat, és olyan veszteség is bekövetkezhet, amelyet előzetesen kockázatként sem azonosítottak.</li>
+<li><strong>Eloszlás:</strong> sok gyakori, kis veszteség mellett ritka, de nagyon nagy (kis valószínűségű, nagy súlyosságú) események, mint a biztosítóknál a katasztrófakár – vastag jobb oldali farok.</li>
+<li><strong>Egy bankot sújt:</strong> egy természeti katasztrófa az egész biztosítási ágazatot érinti (a díjak emelhetők), a működési veszteség jellemzően csak egy bankot, amely versenykörnyezetben nem háríthatja át az áraiba.</li>
+<li><strong>Összefonódik a többi kockázattal:</strong> a SocGen-veszteség (Kerviel, 2008) piaci mozgásból fakadt, mégis működési, mert csalás és kontrollhiba okozta (ha a bank politikája engedte volna a pozíciót, piaci kockázati veszteség lenne); egy hitelszerződés dokumentációs hibája csak a partner nemteljesítésekor okoz veszteséget.</li>
+<li><strong>Definíciós nehézség:</strong> „minden, ami nem piaci és nem hitelkockázat” – túl tág (új piacok, új termékek, gazdasági tényezők is belekerülnének); „a műveletekből eredő kockázat” – túl szűk (kimaradna a rogue trader kockázata).</li>
+</ul>
+<p><strong>Napjaink legnagyobb működési kockázatai</strong> (Risk.net, 2026, előadás): kiberkockázat – információbiztonság; kiberkockázat – IT-rendszerleállás; harmadik fél és kiszervezés; reziliencia; mesterséges intelligencia; változásmenedzsment; pénzügyi csalás; geopolitika; szabályozói megfelelés és jogi kockázat; végrehajtási/folyamathiba.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Soroljon fel 4 működési kockázati eseményt és mondjon példákat is rájuk!</summary>
+<div class="a">
+<p class="src">Mintazh, 4. kérdés (8 pont)</p>
+<ul>
+<li><strong>Belső csalás</strong> (szándékos cselekmény, amelyben legalább az egyik fél a szervezet munkatársa) – munkavállaló által elkövetett pénzügyi csalás, pl. a Société Générale brókere, Jérôme Kerviel 2008-ban fiktív fedezeti ügyletekkel takart, kb. 30 Mrd EUR értékű fedezetlen indexhatáridős pozíciói, 4,9 Mrd EUR veszteség.</li>
+<li><strong>Külső csalás</strong> (harmadik fél által elkövetett szándékos cselekmény) – hackertámadás, pl. kártyaadatok ellopása (Home Depot, 2014); hamisítás, rablás.</li>
+<li><strong>Munkáltatói gyakorlat és munkabiztonság</strong> (foglalkoztatási, egészségügyi, munkabiztonsági és egyenlő bánásmódra vonatkozó szabályok megsértése, kulcsemberek elvesztése, tömeges kiesés) – kulcsemberek elvesztése, pl. a Dresdner Bank és a Deutsche Bank meghiúsult fúziójakor 100 kulcsember távozott.</li>
+<li><strong>Ügyfelek, termékpolitika és üzleti gyakorlat</strong> (ügyféllel szemben nem szándékosan elkövetett kötelezettségszegés, illetve a termék jellemzőiből, tervezéséből eredő kár) – téves ügyféltájékoztatásból adódó veszteség, pl. a Bankinter nem jelezte a Lehman Brothers-befektetések kockázatát, 80 ügyfél perelte be.</li>
+</ul>
+<p>Választható még: <strong>tárgyi eszközöket ért károk</strong> (árvíz, tűz, terrortámadás; ipari katasztrófa: ajkai vörösiszap-tározó gátszakadása, 2010), <strong>üzletmenet fennakadása, rendszerhiba</strong> (hibás szoftverfrissítés miatti ATM-, online- és utalási zavar, RBS ír leánybankja, 2012), <strong>végrehajtás, teljesítés és folyamatkezelés</strong> (adatbeviteli hiba, hiányos dokumentáció; hibás riportálás miatti felügyeleti bírság, Banco Comercial Português, 2008).</p>
+<p class="note">Tipp: a kategória pontos bázeli nevét írja, mindegyikhez konkrét példával; egy rövid meghatározás a kategóriáról biztosítja a teljes pontot.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Sorolja fel a Bázel II szerinti hét működési kockázati eseménytípust (1. szint)! Mit tartalmaznak?</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th>Eseménytípus</th><th>Tartalom</th><th>Példa</th></tr></thead>
+<tbody>
+<tr><td>1. Belső csalás</td><td>szándékos cselekmény, amelyben legalább egy fél a szervezet munkatársa: pozíciók szándékos hamis jelentése, lopás, saját számlás bennfentes kereskedés</td><td>rogue trading (SocGen, 2008)</td></tr>
+<tr><td>2. Külső csalás</td><td>harmadik fél szándékos cselekménye: rablás, hamisítás, hackertámadás</td><td>kártyaadatok ellopása (Home Depot, 2014), kártyaklónozás</td></tr>
+<tr><td>3. Munkáltatói gyakorlat és munkabiztonság</td><td>foglalkoztatási, egészségügyi, munkabiztonsági, egyenlő bánásmódra vonatkozó szabályok megsértése; kulcsemberek elvesztése, a munkavállalók tömeges kiesése</td><td>100 kulcsember távozása (Dresdner – Deutsche Bank)</td></tr>
+<tr><td>4. Ügyfelek, termékpolitika és üzleti gyakorlat</td><td>ügyféllel szembeni nem szándékos (gondatlan) kötelezettségszegés (pl. bizalmi kötelesség, pénzmosás), a termék jellemzőiből, tervezéséből eredő kár</td><td>téves ügyféltájékoztatás (Bankinter, Lehman-termékek)</td></tr>
+<tr><td>5. Tárgyi eszközöket ért károk</td><td>ingatlant, ingóságot sújtó természeti, ipari katasztrófa vagy emberi cselekmény (terrorizmus, vandalizmus, tűz, árvíz)</td><td>ajkai vörösiszap-katasztrófa (2010)</td></tr>
+<tr><td>6. Üzletmenet fennakadása, rendszerhiba</td><td>informatikai és telekommunikációs rendszerek, infrastruktúra meghibásodása, közműkiesés</td><td>hibás szoftverfrissítés, ATM- és utalási zavar (RBS, 2012)</td></tr>
+<tr><td>7. Végrehajtás, teljesítés és folyamatkezelés</td><td>tevékenységek, folyamatok hibás kezelése: tranzakció-feldolgozási és adatbeviteli hiba, fedezetkezelési hiba, hiányos dokumentáció, vita partnerrel, szállítóval</td><td>hibás riportálás miatti bírság (Banco Comercial Português, 2008)</td></tr>
+</tbody>
+</table></div>
+<p class="note">Tipp: a handout rövid címkéivel könnyű megjegyezni: belső csalás, külső csalás, munkavállalók, termékek, tárgyi eszközök, IT, folyamat.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mely üzletágakat különbözteti meg a Bázel II a működési kockázat szempontjából, és milyen β-súly tartozik hozzájuk?</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th>Üzletág</th><th>Tevékenység</th><th>β</th></tr></thead>
+<tbody>
+<tr><td>Vállalati pénzügyek (corporate finance)</td><td>jegyzésgarantálás, befektetési tanácsadás, M&amp;A, privatizációs tanácsadás</td><td>18%</td></tr>
+<tr><td>Kereskedés és értékesítés (trading and sales)</td><td>saját számlás kereskedés, árjegyzés, FX-, kötvény-, részvény-, árukereskedés, repo</td><td>18%</td></tr>
+<tr><td>Fizetés és elszámolás (payment and settlement)</td><td>nem saját ügylethez kapcsolódó klíring, kiegyenlítés, fizetés és beszedés</td><td>18%</td></tr>
+<tr><td>Kereskedelmi banki tevékenység (commercial banking)</td><td>betét, hitel, lízing, garancia</td><td>15%</td></tr>
+<tr><td>Ügynöki szolgáltatás, letétkezelés (agency services and custody)</td><td>letétkezelés, értékpapír-kölcsönzés, zálogügyletek</td><td>15%</td></tr>
+<tr><td>Lakossági banki tevékenység (retail banking)</td><td>lakossági és private banking, kártyaüzletág</td><td>12%</td></tr>
+<tr><td>Vagyonkezelés (asset management)</td><td>kizárólagos és nem kizárólagos vagyonkezelés, alapkezelés</td><td>12%</td></tr>
+<tr><td>Lakossági brókertevékenység (retail brokerage)</td><td>pénzügyi eszközökre vonatkozó megbízások teljesítése</td><td>12%</td></tr>
+</tbody>
+</table></div>
+<p>A 8 üzletág × 7 eseménytípus (56 cellás) mátrix a veszteségadat-gyűjtés, a kockázati önértékelés (hőtérkép), a szcenárióelemzés és az AMA-modellezés közös váza.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a működési kockázat kezelésének eszközeit (működési kockázati piramis)!</summary>
+<div class="a">
+<p><strong>Működési kockázati piramis</strong> (alulról felfelé):</p>
+<ol>
+<li>Veszteségadat-gyűjtés – belső és külső adatbázisok (pl. ORX, SAS Global Data).</li>
+<li>Felsővezetői elkötelezettség, kapcsolati háló.</li>
+<li>Kockázati és kontroll önértékelés (RCSA).</li>
+<li>Szcenárióelemzés.</li>
+<li>Működési kockázati modellek (tőkeszámítás).</li>
+<li>Kulcs kockázati mutatók (KRI).</li>
+<li>Kockázati étvágy.</li>
+</ol>
+<p><strong>Kezelési eszközök:</strong> önértékelés, KRI-k, a kontrollkörnyezet javítása, üzletmenet-folytonossági tervek (BCP), biztosítások. <strong>Mérés és tőke:</strong> a várható veszteséget (EL) tartalékképzés, a nem várt veszteséget (\(UL=\mathrm{VaR}_{99{,}9\%,\,1\,\text{év}}-EL\)) tőkeallokáció fedezi.</p>
+<p>További eszközök (Hull): az okok feltárása (pl. képzettség és feldolgozási hibák kapcsolata, költség–haszon elemzés), tanulás mások hibáiból, a tőke üzletágakra allokálása úgy, hogy a kockázatcsökkentésre ösztönözzön, a Sarbanes–Oxley-típusú belső kontrollkövetelmények.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a kockázati és kontroll önértékelés (RCSA) és mik a kulcs kockázati mutatók (KRI)? Mondjon példákat KRI-kre!</summary>
+<div class="a">
+<p class="def"><strong>RCSA</strong> (risk control and self-assessment): az üzletágak vezetői maguk azonosítják működési kockázataikat és kontrolljaikat (kérdőívek, scorecardok). Az eredményt üzletág × eseménytípus hőtérképen szintetizálják; outputja: kockázatcsökkentő intézkedések, a folyamatok kategorizálása, a tőkeszámítás és a szcenárióelemzés inputja.</p>
+<p class="def"><strong>KRI</strong> (key risk indicator): előretekintő korai jelző mutató, amely a működési kockázat szintjét követi, hogy a veszteség bekövetkezése előtt be lehessen avatkozni.</p>
+<p>Példák (előadás, Hull):</p>
+<ul>
+<li>munkaerő-fluktuáció;</li>
+<li>sikertelen tranzakciók száma;</li>
+<li>ideiglenes munkaerővel betöltött pozíciók száma;</li>
+<li>vezetők és beosztottak aránya;</li>
+<li>betöltetlen (nyitott) pozíciók száma;</li>
+<li>azon munkatársak aránya, akik az elmúlt 12 hónapban nem vettek ki 10 egymást követő nap szabadságot.</li>
+</ul>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen problémákkal szembesül a biztosító a működési kockázatok biztosításakor, és hogyan kezeli ezeket?</summary>
+<div class="a">
+<ul>
+<li><strong>Erkölcsi kockázat (moral hazard):</strong> a biztosítási szerződés léte miatt a bank másként viselkedik, pl. lazábban alkalmazza a biztonsági intézkedéseket és kontrollokat, ami a kár valószínűségét növeli. Kezelése: <em>önrész</em> (deductible – a veszteség első részét a bank viseli), <em>arányos önrészesedés</em> (coinsurance – az önrész feletti kár csak meghatározott, 100%-nál kisebb hányadát fizeti a biztosító), <em>kártérítési limit</em> (policy limit).</li>
+<li><strong>Kontraszelekció (adverse selection):</strong> a biztosító nem tudja megkülönböztetni a jó és a rossz kockázatokat, azonos díj mellett a rossz kontrollú bankok biztosítanak inkább (pl. rogue trader- vagy külső csalás elleni biztosítás). Kezelése: a bank kontrolljainak és veszteségtörténetének vizsgálata, eltérő díjak, a díj tapasztalat alapján történő módosítása.</li>
+</ul>
+<p>Az AMA-ban a biztosítás feltételekkel csökkentheti a tőkekövetelményt. Biztosítással főként a ritka, nagy egyedi károkat érdemes átadni (önrész felett, limitig), a gyakori kis károkat tartalékkal és kontrollokkal kezelni.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen módszerekkel számítható a működési kockázat tőkekövetelménye a Bázel II szerint? Milyen feltételekhez kötött az alkalmazásuk?</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th>Módszer</th><th>Tőkekövetelmény</th><th>Feltétel</th></tr></thead>
+<tbody>
+<tr><td>Alapmutató módszer (BIA)</td><td>15% × irányadó mutató (bruttó jövedelem 3 éves átlaga)</td><td>nincs előfeltétel (a bázeli iránymutatások követendő gyakorlatot jelentenek)</td></tr>
+<tr><td>Sztenderd módszer (STA)</td><td>üzletágankénti bruttó jövedelem × β (12/15/18%), összegezve</td><td>üzletági besorolás, kockázatkezelés, adatgyűjtés, jelentés/kezelés, dokumentált folyamatok, külső/belső validáció</td></tr>
+<tr><td>Alternatív sztenderd módszer (ASA)</td><td>mint az STA, de a lakossági és a kereskedelmi banki üzletágban a bruttó jövedelem helyett a hitelállomány 0,035-szöröse</td><td>mint az STA</td></tr>
+<tr><td>Fejlett mérési módszer (AMA)</td><td>belső modell: az éves veszteségeloszlás 99,9%-os percentilise (1 év)</td><td>belső (3 év) és külső adatok, modellezés és szcenárióelemzés, belső/külső validáció; a biztosítás figyelembe vehető</td></tr>
+</tbody>
+</table></div>
+<p>A kifinomultabb módszer jellemzően kisebb tőkét ad, de szigorúbb feltételekhez kötött. Bázel III: az új sztenderd módszer (SMA) mindhárom korábbi megközelítést felváltja.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Hogyan számítjuk a tőkekövetelményt az alapmutató, a sztenderd és az alternatív sztenderd módszerrel? Mi az irányadó mutató?</summary>
+<div class="a">
+<p>\[ K_{\mathrm{BIA}}=0{,}15\cdot\overline{GI},\qquad K_{\mathrm{STA}}=\sum_{i=1}^{8}\beta_i\,\overline{GI}_i \]</p>
+<p>\[ K_{\mathrm{ASA}}=\sum_{i\neq \mathrm{RB,CB}}\beta_i\,\overline{GI}_i+\beta_{\mathrm{RB}}\,m\,\overline{LA}_{\mathrm{RB}}+\beta_{\mathrm{CB}}\,m\,\overline{LA}_{\mathrm{CB}},\qquad m=0{,}035 \]</p>
+<p>\(\overline{GI}\): a bruttó jövedelem (irányadó mutató) utolsó három évének átlaga (BIA-nál a negatív évek nélkül); \(\beta_i\): üzletági súly (12/15/18%); \(\overline{LA}\): hitelállomány; RB: lakossági, CB: kereskedelmi banki üzletág.</p>
+<p class="def"><strong>Irányadó mutató.</strong> Kapott kamatok – fizetett kamatok + kapott osztalékok + kapott jutalék- és díjbevételek – fizetett jutalék- és díjráfordítások + pénzügyi műveletek nettó eredménye + egyéb üzleti bevételek; levonandó a nem kereskedési könyvi tételek értékesítésének eredménye, a kiszervezés címén levont működési költség és a biztosítási kártérítésből származó bevétel.</p>
+<p>Példa (6. szeminárium, md USD; bruttó jövedelem összesen 104,6): BIA \(=0{,}15\cdot104{,}6=15{,}69\); STA \(=0{,}18\cdot8{,}8+0{,}15\cdot33{,}8+0{,}12\cdot62=14{,}09\); ASA (hitelállomány: lakossági 563, kereskedelmi 822) \(=12{,}79\).</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a fejlett mérési módszert (AMA) és a veszteségeloszlás-megközelítést (LDA)! Hogyan modellezzük a gyakoriságot és a súlyosságot?</summary>
+<div class="a">
+<p class="def"><strong>AMA.</strong> Belső modellen alapuló tőkeszámítás: a működési veszteségek éves eloszlásának 99,9%-os percentilise (1 éves horizont), üzletág × eseménytípus cellánként. A várható veszteséget (EL) tartalékképzés fedezi, a tőke a nem várt veszteséget (UL) fedezi: \(K=\mathrm{VaR}_{99{,}9\%}-EL\).</p>
+<ul>
+<li><strong>Gyakoriság – Poisson-folyamat:</strong> a veszteségek véletlenszerűen érkeznek, rövid \(\Delta t\) alatt \(\lambda\Delta t\) valószínűséggel; \(T\) év alatt
+\[ P(N=n)=\frac{e^{-\lambda T}(\lambda T)^n}{n!},\qquad E(N)=\mathrm{Var}(N)=\lambda T. \]
+\(\lambda\) becslése az évi átlagos eseményszám (pl. 10 év alatt 12 esemény: \(\lambda=1{,}2\)). Ha az átlag nagyobb a varianciánál, binomiális, ha kisebb, negatív binomiális eloszlás illik jobban.</li>
+<li><strong>Súlyosság (kárnagyság):</strong> gyakran lognormális, \(\ln X\sim N(m,s^2)\), \(E(X)=e^{m+s^2/2}\).</li>
+<li><strong>Aggregált éves veszteség:</strong> \(S=\sum_{i=1}^{N}X_i\) (független \(N\) és \(X_i\)), \(E(S)=\lambda\,E(X)\).</li>
+<li><strong>Monte Carlo:</strong> (1) \(n\) húzása a gyakorisági eloszlásból; (2) \(n\) veszteség húzása a súlyossági eloszlásból; (3) összegzés; sok ismétlés után az éves veszteségeloszlás 99,9%-os percentilise adja a VaR-t.</li>
+</ul>
+<p>Példa (6. szeminárium): \(\lambda=20\), \(m=10\), \(s=3\): \(E(X)=e^{14{,}5}\approx1{,}98\) M Ft, \(E(S)\approx39{,}7\) M Ft; a 99,9%-os kvantilis milliárdos nagyságrendű, mert a szélső éves veszteséget lényegében egyetlen nagy kár okozza – ezt érdemes biztosítással átadni.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Milyen adatokra és információkra épül a működési kockázati (AMA) modell?</summary>
+<div class="a">
+<ul>
+<li><strong>Belső veszteségadatok:</strong> legalább 3 év; gyakran kevés, főleg a ritka, nagy eseményekre.</li>
+<li><strong>Külső adatok:</strong> adatkonzorciumok (bankok közötti adatmegosztás, pl. ORX) és adatszolgáltatók (nyilvános források – torzítottak, mert csak a nagy veszteségek kerülnek nyilvánosságra, ezért inkább a relatív súlyosság becslésére). Méretkorrekció (Shih és tsai.): \(L_A=L_B\,(\text{bevétel}_A/\text{bevétel}_B)^{0{,}23}\), valamint inflációs korrekció.</li>
+<li><strong>Szcenárióelemzés:</strong> szakértői bizottság becsüli a gyakoriságot (pl. ezer évente egyszer: \(\lambda=0{,}001\); 10 évente: \(\lambda=0{,}1\)) és a súlyosságot (átlagos és „magas”, pl. 99%-os veszteség, erre lognormális illeszthető); olyan veszteségeket is lefed, amelyek a bankkal még nem fordultak elő.</li>
+<li><strong>Üzleti környezet és belső kontroll tényezői</strong> (BEICF): RCSA, KRI-k.</li>
+</ul>
+<p>A nagy veszteségekre gyakran hatványtörvény illeszkedik: \(P(v\gt x)=K\,x^{-\alpha}\) (extrémérték-elmélet); aggregáláskor a legvastagabb szélű (legkisebb \(\alpha\)) eloszlás dominál.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be az új sztenderd módszert (SMA) a működési kockázat tőkekövetelményének számítására!</summary>
+<div class="a">
+<p class="def"><strong>SMA</strong> (standardized measurement approach, Bázel III): bruttó jövedelem jellegű méretmutató, a bank saját veszteségtörténetével korrigálva; felváltja a BIA-t, az STA/ASA-t és az AMA-t.</p>
+<ul>
+<li><strong>Üzleti mutató</strong> (business indicator): \(BI=ILDC+SC+FC\), 3 éves átlagokból: kamat-, lízing- és osztalékkomponens (\(ILDC=\min(|\text{kamatbevétel}-\text{kamatráfordítás}|;\,0{,}0225\cdot\text{kamatozó eszközök})+\text{osztalékbevétel}\)), szolgáltatási komponens (\(SC=\max(\text{egyéb működési bevétel};\,\text{ráfordítás})+\max(\text{díjbevétel};\,\text{díjráfordítás})\)), pénzügyi komponens (\(FC=|P/L_{\text{keresk. könyv}}|+|P/L_{\text{banki könyv}}|\)).</li>
+<li><strong>Üzletimutató-komponens</strong> (BIC), sávosan (Mrd EUR): \(BI\le1\): \(0{,}12\,BI\); 1–30: \(0{,}12+0{,}15(BI-1)\); 30 felett: \(4{,}47+0{,}18(BI-30)\).</li>
+<li><strong>Veszteségkomponens:</strong> \(LC=15\,\times\) az elmúlt 10 év átlagos éves működési vesztesége.</li>
+<li><strong>Belső veszteségszorzó és tőke:</strong>
+\[ ILM=\ln\!\left(e-1+\left(\frac{LC}{BIC}\right)^{0{,}8}\right),\qquad K=BIC\cdot ILM. \]</li>
+</ul>
+<p>Kis bank (\(BI\lt1\) Mrd EUR): \(K=BIC\). Átlagos bank: \(LC=BIC\Rightarrow ILM=1\); átlagnál nagyobb veszteségek: \(ILM\gt1\), kisebbek: \(ILM\lt1\). A nemzeti felügyelet minden bankra előírhat \(ILM=1\)-et (a szemináriumi megoldás szerint az EU-ban \(K=BIC\)).</p>
+<p>Példa: \(BI=5{,}5\) Mrd EUR \(\Rightarrow BIC=0{,}795\) Mrd; 10 év veszteségei összesen 875 M EUR \(\Rightarrow LC=1312{,}5\) M; \(ILM=1{,}167\); \(K\approx927{,}6\) M EUR.</p>
+<p class="note">Bevezetés: az előadás szerint 2025-től; Hull szerint a BCBS 2017 decemberében véglegesítette, bevezetési dátuma 2023 január.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mi a krízis? Melyek a jellemzői? Mit jelent a „krízishelyzet krízis nélkül”?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> Krízisként értelmezünk minden olyan eseményt, cselekményt, helyzetet, amely nyilvánosságot kapott, a vállalat iránti bizalmat potenciálisan vagy ténylegesen veszélyezteti, és/vagy alkalmas a vállalat egészének hírnevét érzékelhetően és széles körben rombolni, valamint amelyet a vállalat normál működésének keretében már nem tud kezelni.</p>
+<p><strong>Jellemzői:</strong></p>
+<ul>
+<li>a bizonytalanság, a változás és a széthullás forrása;</li>
+<li>fenyegető a vállalat és az érintettek (stakeholderek) számára;</li>
+<li>viselkedésfüggő;</li>
+<li>inkább folyamat, mint esemény.</li>
+</ul>
+<p>A krízis kettős: pusztulást hozhat, de új lehetőségeket is nyithat. <strong>Krízishelyzet krízis nélkül</strong> (pl. bankroham): a primer valóság (a tényleges működési zavar) és a szekunder valóság (a nyilvánosság észlelése) eltér; a kettő közötti rés a válságkommunikáció kritikus tere, és a kommunikációs utóélet a zavar megszűnése után is tart.</p>
+</div>
+</details>
+
+<details class="q" open>
+<summary>Mutassa be a krízismenedzsment folyamatát, a belső és külső megközelítést, valamint a krízisre adható válaszokat!</summary>
+<div class="a">
+<p>A krízismenedzsment rendszer kialakítása a teljes szervezet közreműködését igényli; feladatai három szakaszra bonthatók:</p>
+<div class="scroll"><table>
+<thead><tr><th>Szakasz</th><th>Belső megközelítés</th><th>Külső megközelítés</th></tr></thead>
+<tbody>
+<tr><td>Krízis előtt (felkészülés)</td><td>szervezeti felkészültség: megbízhatóság, a formális struktúrák megváltoztathatósága, az improvizáció vezetői támogatása, „sensemaking”, kultúra, irányítási modellek; a javadalmazási struktúra belső csaláshoz vezethet (Wells Fargo)</td><td>pozitív kapcsolat a stakeholderekkel, a várakozások reális szinten tartása; releváns szcenáriók, előrejelzés, információigény, oktatás</td></tr>
+<tr><td>Krízis során</td><td>krízishelyzeti vezetés („fix the problem”), vezetői kvalitás, kisebb, ütőképesebb board, „erősebb” CEO (de nagyobb kockázatvállalás), belső kommunikáció</td><td>válaszstratégia (defenzív – alkalmazkodó) a felelősségtől függően, időtényező, a krízis típusa, reputációs „tartalék”, befolyásos stakeholderek és média, tovagyűrűzés</td></tr>
+<tr><td>Krízis után (értékelés)</td><td>szervezeti tanulás (intenzitása a krízis nagyságától, összetettségétől függ; tanulás mások hibájából); működött-e a terv, kell-e módosítani</td><td>társadalmi megítélés: ha a válaszstratégia illeszkedik az elvárásokhoz, jobb a megítélés; súlyosabb krízis, nagyobb stigma</td></tr>
+</tbody>
+</table></div>
+<p><strong>Válaszok krízishelyzetben:</strong></p>
+<ul>
+<li><em>működésbeli:</em> vészhelyzeti eljárásrend, az emberi élet és az üzletmenet védelme, helyzetfelmérés, a központ és a hatóságok tájékoztatása;</li>
+<li><em>menedzsment:</em> válságstáb, a válság szintjének definiálása, iránymutatás a vezetőknek, a válságkommunikációs terv alkalmazása, felkészülés a külső kommunikációra;</li>
+<li><em>kommunikáció:</em> munkavállalók minden telephelyen és családjuk, kormányzati képviselők, ügyfelek, befektetők, sajtó.</li>
+</ul>
+<p>A kulcs ezek hatékony koordinációja. Tapasztalatok: a valódi krízishelyzet nélküli krízisek, a közösségi média és a belső/külső kommunikáció szerepe; a felkészülési fázisban tréning, tesztelés és a tervek karbantartása szükséges.</p>
+</div>
+</details>
+</section>

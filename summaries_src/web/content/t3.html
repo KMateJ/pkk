@@ -1,0 +1,257 @@
+<section id="t3" data-title="Bázeli keretrendszer" data-weeks="4., 5., 7., 11. hét">
+<h2>Bázeli keretrendszer (Bázel I, II, III, pillérek)</h2>
+<p class="lead">A ZH ebből a témakörből a bázeli ajánlások fejlődését (mit hozott Bázel I, az 1996-os kiegészítés, Bázel II, II.5 és III), a három pillér tartalmát és a Bázel III számszerű előírásait (tőkemutatók, pufferek, tőkeáttételi mutató, LCR, NSFR) kéri. A számokat (8%, 4,5/6/8%, 2,5%, 3%, 100%, 72,5%) pontosan kell tudni; a kereskedési könyvi tőke (FRTB) és az IRB részletei a 4. és 5. témakörbe tartoznak.</p>
+
+<details class="q" open>
+<summary>Miért szabályozzák a bankokat? Mi a Bázeli Bankfelügyeleti Bizottság szerepe?</summary>
+<div class="a">
+<p class="def"><strong>A szabályozás célja</strong>, hogy a bank a vállalt kockázatokhoz elegendő tőkét tartson, így csődjének valószínűsége nagyon kicsi legyen; ezzel stabil gazdasági környezetet és bizalmat teremt a bankrendszer iránt.</p>
+<ul>
+<li><strong>Betétbiztosítás és erkölcsi kockázat:</strong> a biztosított betétesek kevésbé figyelik a bank kockázatvállalását, így a bank betétvesztés nélkül vállalhat nagy kockázatot; ezért a betétbiztosítás mellé tőkeszabályozás kell (a piaci fegyelem önmagában nem elég).</li>
+<li><strong>Rendszerkockázat:</strong> egy nagy bank csődje láncreakcióban más bankok csődjéhez és a pénzügyi rendszer összeomlásához vezethet; a „túl nagy ahhoz, hogy csődbe menjen” intézmények megmentése rossz ösztönzőket ad.</li>
+<li><strong>1988 előtt</strong> országonként eltérő tőke/összes eszköz arányokat írtak elő (versenyegyenlőtlenség), és a mérlegen kívüli derivatív kitettségek nem jelentek meg a tőkekövetelményben.</li>
+<li><strong>Bázeli Bankfelügyeleti Bizottság</strong> (BCBS): 1974-ben, a Herstatt Bank csődje után alakult (eredetileg 12 ország képviselőiből), a Nemzetközi Fizetések Bankja (BIS) égisze alatt Bázelben ülésezik. Sztenderdeket, ajánlásokat ad ki, amelyeknek nincs közvetlen jogi kötőereje: a tagországok ültetik át őket jogszabályba (az EU-ban irányelvként vagy rendeletként).</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mutassa be a bázeli szabályozás fő állomásait, az általuk lefedett kockázatokat és EU-s átültetésüket!</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th>Szabály</th><th>Fő tartalom</th><th>EU / magyar átültetés</th></tr></thead>
+<tbody>
+<tr><td>Bázel I (1988)</td><td>hitelkockázat; Cooke-ráta: tőke legalább az RWA 8%-a</td><td>–</td></tr>
+<tr><td>1996-os kiegészítés (bev. 1998)</td><td>a kereskedési könyv piaci kockázata: sztenderd módszer vagy VaR-alapú belső modell</td><td>244/2000. Korm. rendelet</td></tr>
+<tr><td>Bázel II (2004, bev. 2007)</td><td>három pillér; kockázatérzékeny hitelkockázati tőke (sztenderd, IRB); új: működési kockázat</td><td>CRD I (2006), CRD II (2009); 345/2007. (mód.) és 381/2007. Korm. rendelet</td></tr>
+<tr><td>Bázel II.5 (2009, bev. 2011)</td><td>piaci kockázat: stresszelt VaR, IRC, CRM</td><td>CRD III (2010)</td></tr>
+<tr><td>Bázel III (2010–2017)</td><td>tőke mennyisége és minősége, pufferek, tőkeáttételi mutató, likviditás (LCR, NSFR), partnerkockázat (CVA), rendszerkockázat</td><td>CRD IV (2013/36/EU irányelv), CRR (575/2013/EU rendelet)</td></tr>
+<tr><td>„Bázel III.5”</td><td>SA-CCR, FRTB (csak jelentési kötelezettség)</td><td>CRD V (2019/878), CRR2 (2019/876)</td></tr>
+<tr><td>„Bázel IV” (a Bázel III véglegesítése)</td><td>FRTB-alapú tőkekövetelmény, egyszerűsített módszerek, új CVA-módszerek, kimeneti alsó korlát</td><td>CRD VI (2024/1619), CRR3 (2024/1623)</td></tr>
+</tbody>
+</table></div>
+<p class="note">Röviden: Bázel I – hitelkockázat; 1996 – piaci kockázat; Bázel II – működési kockázat; Bázel III – likviditási kockázat és rendszerkockázat.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Mutassa be a Bázel I (1988) tőkeegyezményt! Mi a Cooke-ráta?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A Bázel I (1988 BIS Accord) az első nemzetközi, kockázatalapú tőkemegfelelési sztenderd, amely csak a hitelkockázatra ír elő tőkét. Fő újítása a Cooke-ráta: a szavatoló tőke legalább a kockázattal súlyozott eszközérték (RWA) 8%-a.</p>
+<p>\[ \mathrm{RWA}=\sum_{i=1}^{N}w_iL_i+\sum_{j=1}^{M}w_j^{*}C_j \]</p>
+<p>\(L_i\): az \(i\)-edik mérlegtétel névértéke; \(w_i\): kockázati súlya; \(C_j\): a \(j\)-edik mérlegen kívüli tétel (derivatíva) hitelegyenértéke; \(w_j^{*}\): a partner kockázati súlya.</p>
+<ul>
+<li><strong>Kockázati súlyok:</strong> 0% – készpénz, arany, OECD-államkötvény; 20% – OECD-bankok és közszektor; 50% – nem biztosított lakóingatlan-hitel; 100% – minden egyéb (vállalati hitel, kötvény, fejlődő országok adóssága, nem OECD-bankok).</li>
+<li><strong>Mérlegen kívüli tételek:</strong> hitelegyenérték = konverziós tényező · névérték (pl. bankári akcepthitel 100%).</li>
+<li><strong>OTC derivatívák:</strong> hitelegyenérték \(=\max(V,0)+aL\) (aktuális kitettség + pótlék; \(V\): az ügylet mai értéke, \(a\): pótléktényező, \(L\): névérték); vállalati partner súlya itt 50%.</li>
+<li><strong>Tőkeelemek:</strong> Tier 1 (saját tőke, nem kumulatív örökös elsőbbségi részvény, a goodwill levonásával) legalább az RWA 4%-a, ebből törzstőke legalább 2%; Tier 2 (kiegészítő tőke: pl. kumulatív örökös elsőbbségi részvény, 5 évnél hosszabb eredeti futamidejű alárendelt kölcsöntőke).</li>
+<li><strong>Példa (Hull):</strong> 100 millió USD vállalati hitel, 10 millió OECD-államkötvény, 50 millió lakáshitel: \(\mathrm{RWA}=1\cdot100+0\cdot10+0{,}5\cdot50=125\) millió USD, a minimális tőke 10 millió USD.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Melyek voltak Bázel I hiányosságai?</summary>
+<div class="a">
+<ul>
+<li><strong>Nem kockázatérzékeny:</strong> minden vállalati hitel 100%-os súlyú, az AAA és a B minősítésű vállalat ugyanannyi tőkét igényel; ez a jobb minősítésű, alacsonyabb hozamú hitelezés ellen ösztönöz (szabályozói arbitrázs).</li>
+<li><strong>Nincs csődkorreláció, diverzifikáció:</strong> az RWA egyszerű összeg, a portfólióhatást nem modellezi.</li>
+<li><strong>Durva kategóriák:</strong> a súlyok néhány kategóriához (pl. OECD-tagság) kötődnek, nem a tényleges hitelminőséghez.</li>
+<li><strong>Szűk kockázati kör:</strong> csak hitelkockázat; piaci kockázat csak 1996-tól, működési kockázat csak Bázel II-től.</li>
+<li><strong>A nettósítás</strong> eredetileg nem számított; 1995-től kétoldalú nettósítási megállapodásnál a hitelegyenérték \(\max(\sum_i V_i,0)+(0{,}4+0{,}6\cdot\mathrm{NRR})\sum_i a_iL_i\), ahol NRR a nettó és a bruttó aktuális kitettség aránya.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mit vezetett be az 1996-os kiegészítés (piaci kockázat)?</summary>
+<div class="a">
+<p class="def"><strong>Lényeg.</strong> Az 1996-os kiegészítés (bevezetés 1998, „BIS 98”) a kereskedési könyv piaci kockázatára írt elő tőkekövetelményt. Kereskedési könyv: a kereskedési céllal tartott, naponta piaci értéken értékelt tételek (kereskedett hitelviszonyt megtestesítő és részvény-értékpapírok, deviza, áru, derivatívák).</p>
+<ul>
+<li><strong>Sztenderd módszer:</strong> külön tőke a kötvényekre, részvényekre, devizára, árura és opciókra; az eszközosztályok közötti korrelációt nem veszi figyelembe.</li>
+<li><strong>Belső modell</strong> (felügyeleti engedéllyel): 10 napos 99%-os VaR (az 1 napos VaR \(\sqrt{10}\)-szerese is elfogadott); a diverzifikációt jobban tükrözi, kisebb tőkét ad, ezért a nagybankok ezt választották: \[ K=\max\left(\mathrm{VaR}_{t-1},\; m_c\cdot\overline{\mathrm{VaR}}_{60}\right)+\mathrm{SRC} \] (\(\overline{\mathrm{VaR}}_{60}\): az előző 60 nap átlaga; \(m_c\ge 3\) szorzó; SRC: egyedi kockázati többlet).</li>
+<li><strong>Utótesztelés:</strong> 1 napos 99%-os VaR az előző 250 napon; sok túllépésnél nő \(m_c\).</li>
+<li><strong>Összes tőke</strong> \(=0{,}08\cdot(\mathrm{RWA}_{\mathrm{hitel}}+\mathrm{RWA}_{\mathrm{piaci}})\), ahol \(\mathrm{RWA}_{\mathrm{piaci}}=12{,}5\cdot K\).</li>
+<li>Piaci kockázatra Tier 3 tőke (legalább 2 éves eredeti futamidejű rövid lejáratú alárendelt kölcsöntőke) is felhasználható volt (Bázel III megszüntette).</li>
+<li>Magyarországi átültetés: 244/2000. Korm. rendelet.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mutassa be a Bázel II három pillérét! Mit tartalmaz az egyes pillér?</summary>
+<div class="a">
+<p class="def"><strong>Bázel II</strong> (2004, bevezetés 2007) három pillérre épül: (1) minimális tőkekövetelmény, (2) felügyeleti felülvizsgálat, (3) piaci fegyelem.</p>
+<ol>
+<li><strong>Minimális tőkekövetelmény:</strong> a szavatoló tőke legalább a teljes RWA 8%-a. Hitelkockázat: új, kockázatérzékeny számítás (sztenderd, alap és fejlett IRB); piaci kockázat: az 1996-os kiegészítés szerint változatlan; új elem a működési kockázat tőkekövetelménye.</li>
+<li><strong>Felügyeleti felülvizsgálat:</strong> a banknak saját eljárással kell felmérnie tőkemegfelelését a kockázati profiljához képest (ICAAP); a felügyelet ezt értékeli, a minimumnál több tőkét írhat elő, és korán beavatkozik. Vizsgálja az 1. pillérben nem kezelt kockázatokat (pl. koncentrációs kockázat, banki könyvi kamatlábkockázat), a kockázatkezelés mennyiségi és minőségi oldalát.</li>
+<li><strong>Piaci fegyelem:</strong> a kockázatértékelési eljárások és a tőkemegfelelés nyilvánosságra hozatala: a csoport konszolidációs köre, a tőkeinstrumentumok főbb feltételei, a Tier 1 elemei és összege, a Tier 2 összege, a hitel-, piaci és működési kockázat tőkekövetelménye, a kockázatok és értékelési módszereik, a kockázatkezelési funkció szervezete. Cél: a részvényesek, befektetők nyomása megalapozott kockázati döntésekre ösztönözze a bankot.</li>
+</ol>
+<p class="note">Tipp: mindhárom pillérhez a nevét és legalább két konkrét tartalmi elemet írjon.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Milyen módszerekkel számítható a minimális tőkekövetelmény a Bázel II 1. pillérében?</summary>
+<div class="a">
+<p>\[ \mathrm{ST}\ \ge\ 0{,}08\cdot\left(\mathrm{RWA}_{\mathrm{hitel}}+\mathrm{RWA}_{\mathrm{piaci}}+\mathrm{RWA}_{\mathrm{op}}\right) \]</p>
+<p>\(\mathrm{ST}\): szavatoló tőke; \(\mathrm{RWA}_{\mathrm{op}}\): a működési kockázat RWA-egyenértéke. A közvetlenül tőkeként számolt (piaci, működési) követelményt \(12{,}5=1/0{,}08\)-dal szorozva kapjuk az RWA-egyenértéket.</p>
+<div class="scroll"><table>
+<thead><tr><th>Kockázat</th><th>Egyszerűbb módszer</th><th>Fejlettebb módszer</th></tr></thead>
+<tbody>
+<tr><td>Hitelkockázat</td><td>sztenderd: a szabályozó által adott, külső minősítéstől függő súlyok</td><td>alap IRB (a bank becsli a PD-t), fejlett IRB (PD, LGD, EAD, futamidő is saját becslés)</td></tr>
+<tr><td>Piaci kockázat</td><td>sztenderd módszer</td><td>belső (VaR-) modell</td></tr>
+<tr><td>Működési kockázat</td><td>alapmutató (BIA), sztenderd módszer</td><td>fejlett mérési módszer (AMA)</td></tr>
+</tbody>
+</table></div>
+<p class="note">A módszerek részletei: piaci kockázat a 4., hitelkockázat (IRB) az 5., működési kockázat a 6. témakörben.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Mit tartalmaz a 2. pillér (felügyeleti felülvizsgálat)? Ismertesse alapelveit!</summary>
+<div class="a">
+<p class="def"><strong>A felügyeleti felülvizsgálat négy alapelve (Bázel II):</strong></p>
+<ol>
+<li>A banknak legyen eljárása a teljes tőkemegfelelésének a kockázati profiljához viszonyított értékelésére (ICAAP), és stratégiája a tőkeszint fenntartására.</li>
+<li>A felügyelet vizsgálja és értékelje a bank belső tőkemegfelelés-értékelését és stratégiáját, valamint azt, hogy a bank képes-e a szabályozói tőkemutatók betartását nyomon követni és biztosítani; ha nem elégedett, tegyen felügyeleti intézkedést.</li>
+<li>A felügyelet várja el, hogy a bank a szabályozói minimum felett működjön, és legyen joga a minimumnál több tőkét előírni.</li>
+<li>A felügyelet korai szakaszban avatkozzon be, hogy a tőke ne csökkenjen a bank kockázati jellemzőinek megfelelő szint alá, és ha ez mégis megtörténik, követeljen gyors helyreállítást.</li>
+</ol>
+<ul>
+<li>A Bázeli Bizottság kiemelten nevesíti a banki könyvi kamatlábkockázatot (IRRBB), a hitelkockázatot (stressztesztek, nemteljesítési definíciók, koncentráció, fedezetek, hitelderivatívák) és a működési kockázatot.</li>
+<li>A 2. pillérben értékelik a stressztesztek eredményeit is (tőke- és likviditásmegfelelés).</li>
+<li>A felügyeleti eljárás legyen átlátható és elszámoltatható, különösen, ha a felügyelet a minimum feletti tőkét ír elő.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mit vezetett be a Bázel II.5, és miért?</summary>
+<div class="a">
+<p class="def"><strong>Lényeg.</strong> A Bázel II.5 (2009, bevezetés 2011. december 31.) a válság tapasztalatai alapján a piaci kockázati tőkekövetelmény számítását módosította; hatására a nagybankok piaci kockázati tőkéje jelentősen nőtt.</p>
+<p><strong>Okok:</strong> a 2003–2006-os nyugodt időszak adataiból számolt VaR túl alacsony volt; a kereskedési könyvi hitelérzékeny kitettségek kevesebb tőkét igényeltek, mint a banki könyviek (szabályozói arbitrázs); a válság veszteségei nagyrészt hitelkockázathoz kötött termékeken keletkeztek.</p>
+<ol>
+<li><strong>Stresszelt VaR (sVaR):</strong> a bank jelenlegi portfóliójára legkedvezőtlenebb 250 napos stresszidőszak adataiból; a szokásos VaR-alapú tőke mellé adódik, így a piaci kockázati tőkét legalább megduplázza (gyakran megháromszorozza).</li>
+<li><strong>Növekményes kockázati tőkekövetelmény (IRC):</strong> hitelérzékeny kereskedési könyvi termékekre 1 éves, 99,9%-os VaR a nemteljesítésre és a minősítésváltozásra, hogy a tőke a banki könyvivel azonos szintű legyen.</li>
+<li><strong>Átfogó kockázati mérték (CRM):</strong> a hitelkorrelációtól függő termékek (korrelációs könyv, pl. ABS, CDO) kockázatára.</li>
+</ol>
+<p class="note">A tőkeképlet és a részletek a 4. témakörben (kereskedési könyv).</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Miért volt szükség Bázel III-ra? Sorolja fel fő elemeit!</summary>
+<div class="a">
+<p class="def"><strong>Indok.</strong> A 2007–2009-es válság megmutatta, hogy a bankoknak túl kevés és gyenge minőségű tőkéjük volt, túl nagy volt a tőkeáttételük, és sok bajt nem tőkehiány, hanem likviditási kockázat okozott (rövid forrásból finanszírozott hosszú eszközök – Northern Rock, Lehman Brothers); emellett jelentős volt a partnerkockázat és a rendszerkockázat.</p>
+<p>Első szabálycsomag 2010. december, véglegesítés 2017. december, fokozatos bevezetés. <strong>Hat fő eleme (Hull):</strong></p>
+<ol>
+<li>a tőke definíciója és a tőkekövetelmények (szigorúbb minőség, magasabb arányok);</li>
+<li>tőkefenntartási puffer;</li>
+<li>anticiklikus puffer;</li>
+<li>tőkeáttételi mutató;</li>
+<li>likviditási kockázat: likviditásfedezeti mutató (LCR) és nettó stabil forrás mutató (NSFR);</li>
+<li>partnerkockázat: a CVA-kockázat tőkekövetelménye.</li>
+</ol>
+<p>Ezen felül: többlettőke a rendszerszinten jelentős bankokra (G-SIB, D-SIB). EU-s átültetés: CRD IV (2013/36/EU) és CRR (575/2013/EU).</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Hogyan változtak Bázel III-ban a tőke minőségére és mennyiségére vonatkozó előírások? Mutassa be a tőkepuffereket!</summary>
+<div class="a">
+<p class="def"><strong>Tőkeelemek.</strong> Elsődleges alapvető tőke (CET1: jegyzett tőke és eredménytartalék, goodwill és halasztott adókövetelés nélkül) – „going concern” tőke, működés közben nyeli el a veszteséget; kiegészítő alapvető tőke (AT1: pl. nem kumulatív elsőbbségi részvény, megfelelő küszöbű CoCo-kötvény); járulékos tőke (Tier 2: legalább 5 éves eredeti futamidejű alárendelt kölcsöntőke) – „gone concern” tőke, felszámoláskor a betétesek előtt nyeli el a veszteséget. Tier 3 tőke nincs.</p>
+<div class="scroll"><table>
+<thead><tr><th>Az RWA %-ában</th><th>Minimum</th><th>Tőkefenntartási pufferrel (normál időkben)</th></tr></thead>
+<tbody>
+<tr><td>CET1</td><td>4,5%</td><td>7%</td></tr>
+<tr><td>Tier 1 (CET1 + AT1)</td><td>6%</td><td>8,5%</td></tr>
+<tr><td>Teljes tőke (Tier 1 + Tier 2)</td><td>8%</td><td>10,5%</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Tőkefenntartási puffer:</strong> további 2,5% CET1; normál időkben kell felépíteni, veszteségkor felhasználható, de igénybevételekor osztalékkorlátozás jár.</li>
+<li><strong>Anticiklikus puffer:</strong> 0–2,5% CET1, mértékéről a nemzeti hatóság dönt; a bankok eredményének ciklikussága ellen véd.</li>
+<li><strong>G-SIB többlet:</strong> a globálisan rendszerszinten jelentős bankokra további 1; 1,5; 2; 2,5 vagy 3,5% CET1; a hazai rendszerszinten jelentős bankokat (D-SIB) a nemzeti felügyelet jelöli ki.</li>
+<li>Összevetés: Bázel I-ben a Tier 1 minimuma 4%, a törzstőkéé 2% volt; a teljes tőke 8%-os követelménye változatlan.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mi a tőkeáttételi mutató, és miért vezették be?</summary>
+<div class="a">
+<p class="def"><strong>Definíció.</strong> A tőkeáttételi mutató a Tier 1 tőke és a kockázati súlyozás nélküli teljes kitettség hányadosa; Bázel III szerint legalább 3%.</p>
+<p>\[ \mathrm{LR}=\frac{\mathrm{T1}}{E}\ \ge\ 3\% \]</p>
+<p>\(\mathrm{LR}\): tőkeáttételi mutató (leverage ratio); \(\mathrm{T1}\): Tier 1 tőke (CET1 + AT1); \(E\): kockázati súlyozás nélküli teljes kitettség.</p>
+<ul>
+<li><strong>A kitettség elemei:</strong> mérlegen belüli kitettségek (minden eszköz), derivatív kitettségek (pótlási költség + pótlék), értékpapír-finanszírozási ügyletek (repo, értékpapír-kölcsönzés), mérlegen kívüli tételek (hitelkeretek, garanciák, akkreditívek).</li>
+<li><strong>Indok:</strong> a szabályozók szerint a bankoknak túl nagy mozgásterük volt az RWA számításában (belső modellek); a súlyozás nélküli mutató egyszerű, nehezen manipulálható védőháló, és korlátozza a túlzott tőkeáttétel felépítését.</li>
+<li>A bankoknak mindkét feltételt (kockázatalapú tőkemutatók és tőkeáttételi mutató) teljesíteniük kell.</li>
+<li>Hátrány: ha a tőkeáttételi mutató a szűk keresztmetszet, a bankot kockázatosabb (magasabb hozamú) eszközök tartására ösztönözheti, mert azok ugyanúgy terhelik a mutatót, mint a biztonságosak.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mutassa be a Bázel III likviditási mutatóit (LCR, NSFR)!</summary>
+<div class="a">
+<p class="def"><strong>Indok.</strong> A válságban sok bank nem tőkehiány, hanem likviditási kockázat miatt került bajba: hosszú lejáratú eszközeit rövid forrásból finanszírozta, és stresszben nem tudta megújítani a forrásait.</p>
+<p>\[ \mathrm{LCR}=\frac{\mathrm{HQLA}}{\mathrm{NCO}_{30}}\ \ge 100\%, \qquad \mathrm{NSFR}=\frac{\mathrm{ASF}}{\mathrm{RSF}}\ \ge 100\% \]</p>
+<p>\(\mathrm{HQLA}\): magas minőségű likvid eszközök; \(\mathrm{NCO}_{30}\): 30 napos stresszhelyzetbeli nettó pénzkiáramlás; \(\mathrm{ASF}\): rendelkezésre álló stabil forrás; \(\mathrm{RSF}\): előírt stabil forrás.</p>
+<ul>
+<li><strong>Likviditásfedezeti mutató (LCR):</strong> rövid távú ellenálló képesség; egy 30 napos akut stresszt vizsgál: a bank adósságának három fokozatú leminősítése, a betétek részleges elvesztése, a nagybani források teljes elvesztése, nagyobb haircutök a fedezett forrásokon, a hitelkeretek lehívása.</li>
+<li><strong>Nettó stabil forrás mutató (NSFR):</strong> 1 éves horizont, a lejárati szerkezet stabilitása. A számlálóban a források stabilitási tényezővel (ASF) súlyozva (pl. Tier 1 és Tier 2 tőke 100%, stabil lakossági betét 90%, kevésbé stabil 80%, nagybani betét vállalatoktól 50%); a nevezőben az eszközök előírt stabil forrás tényezővel (RSF) súlyozva (pl. készpénz 0%, lakáshitel 65%, egy éven belüli lakossági hitel 85%, egyéb eszközök 100%).</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Mit tartalmaz a Bázel III véglegesítése („Bázel IV”)? Mi a kimeneti alsó korlát (output floor)?</summary>
+<div class="a">
+<p class="def"><strong>Kimeneti alsó korlát.</strong> A belső modellekkel számolt teljes tőkekövetelmény nem lehet kisebb a sztenderd módszerek szerinti követelmény egy meghatározott hányadánál; ez a hányad 2023-ban 50%, 2028-ra fokozatosan 72,5%.</p>
+<p>\[ K=\max\left(K_{\mathrm{IM}},\ 72{,}5\%\cdot K_{\mathrm{SA}}\right) \]</p>
+<p>\(K_{\mathrm{IM}}\): a jóváhagyott belső modellekkel számolt tőke; \(K_{\mathrm{SA}}\): a sztenderd módszerek szerinti tőke. Célja, hogy a belső modellek ne csökkenthessék túlzottan a tőkét, és a bankok követelményei összehasonlíthatóbbak legyenek.</p>
+<ul>
+<li><strong>Hitelkockázat:</strong> felülvizsgált, részletesebb sztenderd módszer (2017), a fejlett IRB használatának korlátozása.</li>
+<li><strong>Piaci kockázat:</strong> FRTB (a VaR helyett ES, szigorúbb könyvhatár) – részletesen a 4. témakörben.</li>
+<li><strong>Partnerkockázat:</strong> SA-CCR (az EU-ban a CRR2-vel); új CVA-módszerek (CRR3).</li>
+<li><strong>Működési kockázat:</strong> az új sztenderd módszer (SMA) váltja fel a BIA, a sztenderd és az AMA módszert.</li>
+<li><strong>EU:</strong> CRR3 (2024/1623) és CRD VI (2024/1619), hatályba lépés 2025. január 1., a piaci kockázati rész 2030. január 1.</li>
+</ul>
+<p class="note">Az SMA bevezetése: a BCBS szerint 2023-tól, az előadás szerint 2025-től.</p>
+</div>
+</details>
+
+<details class="q">
+<summary>Hogyan jelennek meg a bázeli ajánlások az Európai Unióban és Magyarországon?</summary>
+<div class="a">
+<p class="def"><strong>Lényeg.</strong> A bázeli ajánlások nem kötelezőek; az EU-ban <em>irányelvként</em> (directive: a tagállamoknak át kell ültetniük nemzeti jogba) vagy <em>rendeletként</em> (regulation: külön implementáció nélkül, közvetlenül hatályos) jelennek meg.</p>
+<ul>
+<li>CRD I (2006), CRD II (2009), CRD III (2010): Bázel II és II.5.</li>
+<li>Bázel III: CRD IV (2013/36/EU irányelv) és CRR (575/2013/EU rendelet), valamint az EBA közvetlenül alkalmazandó végrehajtási technikai standardja (2014/680 ITS).</li>
+<li>„Bázel III.5”: CRD V (2019/878) és CRR2 (2019/876), 2021/451 ITS.</li>
+<li>„Bázel IV”: CRD VI (2024/1619) és CRR3 (2024/1623).</li>
+<li>A CRR szerint a tőkekövetelmény sztenderd módszerrel (szabályozó által meghatározott súlyok) vagy belső modellel számítható.</li>
+<li>Magyarország: 244/2000. Korm. rendelet (1996-os kiegészítés), 345/2007. (módosítás) és 381/2007. Korm. rendelet (Bázel II, partnerkockázat); ma a CRR közvetlenül alkalmazandó.</li>
+<li>Az EU-ban Bázel II minden bankra (és befektetési vállalkozásra) vonatkozott, az USA-ban csak a nemzetközileg aktív nagybankokra.</li>
+</ul>
+</div>
+</details>
+
+<details class="q">
+<summary>Hasonlítsa össze Bázel I, II és III fő jellemzőit!</summary>
+<div class="a">
+<div class="scroll"><table>
+<thead><tr><th></th><th>Bázel I (1988)</th><th>Bázel II (2004)</th><th>Bázel III (2010–2017)</th></tr></thead>
+<tbody>
+<tr><td>Lefedett kockázatok</td><td>hitel (1996-tól piaci)</td><td>hitel, piaci, működési; a 2. pillérben egyéb (koncentráció, IRRBB)</td><td>emellett likviditási, partnerkockázat (CVA), rendszerkockázat</td></tr>
+<tr><td>Tőkekövetelmény</td><td>az RWA 8%-a (Tier 1 4%, törzstőke 2%)</td><td>az RWA 8%-a, három kockázatra</td><td>CET1 4,5%, Tier 1 6%, teljes 8% + pufferek</td></tr>
+<tr><td>Kockázatérzékenység</td><td>durva súlyok (0, 20, 50, 100%)</td><td>külső minősítés (sztenderd) vagy belső minősítés (IRB), belső modellek</td><td>felülvizsgált sztenderd módszer, kimeneti alsó korlát (72,5%)</td></tr>
+<tr><td>Szerkezet</td><td>minimális tőkekövetelmény</td><td>három pillér</td><td>három pillér + tőkeáttételi mutató, LCR, NSFR</td></tr>
+<tr><td>Fő kritika</td><td>nem kockázatérzékeny, nincs korreláció</td><td>önszabályozás felé lépés (saját PD-, LGD-, EAD-becslés); a válságban kevés és gyenge minőségű tőke</td><td>magasabb tőkeigény, nehezebben elérhető tőkearányos megtérülés</td></tr>
+</tbody>
+</table></div>
+</div>
+</details>
+</section>
